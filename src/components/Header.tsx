@@ -31,12 +31,12 @@ const Header = () => {
         <div className="flex items-center justify-between">
           {/* Logo and Menu */}
           <div className="flex items-center space-x-4">
-            <Button variant="ghost" size="sm">
+            <Button variant="ghost" size="sm" className="hover-scale">
               <Menu className="h-5 w-5" />
               <span className="ml-2">Menu</span>
             </Button>
-            <Link to="/" className="flex items-center space-x-2">
-              <div className="text-2xl font-bold text-foreground">🐎 LLOYDS</div>
+            <Link to="/" className="flex items-center space-x-2 hover-scale">
+              <div className="text-2xl font-bold text-foreground transition-transform hover:scale-110">🐎 LLOYDS</div>
             </Link>
           </div>
 
@@ -52,7 +52,7 @@ const Header = () => {
           </div>
 
           {/* Log on Button */}
-          <Button asChild className="bg-primary hover:bg-primary/90">
+          <Button asChild className="bg-primary hover:bg-primary/90 hover-scale animate-glow">
             <Link to="/login">🔒 Log on</Link>
           </Button>
         </div>

@@ -39,9 +39,9 @@ const Dashboard = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      <main className="container mx-auto px-4 py-8">
+      <main className="container mx-auto px-4 py-8 animate-fade-in">
         {/* Welcome Section */}
-        <div className="mb-8">
+        <div className="mb-8 animate-slide-in-left">
           <h1 className="text-3xl font-bold mb-2">Welcome back, Alex</h1>
           <p className="text-muted-foreground">Here's what's happening with your money today</p>
         </div>
@@ -64,7 +64,7 @@ const Dashboard = () => {
               
               <div className="space-y-4">
                 {accounts.map((account, index) => (
-                  <Card key={index} className="hover:shadow-md transition-shadow">
+                  <Card key={index} className="hover:shadow-md transition-all duration-300 hover-lift card-glow animate-scale-in group" style={{animationDelay: `${index * 0.1}s`}}>
                     <CardHeader className="pb-3">
                       <div className="flex items-center justify-between">
                         <div>
@@ -85,9 +85,9 @@ const Dashboard = () => {
                     </CardHeader>
                     <CardContent>
                       <div className="flex space-x-2">
-                        <Button size="sm" variant="outline">View statements</Button>
-                        <Button size="sm" variant="outline">Transfer money</Button>
-                        <Button size="sm" variant="outline">Pay bills</Button>
+                        <Button size="sm" variant="outline" className="hover-scale">View statements</Button>
+                        <Button size="sm" variant="outline" className="hover-scale">Transfer money</Button>
+                        <Button size="sm" variant="outline" className="hover-scale">Pay bills</Button>
                       </div>
                     </CardContent>
                   </Card>
@@ -96,7 +96,7 @@ const Dashboard = () => {
             </div>
 
             {/* Recent Transactions */}
-            <Card>
+            <Card className="card-glow animate-fade-in">
               <CardHeader>
                 <CardTitle>Recent transactions</CardTitle>
                 <CardDescription>Your latest account activity</CardDescription>
@@ -104,7 +104,7 @@ const Dashboard = () => {
               <CardContent>
                 <div className="space-y-3">
                   {transactions.map((transaction, index) => (
-                    <div key={index} className="flex items-center justify-between py-2 border-b last:border-b-0">
+                    <div key={index} className="flex items-center justify-between py-2 border-b last:border-b-0 hover:bg-muted/20 transition-colors duration-200 rounded p-2 hover-lift" style={{animationDelay: `${index * 0.05}s`}}>
                       <div className="flex items-center space-x-3">
                         <div className={`p-2 rounded-full ${
                           transaction.type === 'credit' 
