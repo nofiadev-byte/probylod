@@ -271,27 +271,28 @@ const Dashboard = () => {
                 </Card>
               </div>
 
-              {/* Transfer Actions Sidebar */}
+              {/* Verify Transfer Section */}
               <div className="space-y-6">
                 <Card className="animate-slide-in-right">
                   <CardHeader>
-                    <CardTitle>Nouveau transfert</CardTitle>
+                    <CardTitle>Vérifier un transfert en cours</CardTitle>
+                    <CardDescription>Suivez l'état de votre transfert avec le code de transaction</CardDescription>
                   </CardHeader>
-                  <CardContent className="space-y-3">
-                    <Button className="w-full justify-start hover-scale" variant="default">
-                      <ArrowUpRight className="mr-2 h-4 w-4" />
-                      Virement bancaire
+                  <CardContent className="space-y-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="transaction-code">Code de transaction</Label>
+                      <Input 
+                        id="transaction-code" 
+                        placeholder="Entrez votre code de transaction" 
+                        className="font-mono"
+                      />
+                    </div>
+                    <Button className="w-full hover-scale" variant="default">
+                      Vérifier le transfert
                     </Button>
-                    <Button className="w-full justify-start hover-scale" variant="outline">
-                      <CreditCard className="mr-2 h-4 w-4" />
-                      Paiement par carte
-                    </Button>
-                    <Button className="w-full justify-start hover-scale" variant="outline">
-                      🌍 Virement international
-                    </Button>
-                    <Button className="w-full justify-start hover-scale" variant="outline">
-                      📱 Paiement mobile
-                    </Button>
+                    <div className="text-xs text-muted-foreground">
+                      Le code de transaction vous a été envoyé par email lors de la confirmation de votre virement.
+                    </div>
                   </CardContent>
                 </Card>
 
