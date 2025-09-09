@@ -1,8 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
-import { ArrowUpRight, ArrowDownLeft, Eye, EyeOff, CreditCard, PiggyBank } from "lucide-react";
+import { ArrowUpRight, ArrowDownLeft, Eye, EyeOff, CreditCard, PiggyBank, User, Settings, Phone, Mail, MapPin } from "lucide-react";
 import { useState } from "react";
 
 const Dashboard = () => {
@@ -28,12 +30,24 @@ const Dashboard = () => {
   ];
 
   const transactions = [
-    { date: "Today", description: "Tesco Store 2341", amount: -15.67, type: "debit" },
-    { date: "Today", description: "Salary Payment", amount: 2500.00, type: "credit" },
-    { date: "Yesterday", description: "Netflix Subscription", amount: -12.99, type: "debit" },
-    { date: "Yesterday", description: "Amazon Purchase", amount: -45.20, type: "debit" },
-    { date: "2 days ago", description: "Cash Withdrawal", amount: -50.00, type: "debit" }
+    { date: "Today", description: "Tesco Store 2341", amount: -15.67, type: "debit", reference: "CARD PAYMENT" },
+    { date: "Today", description: "Salary Payment", amount: 2500.00, type: "credit", reference: "FASTER PAYMENT" },
+    { date: "Yesterday", description: "Netflix Subscription", amount: -12.99, type: "debit", reference: "DIRECT DEBIT" },
+    { date: "Yesterday", description: "Amazon Purchase", amount: -45.20, type: "debit", reference: "CARD PAYMENT" },
+    { date: "2 days ago", description: "Cash Withdrawal", amount: -50.00, type: "debit", reference: "ATM WITHDRAWAL" },
+    { date: "3 days ago", description: "Transfer to Savings", amount: -100.00, type: "debit", reference: "ONLINE TRANSFER" },
+    { date: "4 days ago", description: "Refund - John Lewis", amount: 35.50, type: "credit", reference: "CARD REFUND" },
+    { date: "5 days ago", description: "Utility Bill Payment", amount: -85.30, type: "debit", reference: "STANDING ORDER" }
   ];
+
+  const userProfile = {
+    name: "Alex Johnson",
+    email: "alex.johnson@email.com",
+    phone: "+44 7123 456789",
+    address: "123 High Street, London, SW1A 1AA",
+    customerSince: "March 2018",
+    preferredBranch: "London Oxford Street"
+  };
 
   return (
     <div className="min-h-screen bg-background">
@@ -43,165 +57,294 @@ const Dashboard = () => {
         {/* Welcome Section */}
         <div className="mb-8 animate-slide-in-left">
           <h1 className="text-3xl font-bold mb-2">Welcome back, Alex</h1>
-          <p className="text-muted-foreground">Here's what's happening with your money today</p>
+          <p className="text-muted-foreground">Manage your accounts and view your activity</p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {/* Accounts Overview */}
-          <div className="lg:col-span-2 space-y-6">
-            <div>
-              <div className="flex items-center justify-between mb-4">
-                <h2 className="text-xl font-semibold">Your accounts</h2>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  onClick={() => setShowBalance(!showBalance)}
-                >
-                  {showBalance ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                  <span className="ml-2">{showBalance ? "Hide" : "Show"} balances</span>
-                </Button>
-              </div>
-              
-              <div className="space-y-4">
-                {accounts.map((account, index) => (
-                  <Card key={index} className="hover:shadow-md transition-all duration-300 hover-lift card-glow animate-scale-in group" style={{animationDelay: `${index * 0.1}s`}}>
-                    <CardHeader className="pb-3">
-                      <div className="flex items-center justify-between">
-                        <div>
-                          <CardTitle className="text-lg">{account.name}</CardTitle>
-                          <CardDescription>
-                            {account.type} • {account.sortCode} • {account.accountNumber}
-                          </CardDescription>
-                        </div>
-                        <div className="text-right">
-                          <div className="text-2xl font-bold">
-                            {showBalance ? `£${account.balance.toFixed(2)}` : "••••"}
-                          </div>
-                          <div className="text-sm text-muted-foreground">
-                            Available: {showBalance ? `£${account.available.toFixed(2)}` : "••••"}
-                          </div>
-                        </div>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="flex space-x-2">
-                        <Button size="sm" variant="outline" className="hover-scale">View statements</Button>
-                        <Button size="sm" variant="outline" className="hover-scale">Transfer money</Button>
-                        <Button size="sm" variant="outline" className="hover-scale">Pay bills</Button>
-                      </div>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
-            </div>
+        <Tabs defaultValue="profil" className="w-full">
+          <TabsList className="grid w-full grid-cols-2 mb-8">
+            <TabsTrigger value="profil" className="flex items-center gap-2">
+              <User className="h-4 w-4" />
+              Profil
+            </TabsTrigger>
+            <TabsTrigger value="transfert" className="flex items-center gap-2">
+              <ArrowUpRight className="h-4 w-4" />
+              Transfert
+            </TabsTrigger>
+          </TabsList>
 
-            {/* Recent Transactions */}
-            <Card className="card-glow animate-fade-in">
-              <CardHeader>
-                <CardTitle>Recent transactions</CardTitle>
-                <CardDescription>Your latest account activity</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  {transactions.map((transaction, index) => (
-                    <div key={index} className="flex items-center justify-between py-2 border-b last:border-b-0 hover:bg-muted/20 transition-colors duration-200 rounded p-2 hover-lift" style={{animationDelay: `${index * 0.05}s`}}>
-                      <div className="flex items-center space-x-3">
-                        <div className={`p-2 rounded-full ${
-                          transaction.type === 'credit' 
-                            ? 'bg-green-100 text-green-600' 
-                            : 'bg-red-100 text-red-600'
-                        }`}>
-                          {transaction.type === 'credit' ? (
-                            <ArrowDownLeft className="h-4 w-4" />
-                          ) : (
-                            <ArrowUpRight className="h-4 w-4" />
-                          )}
-                        </div>
-                        <div>
-                          <div className="font-medium">{transaction.description}</div>
-                          <div className="text-sm text-muted-foreground">{transaction.date}</div>
+          <TabsContent value="profil" className="space-y-6 animate-fade-in">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Profile Information */}
+              <div className="lg:col-span-2 space-y-6">
+                <Card className="card-glow animate-scale-in">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <User className="h-5 w-5" />
+                      Informations personnelles
+                    </CardTitle>
+                    <CardDescription>Gérez vos informations de profil</CardDescription>
+                  </CardHeader>
+                  <CardContent className="space-y-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-2">
+                        <Label htmlFor="name">Nom complet</Label>
+                        <Input id="name" value={userProfile.name} readOnly />
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="email">Email</Label>
+                        <div className="flex items-center gap-2">
+                          <Mail className="h-4 w-4 text-muted-foreground" />
+                          <Input id="email" value={userProfile.email} readOnly />
                         </div>
                       </div>
-                      <div className={`font-semibold ${
-                        transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
-                      }`}>
-                        {transaction.type === 'credit' ? '+' : '-'}£{Math.abs(transaction.amount).toFixed(2)}
+                      <div className="space-y-2">
+                        <Label htmlFor="phone">Téléphone</Label>
+                        <div className="flex items-center gap-2">
+                          <Phone className="h-4 w-4 text-muted-foreground" />
+                          <Input id="phone" value={userProfile.phone} readOnly />
+                        </div>
+                      </div>
+                      <div className="space-y-2">
+                        <Label htmlFor="customer-since">Client depuis</Label>
+                        <Input id="customer-since" value={userProfile.customerSince} readOnly />
                       </div>
                     </div>
-                  ))}
-                </div>
-                <Button variant="outline" className="w-full mt-4">
-                  View all transactions
-                </Button>
-              </CardContent>
-            </Card>
-          </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="address">Adresse</Label>
+                      <div className="flex items-start gap-2">
+                        <MapPin className="h-4 w-4 text-muted-foreground mt-3" />
+                        <Input id="address" value={userProfile.address} readOnly />
+                      </div>
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="branch">Agence préférée</Label>
+                      <Input id="branch" value={userProfile.preferredBranch} readOnly />
+                    </div>
+                    <div className="flex gap-2 pt-4">
+                      <Button variant="outline" className="hover-scale">
+                        <Settings className="mr-2 h-4 w-4" />
+                        Modifier le profil
+                      </Button>
+                      <Button variant="outline" className="hover-scale">
+                        Changer le mot de passe
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
 
-          {/* Quick Actions Sidebar */}
-          <div className="space-y-6">
-            <Card>
-              <CardHeader>
-                <CardTitle>Quick actions</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <Button className="w-full justify-start" variant="outline">
-                  <ArrowUpRight className="mr-2 h-4 w-4" />
-                  Transfer money
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  <CreditCard className="mr-2 h-4 w-4" />
-                  Pay bills
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  <PiggyBank className="mr-2 h-4 w-4" />
-                  Set up savings goal
-                </Button>
-                <Button className="w-full justify-start" variant="outline">
-                  📊 View spending insights
-                </Button>
-              </CardContent>
-            </Card>
+                {/* Account Overview in Profile */}
+                <Card className="card-glow animate-scale-in" style={{animationDelay: "0.1s"}}>
+                  <CardHeader>
+                    <div className="flex items-center justify-between">
+                      <CardTitle>Vos comptes</CardTitle>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => setShowBalance(!showBalance)}
+                      >
+                        {showBalance ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+                        <span className="ml-2">{showBalance ? "Masquer" : "Afficher"} les soldes</span>
+                      </Button>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-4">
+                      {accounts.map((account, index) => (
+                        <div key={index} className="border rounded-lg p-4 hover:bg-muted/20 transition-colors duration-200">
+                          <div className="flex items-center justify-between">
+                            <div>
+                              <div className="font-medium">{account.name}</div>
+                              <div className="text-sm text-muted-foreground">
+                                {account.type} • {account.sortCode} • {account.accountNumber}
+                              </div>
+                            </div>
+                            <div className="text-right">
+                              <div className="text-xl font-bold">
+                                {showBalance ? `£${account.balance.toFixed(2)}` : "••••"}
+                              </div>
+                              <div className="text-sm text-muted-foreground">
+                                Disponible: {showBalance ? `£${account.available.toFixed(2)}` : "••••"}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Your products</CardTitle>
-              </CardHeader>
-              <CardContent className="space-y-3">
-                <div className="text-sm">
-                  <div className="font-medium">Credit Card</div>
-                  <div className="text-muted-foreground">£1,200 available</div>
-                </div>
-                <div className="text-sm">
-                  <div className="font-medium">Mortgage</div>
-                  <div className="text-muted-foreground">Next payment: £850</div>
-                </div>
-                <Button variant="outline" size="sm" className="w-full">
-                  View all products
-                </Button>
-              </CardContent>
-            </Card>
+              {/* Profile Actions Sidebar */}
+              <div className="space-y-6">
+                <Card className="animate-slide-in-right">
+                  <CardHeader>
+                    <CardTitle>Actions rapides</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      <Settings className="mr-2 h-4 w-4" />
+                      Paramètres du compte
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      Gérer les cartes
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      📧 Préférences notifications
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      🔒 Sécurité & confidentialité
+                    </Button>
+                  </CardContent>
+                </Card>
 
-            <Card>
-              <CardHeader>
-                <CardTitle>Security center</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <span className="text-sm">Security score</span>
-                    <span className="text-sm font-medium text-green-600">Excellent</span>
-                  </div>
-                  <div className="w-full bg-gray-200 rounded-full h-2">
-                    <div className="bg-green-600 h-2 rounded-full" style={{width: "90%"}}></div>
-                  </div>
-                  <Button variant="outline" size="sm" className="w-full">
-                    Review settings
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </div>
+                <Card className="animate-slide-in-right" style={{animationDelay: "0.1s"}}>
+                  <CardHeader>
+                    <CardTitle>Support</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button variant="outline" size="sm" className="w-full">
+                      Contacter le support
+                    </Button>
+                    <Button variant="outline" size="sm" className="w-full">
+                      FAQ & Aide
+                    </Button>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+
+          <TabsContent value="transfert" className="space-y-6 animate-fade-in">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {/* Transactions History */}
+              <div className="lg:col-span-2 space-y-6">
+                <Card className="card-glow animate-scale-in">
+                  <CardHeader>
+                    <CardTitle className="flex items-center gap-2">
+                      <ArrowUpRight className="h-5 w-5" />
+                      Historique des transactions
+                    </CardTitle>
+                    <CardDescription>Toutes vos transactions récentes</CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      {transactions.map((transaction, index) => (
+                        <div key={index} className="flex items-center justify-between py-3 border-b last:border-b-0 hover:bg-muted/20 transition-colors duration-200 rounded p-3 hover-lift animate-fade-in" style={{animationDelay: `${index * 0.05}s`}}>
+                          <div className="flex items-center space-x-4">
+                            <div className={`p-2 rounded-full ${
+                              transaction.type === 'credit' 
+                                ? 'bg-green-100 text-green-600' 
+                                : 'bg-red-100 text-red-600'
+                            }`}>
+                              {transaction.type === 'credit' ? (
+                                <ArrowDownLeft className="h-4 w-4" />
+                              ) : (
+                                <ArrowUpRight className="h-4 w-4" />
+                              )}
+                            </div>
+                            <div>
+                              <div className="font-medium">{transaction.description}</div>
+                              <div className="text-sm text-muted-foreground">{transaction.date}</div>
+                              <div className="text-xs text-muted-foreground">{transaction.reference}</div>
+                            </div>
+                          </div>
+                          <div className="text-right">
+                            <div className={`font-semibold ${
+                              transaction.type === 'credit' ? 'text-green-600' : 'text-red-600'
+                            }`}>
+                              {transaction.type === 'credit' ? '+' : '-'}£{Math.abs(transaction.amount).toFixed(2)}
+                            </div>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="flex gap-2 mt-6">
+                      <Button variant="outline" className="flex-1">
+                        Exporter en PDF
+                      </Button>
+                      <Button variant="outline" className="flex-1">
+                        Filtrer par date
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Transfer Actions Sidebar */}
+              <div className="space-y-6">
+                <Card className="animate-slide-in-right">
+                  <CardHeader>
+                    <CardTitle>Nouveau transfert</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <Button className="w-full justify-start hover-scale" variant="default">
+                      <ArrowUpRight className="mr-2 h-4 w-4" />
+                      Virement bancaire
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      <CreditCard className="mr-2 h-4 w-4" />
+                      Paiement par carte
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      🌍 Virement international
+                    </Button>
+                    <Button className="w-full justify-start hover-scale" variant="outline">
+                      📱 Paiement mobile
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <Card className="animate-slide-in-right" style={{animationDelay: "0.1s"}}>
+                  <CardHeader>
+                    <CardTitle>Bénéficiaires récents</CardTitle>
+                  </CardHeader>
+                  <CardContent className="space-y-3">
+                    <div className="text-sm space-y-2">
+                      <div className="flex justify-between">
+                        <span className="font-medium">Marie Dupont</span>
+                        <span className="text-muted-foreground">Il y a 2 jours</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Pierre Martin</span>
+                        <span className="text-muted-foreground">Il y a 1 semaine</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="font-medium">Société ABC</span>
+                        <span className="text-muted-foreground">Il y a 2 semaines</span>
+                      </div>
+                    </div>
+                    <Button variant="outline" size="sm" className="w-full">
+                      Voir tous les bénéficiaires
+                    </Button>
+                  </CardContent>
+                </Card>
+
+                <Card className="animate-slide-in-right" style={{animationDelay: "0.2s"}}>
+                  <CardHeader>
+                    <CardTitle>Statistiques</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="space-y-3">
+                      <div className="flex justify-between">
+                        <span className="text-sm">Ce mois</span>
+                        <span className="text-sm font-medium">12 transactions</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Total envoyé</span>
+                        <span className="text-sm font-medium">£2,847.50</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-sm">Total reçu</span>
+                        <span className="text-sm font-medium">£2,535.50</span>
+                      </div>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   );
