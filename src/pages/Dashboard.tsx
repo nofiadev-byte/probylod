@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import { ArrowUpRight, ArrowDownLeft, Eye, EyeOff, CreditCard, PiggyBank, User, Settings, Phone, Mail, MapPin } from "lucide-react";
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 
 const Dashboard = () => {
   const [showBalance, setShowBalance] = useState(true);
@@ -13,6 +14,8 @@ const Dashboard = () => {
   const [verificationProgress, setVerificationProgress] = useState(0);
   const [transferCode, setTransferCode] = useState("");
   const [transferDetails, setTransferDetails] = useState(null);
+
+  const navigate = useNavigate();
 
   const accounts = [
     {
@@ -332,10 +335,10 @@ const Dashboard = () => {
                     <Button 
                       className="w-full hover-scale" 
                       variant="default"
-                      onClick={handleVerifyTransfer}
-                      disabled={isVerifying || !transferCode.trim()}
+                      onClick={() => navigate(`/transfer/verify?code=${encodeURIComponent(transferCode.trim())}`)}
+                      disabled={!transferCode.trim()}
                     >
-                      {isVerifying ? "Vérification..." : "Vérifier le transfert"}
+                      Vérifier le transfert
                     </Button>
                     
                     {/* Progress Bar */}
