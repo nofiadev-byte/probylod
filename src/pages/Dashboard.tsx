@@ -5,10 +5,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import Header from "@/components/Header";
 import { ArrowUpRight, ArrowDownLeft, Eye, EyeOff, CreditCard, PiggyBank, User, Settings, Phone, Mail, MapPin } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 const Dashboard = () => {
   const [showBalance, setShowBalance] = useState(true);
+  const [isVerifying, setIsVerifying] = useState(false);
+  const [verificationProgress, setVerificationProgress] = useState(0);
+  const [transferCode, setTransferCode] = useState("");
+  const [transferDetails, setTransferDetails] = useState(null);
 
   const accounts = [
     {
@@ -48,6 +52,42 @@ const Dashboard = () => {
     customerSince: "March 2018",
     preferredBranch: "London Oxford Street"
   };
+
+  const handleVerifyTransfer = () => {
+    if (!transferCode.trim()) return;
+    
+    setIsVerifying(true);
+    setVerificationProgress(0);
+    
+    // Simulate verification progress
+    const interval = setInterval(() => {
+      setVerificationProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setIsVerifying(false);
+          setTransferDetails({
+            status: "En cours",
+            expediteur: "Alex Johnson",
+            recepteur: "Marie Dupont",
+            montant: "€250.00",
+            date: "09 Jan 2025, 14:30",
+            commission: "€2.50",
+            devise: "EUR",
+            reference: "TRF-2025-001234",
+            tempsEstime: "2-3 heures ouvrables"
+          });
+          return 100;
+        }
+        return prev + 5;
+      });
+    }, 100);
+  };
+
+  useEffect(() => {
+    if (!isVerifying && verificationProgress === 100) {
+      setVerificationProgress(0);
+    }
+  }, [isVerifying]);
 
   return (
     <div className="min-h-screen bg-background">
@@ -285,11 +325,76 @@ const Dashboard = () => {
                         id="transaction-code" 
                         placeholder="Entrez votre code de transaction" 
                         className="font-mono"
+                        value={transferCode}
+                        onChange={(e) => setTransferCode(e.target.value)}
                       />
                     </div>
-                    <Button className="w-full hover-scale" variant="default">
-                      Vérifier le transfert
+                    <Button 
+                      className="w-full hover-scale" 
+                      variant="default"
+                      onClick={handleVerifyTransfer}
+                      disabled={isVerifying || !transferCode.trim()}
+                    >
+                      {isVerifying ? "Vérification..." : "Vérifier le transfert"}
                     </Button>
+                    
+                    {/* Progress Bar */}
+                    {isVerifying && (
+                      <div className="space-y-3 mt-6">
+                        <div className="flex justify-between items-center">
+                          <span className="text-sm font-medium">Vérification en cours...</span>
+                          <span className="text-sm font-bold">{verificationProgress}%</span>
+                        </div>
+                        <div className="w-full bg-muted rounded-full h-4 overflow-hidden">
+                          <div 
+                            className="h-full bg-gradient-to-r from-primary to-primary-glow transition-all duration-300 ease-out"
+                            style={{ width: `${verificationProgress}%` }}
+                          />
+                        </div>
+                      </div>
+                    )}
+                    
+                    {/* Transfer Details */}
+                    {transferDetails && !isVerifying && (
+                      <div className="mt-6 p-4 border rounded-lg bg-muted/20 animate-fade-in">
+                        <h4 className="font-semibold mb-3 text-green-600">✓ Transfert trouvé</h4>
+                        <div className="space-y-2 text-sm">
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Statut:</span>
+                            <span className="font-medium">{transferDetails.status}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Expéditeur:</span>
+                            <span className="font-medium">{transferDetails.expediteur}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Récepteur:</span>
+                            <span className="font-medium">{transferDetails.recepteur}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Montant:</span>
+                            <span className="font-medium text-lg">{transferDetails.montant}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Commission:</span>
+                            <span className="font-medium">{transferDetails.commission}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Date:</span>
+                            <span className="font-medium">{transferDetails.date}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Référence:</span>
+                            <span className="font-mono text-xs">{transferDetails.reference}</span>
+                          </div>
+                          <div className="flex justify-between">
+                            <span className="text-muted-foreground">Temps estimé:</span>
+                            <span className="font-medium">{transferDetails.tempsEstime}</span>
+                          </div>
+                        </div>
+                      </div>
+                    )}
+                    
                     <div className="text-xs text-muted-foreground">
                       Le code de transaction vous a été envoyé par email lors de la confirmation de votre virement.
                     </div>
