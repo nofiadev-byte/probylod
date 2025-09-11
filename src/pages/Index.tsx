@@ -25,7 +25,7 @@ import {
 } from "lucide-react";
 
 // Import des images
-import bankingHero from "@/assets/banking-hero.jpg";
+import heroHomeDog from "@/assets/hero-home-dog.jpg";
 import securityIllustration from "@/assets/security-illustration.jpg";
 import mobileBanking from "@/assets/mobile-banking.jpg";
 import customerSupport from "@/assets/customer-support.jpg";
@@ -35,73 +35,65 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Header />
       
-      {/* Hero Section Amélioré */}
-      <section className="relative overflow-hidden">
-        {/* Background avec gradient héro élégant */}
-        <div className="absolute inset-0 hero-background"></div>
+      {/* Hero Section inspiré de Lloyds */}
+      <section className="relative h-screen overflow-hidden">
+        {/* Image de fond */}
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
+          style={{
+            backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${heroHomeDog})`
+          }}
+        />
         
-        {/* Motifs géométriques animés */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-20 left-10 w-32 h-32 border border-primary-foreground/30 rounded-full animate-bounce-gentle"></div>
-          <div className="absolute top-40 right-20 w-24 h-24 border border-primary-foreground/20 rounded-lg rotate-45 animate-pulse"></div>
-          <div className="absolute bottom-20 left-1/3 w-40 h-40 border border-primary-foreground/15 rounded-full animate-glow"></div>
-          <div className="absolute top-1/2 right-1/3 w-16 h-16 border border-primary-foreground/25 rounded-full animate-bounce-gentle" style={{animationDelay: "1s"}}></div>
+        <div className="relative container mx-auto px-4 h-full flex items-center">
+          <div className="max-w-2xl text-white">
+            <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              Votre première maison est plus proche que vous ne le pensez
+            </h1>
+            
+            <p className="text-xl mb-8 opacity-90">
+              Seulement 5% d'apport nécessaire. L'octroi de crédit est soumis à l'étude de votre dossier.
+            </p>
+            
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold px-8">
+              <Link to="/mortgages">
+                Prêts primo-accédants
+              </Link>
+            </Button>
+          </div>
         </div>
 
-        <div className="relative container mx-auto px-4 py-24 lg:py-32">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div className="text-primary-foreground animate-fade-in">
-              <div className="inline-flex items-center px-4 py-2 glass-effect rounded-full mb-6">
-                <Award className="w-4 h-4 mr-2 text-accent" />
-                <span className="text-sm font-medium">Banque de l'année 2024</span>
-              </div>
+        {/* Barre de services en bas */}
+        <div className="absolute bottom-0 left-0 right-0 bg-primary/95 backdrop-blur-sm">
+          <div className="container mx-auto px-4">
+            <div className="grid grid-cols-2 md:grid-cols-4">
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+                <Link to="/calculator" className="flex items-center space-x-3">
+                  <Calculator className="w-5 h-5" />
+                  <span>Calculateur de prêt</span>
+                </Link>
+              </Button>
               
-              <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-                Votre avenir 
-                <span className="block gradient-text">
-                  financier
-                </span>
-                commence ici
-              </h1>
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+                <Link to="/help" className="flex items-center space-x-3">
+                  <HelpCircle className="w-5 h-5" />
+                  <span>Aide financière</span>
+                </Link>
+              </Button>
               
-              <p className="text-xl mb-8 opacity-90 leading-relaxed">
-                Des solutions bancaires modernes et sécurisées pour accompagner vos projets. 
-                Plus de 2 millions de clients nous font confiance.
-              </p>
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+                <Link to="/security" className="flex items-center space-x-3">
+                  <Shield className="w-5 h-5" />
+                  <span>Protection contre la fraude</span>
+                </Link>
+              </Button>
               
-              <div className="flex flex-col sm:flex-row gap-4">
-                <Button asChild size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 font-semibold px-8 hover-lift">
-                  <Link to="/register">
-                    Ouvrir un compte
-                    <ArrowRight className="ml-2 h-5 w-5" />
-                  </Link>
-                </Button>
-                <Button asChild variant="outline" size="lg" className="glass-effect border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10">
-                  <Link to="/private-banking">Services Premium</Link>
-                </Button>
-              </div>
-            </div>
-            
-            <div className="relative animate-fade-in">
-              {/* Image Hero avec overlay élégant */}
-              <div className="relative rounded-3xl overflow-hidden shadow-floating">
-                <img 
-                  src={bankingHero} 
-                  alt="Interface bancaire moderne" 
-                  className="w-full h-auto object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/20"></div>
-                
-                {/* Dashboard overlay moderne */}
-                <div className="absolute bottom-6 left-6 right-6 glass-effect rounded-2xl p-6">
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-primary-foreground/80 text-sm font-medium">Solde total</span>
-                    <TrendingUp className="w-5 h-5 text-accent" />
-                  </div>
-                  <div className="text-3xl font-bold text-primary-foreground mb-2">24 567,80 €</div>
-                  <div className="text-accent text-sm font-medium">+2.3% ce mois</div>
-                </div>
-              </div>
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none">
+                <Link to="/login" className="flex items-center space-x-3">
+                  <Users className="w-5 h-5" />
+                  <span>Se connecter</span>
+                </Link>
+              </Button>
             </div>
           </div>
         </div>
