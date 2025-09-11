@@ -23,10 +23,9 @@ const App = () => (
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />
-          <Route path="/auth" element={<Auth />} />
-          <Route path="/auth/confirmation" element={<AuthConfirmation />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
+          <Route path="/auth/confirmation" element={<AuthConfirmation />} />
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/private-banking" element={<PrivateBanking />} />
           <Route path="/transfer/verify" element={<TransferVerification />} />
