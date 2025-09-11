@@ -148,7 +148,8 @@ export default {
         "bounce-gentle": "bounce-gentle 2s ease-in-out infinite",
         "glow": "glow 2s ease-in-out infinite alternate",
         "enter": "fade-in 0.3s ease-out",
-        "exit": "fade-out 0.3s ease-out"
+        "exit": "fade-out 0.3s ease-out",
+        "pulse": "pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite"
       },
     },
   },
