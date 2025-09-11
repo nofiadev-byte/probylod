@@ -30,6 +30,7 @@ import mobileAppMockup from "@/assets/mobile-app-mockup.png";
 import mortgageCouple from "@/assets/mortgage-couple.jpg";
 import savingsPiggy from "@/assets/savings-piggy.jpg";
 import seniorBanking from "@/assets/senior-banking.jpg";
+import happyWomanGreen from "@/assets/happy-woman-green.jpg";
 import securityIllustration from "@/assets/security-illustration.jpg";
 import mobileBanking from "@/assets/mobile-banking.jpg";
 import customerSupport from "@/assets/customer-support.jpg";
@@ -245,6 +246,39 @@ const Index = () => {
                   <Button variant="outline" className="self-start border-gray-300 text-gray-700 hover:bg-gray-50">
                     Explorer nos comptes Silver
                   </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Remortgage */}
+      <section className="py-20 bg-green-100">
+        <div className="container mx-auto px-4">
+          <div className="max-w-6xl mx-auto">
+            <div className="bg-white rounded-3xl overflow-hidden shadow-lg">
+              <div className="grid grid-cols-1 lg:grid-cols-2 items-center">
+                {/* Côté gauche avec le texte */}
+                <div className="p-12">
+                  <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-8 leading-tight">
+                    Faites-nous confiance pour votre prochain prêt immobilier
+                  </h2>
+                  
+                  <Button asChild size="lg" className="bg-black text-white hover:bg-gray-800 px-8 py-4 text-lg font-semibold">
+                    <Link to="/remortgage">
+                      Renégocier avec nous
+                    </Link>
+                  </Button>
+                </div>
+                
+                {/* Côté droit avec l'image */}
+                <div className="relative h-96 lg:h-full">
+                  <img 
+                    src={happyWomanGreen} 
+                    alt="Femme souriante en pull vert" 
+                    className="w-full h-full object-cover"
+                  />
                 </div>
               </div>
             </div>
