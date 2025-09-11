@@ -13,7 +13,7 @@ const Register = () => {
   const [formData, setFormData] = useState({
     // Personal Info
     firstName: "",
-    middleName: "",
+    secondName: "",
     lastName: "",
     username: "",
     
@@ -24,7 +24,7 @@ const Register = () => {
     
     // Account Setup
     accountType: "",
-    pin: "",
+    transactionCode: "",
     
     // Security
     password: "",
@@ -147,6 +147,7 @@ const Register = () => {
       case 1:
         return formData.firstName.trim() !== "" && 
                formData.lastName.trim() !== "" && 
+               formData.secondName.trim() !== "" &&
                formData.username.trim() !== "";
       case 2:
         return formData.email.trim() !== "" && 
@@ -154,7 +155,7 @@ const Register = () => {
                formData.country !== "";
       case 3:
         return formData.accountType !== "" && 
-               formData.pin.length === 4;
+               formData.transactionCode.trim() !== "";
       case 4:
         return formData.password.length >= 8 && 
                formData.confirmPassword !== "" &&
@@ -169,6 +170,7 @@ const Register = () => {
       case 1:
         if (!formData.firstName.trim()) return "Le prénom est obligatoire";
         if (!formData.lastName.trim()) return "Le nom de famille est obligatoire";
+        if (!formData.secondName.trim()) return "Le deuxième nom est obligatoire";
         if (!formData.username.trim()) return "Le nom d'utilisateur est obligatoire";
         break;
       case 2:
@@ -178,7 +180,7 @@ const Register = () => {
         break;
       case 3:
         if (!formData.accountType) return "Le type de compte est obligatoire";
-        if (formData.pin.length !== 4) return "Le PIN doit contenir 4 chiffres";
+        if (!formData.transactionCode.trim()) return "Le code de transaction est obligatoire";
         break;
       case 4:
         if (formData.password.length < 8) return "Le mot de passe doit contenir au moins 8 caractères";
@@ -214,12 +216,13 @@ const Register = () => {
                 />
               </div>
               <div className="space-y-2">
-                <Label htmlFor="middleName">Middle Name</Label>
+                <Label htmlFor="secondName">Deuxième nom *</Label>
                 <Input
-                  id="middleName"
-                  value={formData.middleName}
-                  onChange={(e) => updateFormData("middleName", e.target.value)}
-                  placeholder="David"
+                  id="secondName"
+                  value={formData.secondName}
+                  onChange={(e) => updateFormData("secondName", e.target.value)}
+                  placeholder="Votre deuxième nom"
+                  required
                 />
               </div>
             </div>
@@ -369,18 +372,16 @@ const Register = () => {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="pin">Transaction PIN (4 digits) *</Label>
+                <Label htmlFor="transactionCode">Code de transaction *</Label>
                 <Input
-                  id="pin"
-                  type="password"
-                  value={formData.pin}
-                  onChange={(e) => updateFormData("pin", e.target.value)}
-                  placeholder="••••"
-                  maxLength={4}
-                  className="font-mono tracking-widest text-center"
+                  id="transactionCode"
+                  type="text"
+                  value={formData.transactionCode}
+                  onChange={(e) => updateFormData("transactionCode", e.target.value)}
+                  placeholder="Entrez votre code de transaction"
                   required
                 />
-                <p className="text-xs text-muted-foreground">Your PIN will be required to authorize transactions</p>
+                <p className="text-xs text-muted-foreground">Ce code sera utilisé pour identifier vos transactions</p>
               </div>
             </div>
           </div>

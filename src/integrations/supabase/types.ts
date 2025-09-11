@@ -64,6 +64,7 @@ export type Database = {
       }
       profiles: {
         Row: {
+          account_type: string | null
           address: string | null
           balance: number | null
           city: string | null
@@ -76,10 +77,14 @@ export type Database = {
           last_name: string
           phone: string | null
           postal_code: string | null
+          second_name: string | null
           status: Database["public"]["Enums"]["user_status"] | null
+          transaction_code: string | null
           updated_at: string | null
+          username: string | null
         }
         Insert: {
+          account_type?: string | null
           address?: string | null
           balance?: number | null
           city?: string | null
@@ -92,10 +97,14 @@ export type Database = {
           last_name: string
           phone?: string | null
           postal_code?: string | null
+          second_name?: string | null
           status?: Database["public"]["Enums"]["user_status"] | null
+          transaction_code?: string | null
           updated_at?: string | null
+          username?: string | null
         }
         Update: {
+          account_type?: string | null
           address?: string | null
           balance?: number | null
           city?: string | null
@@ -108,8 +117,11 @@ export type Database = {
           last_name?: string
           phone?: string | null
           postal_code?: string | null
+          second_name?: string | null
           status?: Database["public"]["Enums"]["user_status"] | null
+          transaction_code?: string | null
           updated_at?: string | null
+          username?: string | null
         }
         Relationships: []
       }
