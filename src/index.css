@@ -191,10 +191,10 @@ All colors MUST be HSL.
     @apply opacity-0 translate-y-4 transition-all duration-500 ease-out;
   }
   
-  .stagger-animation.visible > *:nth-child(1) { @apply delay-100; animation: fade-in 0.5s 0.1s ease-out forwards; }
-  .stagger-animation.visible > *:nth-child(2) { @apply delay-200; animation: fade-in 0.5s 0.2s ease-out forwards; }
+  .stagger-animation.visible > *:nth-child(1) { @apply delay-75; animation: fade-in 0.5s 0.1s ease-out forwards; }
+  .stagger-animation.visible > *:nth-child(2) { @apply delay-150; animation: fade-in 0.5s 0.2s ease-out forwards; }
   .stagger-animation.visible > *:nth-child(3) { @apply delay-300; animation: fade-in 0.5s 0.3s ease-out forwards; }
-  .stagger-animation.visible > *:nth-child(4) { @apply delay-400; animation: fade-in 0.5s 0.4s ease-out forwards; }
+  .stagger-animation.visible > *:nth-child(4) { @apply delay-500; animation: fade-in 0.5s 0.4s ease-out forwards; }
   
   .hero-background {
     background: var(--gradient-hero);
