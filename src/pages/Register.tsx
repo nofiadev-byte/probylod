@@ -52,6 +52,15 @@ const Register = () => {
   const stepIcons = [User, Mail, CreditCard, Lock];
 
   const handleNext = () => {
+    if (!validateCurrentStep()) {
+      toast({
+        title: "Champs obligatoires manquants",
+        description: getStepErrorMessage(),
+        variant: "destructive",
+      });
+      return;
+    }
+    
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     }
@@ -131,6 +140,53 @@ const Register = () => {
 
   const updateFormData = (field: string, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
+  };
+
+  const validateCurrentStep = () => {
+    switch (currentStep) {
+      case 1:
+        return formData.firstName.trim() !== "" && 
+               formData.lastName.trim() !== "" && 
+               formData.username.trim() !== "";
+      case 2:
+        return formData.email.trim() !== "" && 
+               formData.phone.trim() !== "" && 
+               formData.country !== "";
+      case 3:
+        return formData.accountType !== "" && 
+               formData.pin.length === 4;
+      case 4:
+        return formData.password.length >= 8 && 
+               formData.confirmPassword !== "" &&
+               formData.password === formData.confirmPassword;
+      default:
+        return false;
+    }
+  };
+
+  const getStepErrorMessage = () => {
+    switch (currentStep) {
+      case 1:
+        if (!formData.firstName.trim()) return "Le prénom est obligatoire";
+        if (!formData.lastName.trim()) return "Le nom de famille est obligatoire";
+        if (!formData.username.trim()) return "Le nom d'utilisateur est obligatoire";
+        break;
+      case 2:
+        if (!formData.email.trim()) return "L'email est obligatoire";
+        if (!formData.phone.trim()) return "Le téléphone est obligatoire";
+        if (!formData.country) return "Le pays est obligatoire";
+        break;
+      case 3:
+        if (!formData.accountType) return "Le type de compte est obligatoire";
+        if (formData.pin.length !== 4) return "Le PIN doit contenir 4 chiffres";
+        break;
+      case 4:
+        if (formData.password.length < 8) return "Le mot de passe doit contenir au moins 8 caractères";
+        if (!formData.confirmPassword) return "La confirmation du mot de passe est obligatoire";
+        if (formData.password !== formData.confirmPassword) return "Les mots de passe ne correspondent pas";
+        break;
+    }
+    return "";
   };
 
   const renderStepContent = () => {
@@ -519,10 +575,10 @@ const Register = () => {
                 variant="outline"
                 onClick={handlePrevious}
                 disabled={currentStep === 1}
-                className="flex items-center"
+                className="flex items-center disabled:opacity-50"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Previous
+                Précédent
               </Button>
 
               {currentStep === totalSteps ? (
@@ -538,9 +594,10 @@ const Register = () => {
                 <Button
                   type="button"
                   onClick={handleNext}
-                  className="flex items-center bg-primary hover:bg-primary/90"
+                  disabled={!validateCurrentStep()}
+                  className="flex items-center bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Next
+                  Suivant
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               )}
@@ -549,9 +606,9 @@ const Register = () => {
 
           <div className="text-center pt-4">
             <p className="text-muted-foreground text-sm">
-              Already have an account?{" "}
+              Vous avez déjà un compte ?{" "}
               <Link to="/login" className="text-primary hover:underline font-medium">
-                Sign in instead
+                Se connecter
               </Link>
             </p>
           </div>
