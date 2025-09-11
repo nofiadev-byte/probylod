@@ -107,322 +107,102 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Section des statistiques */}
-      <section className="py-16 section-gradient">
+      {/* Section des fonctionnalités modernes */}
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 stagger-animation">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">2M+</div>
-              <div className="text-muted-foreground">Clients satisfaits</div>
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
+            <div className="group p-8 rounded-2xl bg-gradient-to-br from-primary/5 to-primary/10 hover:from-primary/10 hover:to-primary/20 transition-all duration-300 border border-primary/10">
+              <div className="w-12 h-12 bg-primary/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Shield className="w-6 h-6 text-primary" />
+              </div>
+              <h3 className="font-semibold mb-2">Sécurité bancaire</h3>
+              <p className="text-sm text-muted-foreground">Protection maximale de vos données</p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">15+</div>
-              <div className="text-muted-foreground">Années d'expertise</div>
+            
+            <div className="group p-8 rounded-2xl bg-gradient-to-br from-accent/5 to-accent/10 hover:from-accent/10 hover:to-accent/20 transition-all duration-300 border border-accent/10">
+              <div className="w-12 h-12 bg-accent/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Zap className="w-6 h-6 text-accent" />
+              </div>
+              <h3 className="font-semibold mb-2">Virements instantanés</h3>
+              <p className="text-sm text-muted-foreground">Transferts en temps réel 24h/24</p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">99.9%</div>
-              <div className="text-muted-foreground">Disponibilité</div>
+            
+            <div className="group p-8 rounded-2xl bg-gradient-to-br from-blue-500/5 to-blue-500/10 hover:from-blue-500/10 hover:to-blue-500/20 transition-all duration-300 border border-blue-500/10">
+              <div className="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Smartphone className="w-6 h-6 text-blue-500" />
+              </div>
+              <h3 className="font-semibold mb-2">App mobile</h3>
+              <p className="text-sm text-muted-foreground">Interface moderne et intuitive</p>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">4.8★</div>
-              <div className="text-muted-foreground">Note moyenne</div>
+            
+            <div className="group p-8 rounded-2xl bg-gradient-to-br from-green-500/5 to-green-500/10 hover:from-green-500/10 hover:to-green-500/20 transition-all duration-300 border border-green-500/10">
+              <div className="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <TrendingUp className="w-6 h-6 text-green-500" />
+              </div>
+              <h3 className="font-semibold mb-2">Investissements</h3>
+              <p className="text-sm text-muted-foreground">Faites croître votre patrimoine</p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Barre de services rapides améliorée */}
-      <section className="bg-card border-y shadow-card">
-        <div className="container mx-auto px-4 py-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <Button asChild variant="ghost" className="h-24 flex-col space-y-3 hover:bg-accent/10 group card-premium rounded-xl">
-              <Link to="/calculator">
-                <Calculator className="h-8 w-8 text-primary group-hover:scale-110 transition-transform group-hover:text-primary-glow" />
-                <span className="text-sm font-medium">Calculateur</span>
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" className="h-24 flex-col space-y-3 hover:bg-accent/10 group card-premium rounded-xl">
-              <Link to="/login">
-                <Shield className="h-8 w-8 text-primary group-hover:scale-110 transition-transform group-hover:text-primary-glow" />
-                <span className="text-sm font-medium">Connexion</span>
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" className="h-24 flex-col space-y-3 hover:bg-accent/10 group card-premium rounded-xl">
-              <Link to="/help">
-                <HelpCircle className="h-8 w-8 text-primary group-hover:scale-110 transition-transform group-hover:text-primary-glow" />
-                <span className="text-sm font-medium">Assistance</span>
-              </Link>
-            </Button>
-            <Button asChild variant="ghost" className="h-24 flex-col space-y-3 hover:bg-accent/10 group card-premium rounded-xl">
-              <Link to="/mobile-app">
-                <Smartphone className="h-8 w-8 text-primary group-hover:scale-110 transition-transform group-hover:text-primary-glow" />
-                <span className="text-sm font-medium">App mobile</span>
-              </Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      {/* Section des avantages avec images */}
-      <section className="py-24 bg-background">
+      {/* Section produits épurée */}
+      <section className="py-20 bg-muted/30">
         <div className="container mx-auto px-4">
-          <div className="text-center mb-20 section-fade-in">
-            <h2 className="text-5xl font-bold mb-6">Pourquoi nous choisir ?</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-              Une banque moderne qui met la technologie au service de vos besoins financiers, 
-              avec l'expertise et la confiance d'une institution reconnue.
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold mb-4">Nos solutions bancaires</h2>
+            <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
+              Des produits conçus pour simplifier votre vie financière
             </p>
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 stagger-animation">
-            <div className="text-center group card-premium bg-card rounded-2xl p-8">
-              <div className="relative mb-8">
-                <img 
-                  src={securityIllustration} 
-                  alt="Sécurité bancaire" 
-                  className="w-full h-48 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto -mt-8 relative z-10 shadow-elegant">
-                  <Shield className="w-8 h-8 text-primary" />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <Card className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden bg-white/80 backdrop-blur-sm">
+              <CardHeader className="pb-0">
+                <div className="w-full h-40 bg-gradient-to-br from-primary to-primary-glow rounded-lg mb-6 flex items-center justify-center">
+                  <CreditCard className="w-12 h-12 text-white" />
                 </div>
-              </div>
-              <h3 className="text-2xl font-semibold mb-4">Sécurité maximale</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Chiffrement de niveau bancaire et authentification multi-facteurs pour protéger vos données. 
-                Certification ISO 27001 et surveillance 24h/24.
-              </p>
-            </div>
-            
-            <div className="text-center group card-premium bg-card rounded-2xl p-8">
-              <div className="relative mb-8">
-                <img 
-                  src={mobileBanking} 
-                  alt="Banque mobile" 
-                  className="w-full h-48 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto -mt-8 relative z-10 shadow-elegant">
-                  <Smartphone className="w-8 h-8 text-primary" />
-                </div>
-              </div>
-              <h3 className="text-2xl font-semibold mb-4">100% Digital</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Gérez tous vos comptes depuis notre app primée, disponible 24h/24 et 7j/7. 
-                Interface intuitive et fonctionnalités avancées.
-              </p>
-            </div>
-            
-            <div className="text-center group card-premium bg-card rounded-2xl p-8">
-              <div className="relative mb-8">
-                <img 
-                  src={customerSupport} 
-                  alt="Support client" 
-                  className="w-full h-48 object-cover rounded-xl mb-4 group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="bg-primary/10 w-16 h-16 rounded-full flex items-center justify-center mx-auto -mt-8 relative z-10 shadow-elegant">
-                  <Users className="w-8 h-8 text-primary" />
-                </div>
-              </div>
-              <h3 className="text-2xl font-semibold mb-4">Support expert</h3>
-              <p className="text-muted-foreground leading-relaxed">
-                Une équipe de conseillers dédiés pour vous accompagner dans tous vos projets. 
-                Réponse garantie sous 2h en semaine.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section innovation et technologie */}
-      <section className="py-24 section-gradient">
-        <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div className="section-fade-in">
-              <h2 className="text-4xl font-bold mb-6">Innovation au cœur de la banque</h2>
-              <p className="text-xl text-muted-foreground mb-8 leading-relaxed">
-                Nous investissons massivement dans les technologies de pointe pour vous offrir 
-                une expérience bancaire unique et des services toujours plus performants.
-              </p>
-              
-              <div className="space-y-6">
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-xl">
-                    <Zap className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Virements instantanés</h4>
-                    <p className="text-muted-foreground">Transferts d'argent en temps réel, 24h/24 et 7j/7</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-xl">
-                    <Eye className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Intelligence artificielle</h4>
-                    <p className="text-muted-foreground">Analyse prédictive pour optimiser vos finances</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start space-x-4">
-                  <div className="bg-primary/10 p-3 rounded-xl">
-                    <Globe className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold mb-2">Réseau international</h4>
-                    <p className="text-muted-foreground">Accès à votre argent dans plus de 180 pays</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            
-            <div className="relative animate-fade-in">
-              <div className="grid grid-cols-2 gap-6">
-                <div className="space-y-6">
-                  <div className="card-premium bg-card p-6 rounded-2xl">
-                    <TrendingUp className="w-8 h-8 text-primary mb-4" />
-                    <h4 className="font-semibold mb-2">Croissance</h4>
-                    <p className="text-2xl font-bold text-primary">+127%</p>
-                    <p className="text-sm text-muted-foreground">Performance moyenne</p>
-                  </div>
-                  <div className="card-premium bg-card p-6 rounded-2xl">
-                    <Lock className="w-8 h-8 text-primary mb-4" />
-                    <h4 className="font-semibold mb-2">Sécurité</h4>
-                    <p className="text-2xl font-bold text-primary">100%</p>
-                    <p className="text-sm text-muted-foreground">Transactions protégées</p>
-                  </div>
-                </div>
-                <div className="space-y-6 mt-12">
-                  <div className="card-premium bg-card p-6 rounded-2xl">
-                    <Star className="w-8 h-8 text-primary mb-4" />
-                    <h4 className="font-semibold mb-2">Satisfaction</h4>
-                    <p className="text-2xl font-bold text-primary">98%</p>
-                    <p className="text-sm text-muted-foreground">Clients recommandent</p>
-                  </div>
-                  <div className="card-premium bg-card p-6 rounded-2xl">
-                    <HeartHandshake className="w-8 h-8 text-primary mb-4" />
-                    <h4 className="font-semibold mb-2">Confiance</h4>
-                    <p className="text-2xl font-bold text-primary">2M+</p>
-                    <p className="text-sm text-muted-foreground">Clients fidèles</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Produits et services améliorés */}
-      <section className="py-24 bg-background">
-        <div className="container mx-auto px-4">
-          <div className="text-center mb-20 section-fade-in">
-            <h2 className="text-5xl font-bold mb-6">Nos solutions</h2>
-            <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-              Des produits adaptés à chaque étape de votre vie, avec des conditions privilégiées
-            </p>
-          </div>
-          
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 stagger-animation">
-            <Card className="group hover-lift border-0 bg-gradient-to-br from-card to-card/80 shadow-card overflow-hidden">
-              <CardHeader className="pb-4">
-                <div className="bg-gradient-to-br from-blue-500 to-blue-600 w-full h-48 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
-                  <Home className="w-16 h-16 text-white relative z-10" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/20"></div>
-                  <div className="absolute top-4 right-4 bg-white/20 px-3 py-1 rounded-full">
-                    <span className="text-white text-sm font-medium">dès 1,2%</span>
-                  </div>
-                </div>
-                <CardTitle className="text-2xl">Crédit immobilier</CardTitle>
-                <CardDescription className="text-base">
-                  Taux attractifs dès 1,2% pour concrétiser votre projet immobilier
+                <CardTitle className="text-xl">Compte courant</CardTitle>
+                <CardDescription>
+                  Compte sans frais avec carte bancaire incluse
                 </CardDescription>
               </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-3 mb-6 text-sm">
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Simulation en ligne gratuite</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Réponse sous 48h</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Accompagnement personnalisé</span>
-                  </li>
-                </ul>
-                <Button asChild className="w-full hover-scale">
-                  <Link to="/mortgages">Simuler mon prêt</Link>
+              <CardContent>
+                <Button asChild className="w-full" variant="outline">
+                  <Link to="/register">Ouvrir maintenant</Link>
                 </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover-lift border-0 bg-gradient-to-br from-card to-card/80 shadow-card overflow-hidden">
-              <CardHeader className="pb-4">
-                <div className="bg-gradient-to-br from-green-500 to-green-600 w-full h-48 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
-                  <PiggyBank className="w-16 h-16 text-white relative z-10" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/20"></div>
-                  <div className="absolute top-4 right-4 bg-white/20 px-3 py-1 rounded-full">
-                    <span className="text-white text-sm font-medium">jusqu'à 4%</span>
-                  </div>
+            <Card className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden bg-white/80 backdrop-blur-sm">
+              <CardHeader className="pb-0">
+                <div className="w-full h-40 bg-gradient-to-br from-green-500 to-green-600 rounded-lg mb-6 flex items-center justify-center">
+                  <PiggyBank className="w-12 h-12 text-white" />
                 </div>
-                <CardTitle className="text-2xl">Livrets d'épargne</CardTitle>
-                <CardDescription className="text-base">
-                  Faites fructifier votre épargne avec nos livrets rémunérés
+                <CardTitle className="text-xl">Épargne</CardTitle>
+                <CardDescription>
+                  Livrets rémunérés jusqu'à 4% par an
                 </CardDescription>
               </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-3 mb-6 text-sm">
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Taux jusqu'à 4% brut/an</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Disponibilité immédiate</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Sans frais ni commission</span>
-                  </li>
-                </ul>
-                <Button asChild className="w-full hover-scale">
-                  <Link to="/savings">Découvrir nos livrets</Link>
+              <CardContent>
+                <Button asChild className="w-full" variant="outline">
+                  <Link to="/savings">Découvrir</Link>
                 </Button>
               </CardContent>
             </Card>
 
-            <Card className="group hover-lift border-0 bg-gradient-to-br from-card to-card/80 shadow-card overflow-hidden">
-              <CardHeader className="pb-4">
-                <div className="bg-gradient-to-br from-purple-500 to-purple-600 w-full h-48 rounded-xl mb-6 flex items-center justify-center relative overflow-hidden">
-                  <Building2 className="w-16 h-16 text-white relative z-10" />
-                  <div className="absolute inset-0 bg-gradient-to-br from-transparent to-black/20"></div>
-                  <div className="absolute top-4 right-4 bg-white/20 px-3 py-1 rounded-full">
-                    <span className="text-white text-sm font-medium">Premium</span>
-                  </div>
+            <Card className="group border-0 shadow-lg hover:shadow-xl transition-all duration-300 overflow-hidden bg-white/80 backdrop-blur-sm">
+              <CardHeader className="pb-0">
+                <div className="w-full h-40 bg-gradient-to-br from-accent to-yellow-500 rounded-lg mb-6 flex items-center justify-center">
+                  <Building2 className="w-12 h-12 text-white" />
                 </div>
-                <CardTitle className="text-2xl">Banque privée</CardTitle>
-                <CardDescription className="text-base">
-                  Services haut de gamme pour patrimoine supérieur à 500k€
+                <CardTitle className="text-xl">Services premium</CardTitle>
+                <CardDescription>
+                  Conseiller dédié et gestion de patrimoine
                 </CardDescription>
               </CardHeader>
-              <CardContent className="pt-0">
-                <ul className="space-y-3 mb-6 text-sm">
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Conseiller dédié</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Gestion de patrimoine</span>
-                  </li>
-                  <li className="flex items-center">
-                    <CheckCircle className="w-4 h-4 text-primary mr-3 flex-shrink-0" />
-                    <span>Services exclusifs</span>
-                  </li>
-                </ul>
-                <Button asChild className="w-full hover-scale">
+              <CardContent>
+                <Button asChild className="w-full" variant="outline">
                   <Link to="/private-banking">En savoir plus</Link>
                 </Button>
               </CardContent>
@@ -431,77 +211,66 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Section CTA améliorée */}
-      <section className="py-24 hero-background text-primary-foreground relative overflow-hidden">
-        {/* Motifs de fond */}
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-10 left-10 w-20 h-20 border border-primary-foreground/30 rounded-full animate-pulse"></div>
-          <div className="absolute bottom-10 right-10 w-32 h-32 border border-primary-foreground/20 rounded-lg rotate-45 animate-bounce-gentle"></div>
-        </div>
-        
-        <div className="container mx-auto px-4 text-center relative z-10">
-          <h2 className="text-5xl font-bold mb-6">Prêt à commencer ?</h2>
-          <p className="text-xl mb-8 opacity-90 max-w-3xl mx-auto leading-relaxed">
-            Rejoignez plus de 2 millions de clients qui ont choisi notre banque pour leurs projets financiers.
-            Ouverture de compte en 5 minutes, 100% en ligne.
+      {/* Section CTA moderne */}
+      <section className="py-20 bg-gradient-to-r from-primary to-primary-glow text-primary-foreground">
+        <div className="container mx-auto px-4 text-center">
+          <h2 className="text-4xl font-bold mb-6">Rejoignez-nous dès aujourd'hui</h2>
+          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
+            Ouverture de compte en 3 minutes, 100% digital et sécurisé
           </p>
-          <div className="flex flex-col sm:flex-row gap-6 justify-center">
-            <Button asChild size="lg" className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 hover-lift px-8">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90">
               <Link to="/register">
-                Ouvrir un compte gratuitement
+                Commencer maintenant
                 <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
-            <Button asChild variant="outline" size="lg" className="glass-effect border-primary-foreground/30 text-primary-foreground hover:bg-primary-foreground/10 px-8">
+            <Button asChild variant="outline" size="lg" className="border-white/30 text-white hover:bg-white/10">
               <Link to="/contact">Prendre rendez-vous</Link>
             </Button>
           </div>
         </div>
       </section>
 
-      {/* Footer amélioré */}
-      <footer className="bg-slate-900 text-white py-16">
+      {/* Footer minimal */}
+      <footer className="py-12 bg-slate-50 border-t">
         <div className="container mx-auto px-4">
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="font-bold mb-4">Particuliers</h3>
-              <ul className="space-y-3">
-                <li><Link to="/current-accounts" className="hover:text-primary transition-colors story-link">Comptes courants</Link></li>
-                <li><Link to="/savings" className="hover:text-primary transition-colors story-link">Épargne</Link></li>
-                <li><Link to="/mortgages" className="hover:text-primary transition-colors story-link">Crédits immobiliers</Link></li>
-                <li><Link to="/loans" className="hover:text-primary transition-colors story-link">Prêts personnels</Link></li>
+              <h4 className="font-semibold mb-3">Produits</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link to="/current-accounts" className="hover:text-primary">Comptes</Link></li>
+                <li><Link to="/savings" className="hover:text-primary">Épargne</Link></li>
+                <li><Link to="/loans" className="hover:text-primary">Crédits</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="font-bold mb-4">Support</h3>
-              <ul className="space-y-3">
-                <li><Link to="/help" className="hover:text-primary transition-colors story-link">Aide & support</Link></li>
-                <li><Link to="/contact" className="hover:text-primary transition-colors story-link">Nous contacter</Link></li>
-                <li><Link to="/security" className="hover:text-primary transition-colors story-link">Sécurité</Link></li>
-                <li><Link to="/complaints" className="hover:text-primary transition-colors story-link">Réclamations</Link></li>
+              <h4 className="font-semibold mb-3">Support</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link to="/help" className="hover:text-primary">Aide</Link></li>
+                <li><Link to="/contact" className="hover:text-primary">Contact</Link></li>
+                <li><Link to="/security" className="hover:text-primary">Sécurité</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="font-bold mb-4">À propos</h3>
-              <ul className="space-y-3">
-                <li><Link to="/about" className="hover:text-primary transition-colors story-link">Qui sommes-nous</Link></li>
-                <li><Link to="/careers" className="hover:text-primary transition-colors story-link">Carrières</Link></li>
-                <li><Link to="/news" className="hover:text-primary transition-colors story-link">Actualités</Link></li>
-                <li><Link to="/investors" className="hover:text-primary transition-colors story-link">Investisseurs</Link></li>
+              <h4 className="font-semibold mb-3">Entreprise</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link to="/about" className="hover:text-primary">À propos</Link></li>
+                <li><Link to="/careers" className="hover:text-primary">Carrières</Link></li>
+                <li><Link to="/news" className="hover:text-primary">Actualités</Link></li>
               </ul>
             </div>
             <div>
-              <h3 className="font-bold mb-4">Suivez-nous</h3>
-              <div className="flex space-x-4">
-                <Button variant="ghost" size="sm" className="hover-scale">Facebook</Button>
-                <Button variant="ghost" size="sm" className="hover-scale">Twitter</Button>
-                <Button variant="ghost" size="sm" className="hover-scale">LinkedIn</Button>
-              </div>
+              <h4 className="font-semibold mb-3">Légal</h4>
+              <ul className="space-y-2 text-sm text-muted-foreground">
+                <li><Link to="/terms" className="hover:text-primary">CGU</Link></li>
+                <li><Link to="/privacy" className="hover:text-primary">Confidentialité</Link></li>
+              </ul>
             </div>
           </div>
           
-          <div className="border-t border-slate-700 pt-8 text-center text-slate-400">
-            <p>&copy; 2024 Banque Moderne. Tous droits réservés. | Conditions générales | Politique de confidentialité</p>
+          <div className="border-t pt-8 text-center text-sm text-muted-foreground">
+            <p>&copy; 2024 Banque Moderne. Tous droits réservés.</p>
           </div>
         </div>
       </footer>
