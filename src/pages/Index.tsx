@@ -56,7 +56,7 @@ const Index = () => {
           <div className="max-w-2xl text-white slide-in-up">
             <h1 className="font-display text-5xl lg:text-6xl font-bold mb-6 leading-tight">
               Your first home is closer than 
-              <span className="block text-gradient-primary"> you think</span>
+              <span className="block text-white"> you think</span>
             </h1>
             
             <p className="text-xl mb-8 opacity-90">
