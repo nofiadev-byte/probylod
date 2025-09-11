@@ -98,9 +98,9 @@ const Index = () => {
               </Button>
               
               <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/20 rounded-none group transition-all duration-300">
-                <Link to="/login" className="flex items-center space-x-3">
+                <Link to="/auth" className="flex items-center space-x-3">
                   <Users className="w-5 h-5 group-hover:scale-110 transition-transform" />
-                  <span className="group-hover:text-white/90">Log on</span>
+                  <span className="group-hover:text-white/90">Se connecter</span>
                 </Link>
               </Button>
             </div>
