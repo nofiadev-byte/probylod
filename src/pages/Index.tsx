@@ -26,6 +26,7 @@ import {
 
 // Import des images
 import heroHomeDog from "@/assets/hero-home-dog.jpg";
+import mobileAppMockup from "@/assets/mobile-app-mockup.png";
 import securityIllustration from "@/assets/security-illustration.jpg";
 import mobileBanking from "@/assets/mobile-banking.jpg";
 import customerSupport from "@/assets/customer-support.jpg";
@@ -94,6 +95,74 @@ const Index = () => {
                   <span>Se connecter</span>
                 </Link>
               </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Your bank in your pocket */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
+                Votre banque dans votre poche
+              </h2>
+              <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+                Rejoignez les 10 millions de clients qui utilisent déjà notre application très bien notée.
+              </p>
+              
+              <div className="space-y-6 mb-8">
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                    <Smartphone className="w-6 h-6 text-green-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Gestion quotidienne</h4>
+                    <p className="text-gray-600">Suivez vos finances avec nos outils et insights</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
+                    <PiggyBank className="w-6 h-6 text-orange-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Épargne & Investissement</h4>
+                    <p className="text-gray-600">Construisez votre avenir financier</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center space-x-4">
+                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                    <CreditCard className="w-6 h-6 text-purple-600" />
+                  </div>
+                  <div>
+                    <h4 className="font-semibold text-gray-900">Emprunter</h4>
+                    <p className="text-gray-600">Vérifiez votre score de crédit et vos options</p>
+                  </div>
+                </div>
+              </div>
+              
+              <Button asChild variant="link" className="text-primary hover:text-primary-glow p-0 h-auto font-semibold text-lg">
+                <Link to="/app" className="flex items-center">
+                  En savoir plus sur notre app
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+              </Button>
+            </div>
+            
+            <div className="relative">
+              <div className="relative z-10">
+                <img 
+                  src={mobileAppMockup} 
+                  alt="Interface de l'application bancaire mobile" 
+                  className="w-full max-w-md mx-auto"
+                />
+              </div>
+              {/* Éléments décoratifs */}
+              <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-accent/10 rounded-full blur-xl"></div>
             </div>
           </div>
         </div>
