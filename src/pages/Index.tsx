@@ -312,8 +312,236 @@ const Index = () => {
               />
             </div>
           </div>
+          
+          {/* Contact options */}
+          <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div className="bg-gray-50 rounded-2xl p-8">
+              <div className="flex items-center mb-4">
+                <MessageCircle className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-xl font-bold">Live chat</h3>
+              </div>
+              <p className="text-gray-600 mb-4">
+                Chat with our team online for quick answers to your questions.
+              </p>
+              <Button className="bg-primary text-white hover:bg-primary/90">
+                Start live chat
+              </Button>
+            </div>
+            
+            <div className="bg-gray-50 rounded-2xl p-8">
+              <div className="flex items-center mb-4">
+                <Mail className="w-6 h-6 text-primary mr-3" />
+                <h3 className="text-xl font-bold">Email support</h3>
+              </div>
+              <p className="text-gray-600 mb-4">
+                Send us a message and we'll get back to you within 24 hours.
+              </p>
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary/10">
+                Send email
+              </Button>
+            </div>
+          </div>
         </div>
       </section>
+
+      {/* Independent service quality award results */}
+      <section className="py-20 bg-gray-50">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Independent service quality award results
+            </h2>
+            <p className="text-xl text-gray-600">
+              Recognised for our commitment to excellent customer service
+            </p>
+          </div>
+          
+          <div className="max-w-4xl mx-auto">
+            <div className="space-y-8">
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-lg font-semibold">Personal current accounts</span>
+                  <span className="text-lg font-bold text-primary">85%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-4">
+                  <div className="bg-red-500 h-4 rounded-full" style={{width: '85%'}}></div>
+                </div>
+              </div>
+              
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-lg font-semibold">Personal savings</span>
+                  <span className="text-lg font-bold text-primary">82%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-4">
+                  <div className="bg-orange-500 h-4 rounded-full" style={{width: '82%'}}></div>
+                </div>
+              </div>
+              
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-lg font-semibold">Business banking</span>
+                  <span className="text-lg font-bold text-primary">78%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-4">
+                  <div className="bg-yellow-500 h-4 rounded-full" style={{width: '78%'}}></div>
+                </div>
+              </div>
+              
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-lg font-semibold">Mortgages</span>
+                  <span className="text-lg font-bold text-primary">91%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-4">
+                  <div className="bg-green-500 h-4 rounded-full" style={{width: '91%'}}></div>
+                </div>
+              </div>
+              
+              <div>
+                <div className="flex justify-between items-center mb-3">
+                  <span className="text-lg font-semibold">Home insurance</span>
+                  <span className="text-lg font-bold text-primary">89%</span>
+                </div>
+                <div className="w-full bg-gray-200 rounded-full h-4">
+                  <div className="bg-blue-500 h-4 rounded-full" style={{width: '89%'}}></div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="mt-12 text-center">
+              <p className="text-gray-600">
+                Based on research by{" "}
+                <span className="font-semibold">Fairer Finance</span> into customer satisfaction
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Authorised push payment scams rankings */}
+      <section className="py-20 bg-white">
+        <div className="container mx-auto px-4">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">
+              Authorised push payment (APP) scams rankings in 2023
+            </h2>
+            <p className="text-xl text-gray-600">
+              How we compare to other major UK banks in preventing fraud
+            </p>
+          </div>
+          
+          <div className="max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12">
+              {/* Left column - Gross rate per 10,000 payments */}
+              <div className="bg-gray-50 rounded-2xl p-8">
+                <h3 className="text-2xl font-bold mb-6 text-center">
+                  Gross rate per 10,000 payments
+                </h3>
+                
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-primary rounded mr-3"></div>
+                      <span className="font-semibold">Lloyds</span>
+                    </div>
+                    <span className="text-2xl font-bold text-green-600">2.1</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-blue-600 rounded mr-3"></div>
+                      <span className="font-semibold">Barclays</span>
+                    </div>
+                    <span className="text-2xl font-bold">3.4</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-red-600 rounded mr-3"></div>
+                      <span className="font-semibold">Santander</span>
+                    </div>
+                    <span className="text-2xl font-bold">4.2</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-purple-600 rounded mr-3"></div>
+                      <span className="font-semibold">NatWest</span>
+                    </div>
+                    <span className="text-2xl font-bold">4.8</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-black rounded mr-3"></div>
+                      <span className="font-semibold">HSBC</span>
+                    </div>
+                    <span className="text-2xl font-bold">5.1</span>
+                  </div>
+                </div>
+              </div>
+              
+              {/* Right column - Gross losses per 10,000 payments */}
+              <div className="bg-gray-50 rounded-2xl p-8">
+                <h3 className="text-2xl font-bold mb-6 text-center">
+                  Gross losses per 10,000 payments
+                </h3>
+                
+                <div className="space-y-6">
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-primary rounded mr-3"></div>
+                      <span className="font-semibold">Lloyds</span>
+                    </div>
+                    <span className="text-2xl font-bold text-green-600">£11.90</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-blue-600 rounded mr-3"></div>
+                      <span className="font-semibold">Barclays</span>
+                    </div>
+                    <span className="text-2xl font-bold">£18.70</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-red-600 rounded mr-3"></div>
+                      <span className="font-semibold">Santander</span>
+                    </div>
+                    <span className="text-2xl font-bold">£22.40</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-purple-600 rounded mr-3"></div>
+                      <span className="font-semibold">NatWest</span>
+                    </div>
+                    <span className="text-2xl font-bold">£26.80</span>
+                  </div>
+                  
+                  <div className="flex items-center justify-between">
+                    <div className="flex items-center">
+                      <div className="w-8 h-8 bg-black rounded mr-3"></div>
+                      <span className="font-semibold">HSBC</span>
+                    </div>
+                    <span className="text-2xl font-bold">£31.20</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <div className="text-center">
+              <p className="text-gray-600">
+                Source: Payment Systems Regulator (PSR) data. Lower numbers indicate better fraud prevention.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* We're here to help your business grow section */}
 
       {/* Dog in garden section */}
       <section className="py-20 bg-gray-50">
