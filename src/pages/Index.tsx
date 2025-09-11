@@ -27,6 +27,9 @@ import {
 // Import des images
 import heroHomeDog from "@/assets/hero-home-dog.jpg";
 import mobileAppMockup from "@/assets/mobile-app-mockup.png";
+import mortgageCouple from "@/assets/mortgage-couple.jpg";
+import savingsPiggy from "@/assets/savings-piggy.jpg";
+import seniorBanking from "@/assets/senior-banking.jpg";
 import securityIllustration from "@/assets/security-illustration.jpg";
 import mobileBanking from "@/assets/mobile-banking.jpg";
 import customerSupport from "@/assets/customer-support.jpg";
@@ -163,6 +166,87 @@ const Index = () => {
               {/* Éléments décoratifs */}
               <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/10 rounded-full blur-2xl"></div>
               <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-accent/10 rounded-full blur-xl"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Section Our Products */}
+      <section className="py-0 bg-gray-50">
+        <div className="container mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-4 min-h-[600px]">
+            {/* Côté gauche vert avec titre */}
+            <div className="bg-primary flex items-center justify-center p-12">
+              <h2 className="text-4xl lg:text-5xl font-bold text-white text-center">
+                Nos Produits
+              </h2>
+            </div>
+            
+            {/* Cartes de produits */}
+            <div className="lg:col-span-3 grid grid-cols-1 md:grid-cols-3">
+              {/* Carte Mortgages */}
+              <div className="bg-white p-0 flex flex-col h-full">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src={mortgageCouple} 
+                    alt="Couple planning mortgage" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Prêts immobiliers</h3>
+                  <p className="text-gray-600 mb-6 flex-1 leading-relaxed">
+                    Trouvez l'offre de prêt immobilier qui correspond le mieux à vos besoins. 
+                    Explorez et comparez nos taux de prêt immobilier, ou demandez un prêt immobilier en ligne ou dans notre app.
+                  </p>
+                  <Button variant="outline" className="self-start border-gray-300 text-gray-700 hover:bg-gray-50">
+                    Découvrir nos offres de prêt
+                  </Button>
+                </div>
+              </div>
+
+              {/* Carte Savings */}
+              <div className="bg-white p-0 flex flex-col h-full border-l border-gray-200">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src={savingsPiggy} 
+                    alt="Savings concept" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Épargne</h3>
+                  <p className="text-gray-600 mb-6 flex-1 leading-relaxed">
+                    Quel que soit votre objectif d'épargne, notre gamme de comptes d'épargne peut vous aider. 
+                    Trouvez le bon compte pour vous.
+                  </p>
+                  <Button variant="outline" className="self-start border-gray-300 text-gray-700 hover:bg-gray-50">
+                    Voir nos produits d'épargne
+                  </Button>
+                </div>
+              </div>
+
+              {/* Carte Silver accounts */}
+              <div className="bg-white p-0 flex flex-col h-full border-l border-gray-200">
+                <div className="h-48 overflow-hidden">
+                  <img 
+                    src={seniorBanking} 
+                    alt="Senior banking" 
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-8 flex-1 flex flex-col">
+                  <h3 className="text-2xl font-bold mb-4 text-gray-900">Comptes Silver</h3>
+                  <p className="text-gray-600 mb-6 flex-1 leading-relaxed">
+                    Notre compte qui offre une gamme d'avantages d'assurance et sans frais 
+                    lors de l'utilisation de votre carte de débit à l'étranger, pour 11,50€ par mois. 
+                    Conditions générales applicables.
+                  </p>
+                  <Button variant="outline" className="self-start border-gray-300 text-gray-700 hover:bg-gray-50">
+                    Explorer nos comptes Silver
+                  </Button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
