@@ -17,27 +17,39 @@ All colors MUST be HSL.
     --popover: 0 0% 100%;
     --popover-foreground: 0 0% 0%;
 
-    /* Lloyds Bank Green */
-    --primary: 146 100% 33%;
+    /* Sophisticated Banking Colors */
+    --primary: 220 70% 25%;
     --primary-foreground: 0 0% 100%;
+    --primary-variant: 220 60% 35%;
 
-    --secondary: 0 0% 95%;
-    --secondary-foreground: 0 0% 0%;
+    --secondary: 210 20% 96%;
+    --secondary-foreground: 220 15% 25%;
 
-    --muted: 0 0% 95%;
+    --muted: 210 15% 96%;
     --muted-foreground: 0 0% 40%;
 
-    --accent: 146 100% 33%;
+    --accent: 210 100% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 90%;
-    --ring: 146 100% 33%;
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 220 70% 25%;
 
-    --radius: 0.5rem;
+    /* Gradients bancaires sophistiqués */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-variant)));
+    --gradient-hero: linear-gradient(135deg, hsl(220 70% 25%), hsl(210 100% 60%));
+    --gradient-section: linear-gradient(180deg, hsl(210 20% 98%), hsl(210 15% 96%));
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(210 15% 98%));
+    
+    /* Shadows avec couleurs primaires */
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.2);
+    --shadow-glow: 0 0 40px hsl(var(--accent) / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+
+    --radius: 0.75rem;
 
     --sidebar-background: 0 0% 98%;
 
@@ -57,33 +69,44 @@ All colors MUST be HSL.
   }
 
   .dark {
-    --background: 0 0% 5%;
-    --foreground: 0 0% 95%;
+    --background: 220 25% 5%;
+    --foreground: 210 15% 95%;
 
-    --card: 0 0% 8%;
-    --card-foreground: 0 0% 95%;
+    --card: 220 20% 8%;
+    --card-foreground: 210 15% 95%;
 
-    --popover: 0 0% 8%;
-    --popover-foreground: 0 0% 95%;
+    --popover: 220 20% 8%;
+    --popover-foreground: 210 15% 95%;
 
-    --primary: 146 100% 33%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 210 100% 60%;
+    --primary-foreground: 220 25% 5%;
+    --primary-variant: 210 80% 50%;
 
-    --secondary: 0 0% 15%;
-    --secondary-foreground: 0 0% 95%;
+    --secondary: 220 15% 15%;
+    --secondary-foreground: 210 15% 95%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 220 15% 15%;
+    --muted-foreground: 210 10% 60%;
 
-    --accent: 146 100% 33%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 210 100% 60%;
+    --accent-foreground: 220 25% 5%;
 
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 20%;
-    --input: 0 0% 20%;
-    --ring: 146 100% 33%;
+    --border: 220 15% 20%;
+    --input: 220 15% 20%;
+    --ring: 210 100% 60%;
+    
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-variant)));
+    --gradient-hero: linear-gradient(135deg, hsl(220 25% 5%), hsl(210 100% 60%));
+    --gradient-section: linear-gradient(180deg, hsl(220 20% 8%), hsl(220 15% 12%));
+    --gradient-card: linear-gradient(145deg, hsl(220 20% 8%), hsl(220 15% 10%));
+    
+    --shadow-elegant: 0 10px 30px -10px hsl(var(--primary) / 0.4);
+    --shadow-glow: 0 0 40px hsl(var(--accent) / 0.5);
+    --shadow-card: 0 4px 20px -4px hsl(var(--primary) / 0.3);
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -112,11 +135,11 @@ All colors MUST be HSL.
   }
   
   .hover-scale {
-    @apply transition-transform duration-200 hover:scale-105;
+    @apply transition-transform duration-300 hover:scale-105;
   }
   
   .hover-lift {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-lg;
+    @apply transition-all duration-500 hover:-translate-y-2 hover:shadow-card;
   }
   
   .animate-float {
@@ -128,6 +151,38 @@ All colors MUST be HSL.
   }
   
   .card-glow {
-    @apply transition-all duration-300 hover:shadow-[0_0_20px_rgba(0,166,81,0.3)];
+    @apply transition-all duration-500 hover:shadow-glow;
+  }
+  
+  .section-transition {
+    @apply relative before:absolute before:inset-0 before:bg-gradient-to-b before:from-transparent before:via-background/50 before:to-background before:pointer-events-none;
+  }
+  
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  .section-gradient {
+    background: var(--gradient-section);
+  }
+  
+  .card-gradient {
+    background: var(--gradient-card);
+  }
+  
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary via-accent to-primary-variant bg-clip-text text-transparent;
+  }
+  
+  .animate-in-view {
+    @apply opacity-0 translate-y-8 transition-all duration-700 ease-out;
+  }
+  
+  .animate-in-view.in-view {
+    @apply opacity-100 translate-y-0;
+  }
+  
+  .parallax-slow {
+    transform: translateY(calc(var(--scroll) * 0.5px));
   }
 }
