@@ -82,7 +82,7 @@ const Index = () => {
               </div>
             </div>
             
-            <div className="relative animate-slide-in-right">
+            <div className="relative animate-fade-in">
               {/* Image Hero avec overlay élégant */}
               <div className="relative rounded-3xl overflow-hidden shadow-floating">
                 <img 
@@ -276,7 +276,7 @@ const Index = () => {
               </div>
             </div>
             
-            <div className="relative animate-slide-in-left">
+            <div className="relative animate-fade-in">
               <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-6">
                   <div className="card-premium bg-card p-6 rounded-2xl">
