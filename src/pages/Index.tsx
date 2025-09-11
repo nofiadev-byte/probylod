@@ -53,52 +53,54 @@ const Index = () => {
         />
         
         <div className="relative container mx-auto px-4 h-full flex items-center">
-          <div className="max-w-2xl text-white">
-            <h1 className="text-5xl lg:text-6xl font-bold mb-6 leading-tight">
-              Your first home is closer than you think
+          <div className="max-w-2xl text-white slide-in-up">
+            <h1 className="font-display text-5xl lg:text-6xl font-bold mb-6 leading-tight">
+              Your first home is closer than 
+              <span className="block text-gradient-primary"> you think</span>
             </h1>
             
             <p className="text-xl mb-8 opacity-90">
               Just a 5% deposit needed. Lending is subject to status.
             </p>
             
-            <Button asChild size="lg" className="bg-white text-primary hover:bg-white/90 font-semibold px-8">
+            <Button asChild size="lg" className="btn-modern text-white font-semibold px-8 py-4 rounded-xl shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300">
               <Link to="/mortgages">
                 First time buyer mortgages
+                <ArrowRight className="ml-2 h-5 w-5" />
               </Link>
             </Button>
           </div>
         </div>
 
-        {/* Bottom navigation bar */}
-        <div className="absolute bottom-0 left-0 right-0 bg-primary/95 backdrop-blur-sm">
+        {/* Bottom navigation bar with enhanced styling */}
+        <div className="absolute bottom-0 left-0 right-0 bg-primary/95 backdrop-blur-lg border-t border-white/10">
           <div className="container mx-auto px-4">
             <div className="grid grid-cols-2 md:grid-cols-4">
-              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/20 rounded-none border-r border-white/20 group transition-all duration-300">
                 <Link to="/calculator" className="flex items-center space-x-3">
-                  <Calculator className="w-5 h-5" />
-                  <span>Mortgage Calculator</span>
+                  <Calculator className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <span className="group-hover:text-white/90">Mortgage Calculator</span>
                 </Link>
               </Button>
               
-              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/20 rounded-none border-r border-white/20 group transition-all duration-300">
                 <Link to="/help" className="flex items-center space-x-3">
-                  <HelpCircle className="w-5 h-5" />
-                  <span>Help with money worries</span>
+                  <HelpCircle className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <span className="group-hover:text-white/90">Help with money worries</span>
                 </Link>
               </Button>
               
-              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none border-r border-white/20">
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/20 rounded-none border-r border-white/20 group transition-all duration-300">
                 <Link to="/security" className="flex items-center space-x-3">
-                  <Shield className="w-5 h-5" />
-                  <span>Protecting yourself from fraud</span>
+                  <Shield className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <span className="group-hover:text-white/90">Protecting yourself from fraud</span>
                 </Link>
               </Button>
               
-              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/10 rounded-none">
+              <Button asChild variant="ghost" className="h-16 text-white hover:bg-white/20 rounded-none group transition-all duration-300">
                 <Link to="/login" className="flex items-center space-x-3">
-                  <Users className="w-5 h-5" />
-                  <span>Log on</span>
+                  <Users className="w-5 h-5 group-hover:scale-110 transition-transform" />
+                  <span className="group-hover:text-white/90">Log on</span>
                 </Link>
               </Button>
             </div>
@@ -106,64 +108,69 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Your bank in your pocket Section */}
-      <section className="py-20 bg-white">
+      {/* Your bank in your pocket Section with enhanced styling */}
+      <section className="py-20 bg-gradient-to-br from-white via-gray-50 to-white bg-mesh">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            <div>
-              <h2 className="text-4xl lg:text-5xl font-bold mb-6 text-gray-900">
-                Your bank in your pocket
+            <div className="fade-in-scale">
+              <h2 className="font-display text-4xl lg:text-5xl font-bold mb-6 text-gray-900 leading-tight">
+                Your bank in your 
+                <span className="text-gradient-primary"> pocket</span>
               </h2>
               <p className="text-xl text-gray-600 mb-8 leading-relaxed">
                 Join the 10 million customers who already use our highly rated app.
               </p>
               
               <div className="space-y-6 mb-8">
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                    <Smartphone className="w-6 h-6 text-green-600" />
+                <div className="flex items-center space-x-4 group hover-scale p-4 rounded-xl hover:bg-white/50 transition-all duration-300">
+                  <div className="w-12 h-12 bg-gradient-to-r from-green-400 to-green-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-green-200">
+                    <Smartphone className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Everyday</h4>
+                    <h4 className="font-semibold text-gray-900 font-display">Everyday</h4>
                     <p className="text-gray-600">Stay on top of your finances with our tools and insights</p>
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-orange-100 rounded-full flex items-center justify-center">
-                    <PiggyBank className="w-6 h-6 text-orange-600" />
+                <div className="flex items-center space-x-4 group hover-scale p-4 rounded-xl hover:bg-white/50 transition-all duration-300">
+                  <div className="w-12 h-12 bg-gradient-to-r from-orange-400 to-orange-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-orange-200">
+                    <PiggyBank className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Save & Invest</h4>
+                    <h4 className="font-semibold text-gray-900 font-display">Save & Invest</h4>
                     <p className="text-gray-600">Build your financial future and</p>
                   </div>
                 </div>
                 
-                <div className="flex items-center space-x-4">
-                  <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                    <CreditCard className="w-6 h-6 text-purple-600" />
+                <div className="flex items-center space-x-4 group hover-scale p-4 rounded-xl hover:bg-white/50 transition-all duration-300">
+                  <div className="w-12 h-12 bg-gradient-to-r from-purple-400 to-purple-600 rounded-xl flex items-center justify-center shadow-lg group-hover:shadow-purple-200">
+                    <CreditCard className="w-6 h-6 text-white" />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-900">Borrow</h4>
+                    <h4 className="font-semibold text-gray-900 font-display">Borrow</h4>
                     <p className="text-gray-600">Check your credit score and see your borrowing options</p>
-                  </div>
-                </div>
+              </div>
+              {/* Enhanced decorative elements */}
+              <div className="absolute -top-4 -right-4 w-32 h-32 bg-gradient-to-r from-primary/20 to-accent/20 rounded-full blur-2xl animate-pulse"></div>
+              <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-gradient-to-r from-blue-500/20 to-purple-500/20 rounded-full blur-xl animate-bounce-gentle"></div>
+              <div className="absolute top-1/2 -right-8 w-16 h-16 bg-gradient-to-r from-green-400/30 to-blue-400/30 rounded-full blur-lg"></div>
+            </div>
               </div>
               
-              <Button asChild variant="link" className="text-primary hover:text-primary-glow p-0 h-auto font-semibold text-lg">
+              <Button asChild variant="link" className="text-primary hover:text-primary-glow p-0 h-auto font-semibold text-lg group">
                 <Link to="/app" className="flex items-center">
                   More about our app
-                  <ArrowRight className="ml-2 h-5 w-5" />
+                  <ArrowRight className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" />
                 </Link>
               </Button>
             </div>
             
-            <div className="relative">
+            <div className="relative animate-float">
               <div className="relative z-10">
                 <img 
                   src={mobileAppMockup} 
                   alt="Mobile banking app interface" 
-                  className="w-full max-w-md mx-auto"
+                  className="w-full max-w-md mx-auto hover-glow"
                 />
               </div>
             </div>
