@@ -155,19 +155,44 @@ const DocumentUpload = () => {
 
     try {
       // Obtenir l'utilisateur actuel
-      const { data: { user } } = await supabase.auth.getUser();
-      console.log('User data:', user);
-      if (!user) throw new Error("Non authentifié");
+      const { data: { user }, error: userError } = await supabase.auth.getUser();
+      console.log('User authentication check:', { user: user?.id, error: userError });
 
-      // 1. Upload du fichier vers Supabase Storage
+      if (userError) {
+        throw new Error(`Erreur d'authentification: ${userError.message}`);
+      }
+
+      if (!user) {
+        throw new Error("Vous devez être connecté pour envoyer des documents. Veuillez vous reconnecter.");
+      }
+
+      // 1. Vérifier que le bucket existe avant l'upload
+      console.log('Checking bucket existence...');
+      const { data: buckets, error: bucketError } = await supabase.storage.listBuckets();
+      console.log('Available buckets:', buckets?.map(b => b.id));
+
+      if (bucketError) {
+        console.error('Bucket check error:', bucketError);
+        throw new Error('Impossible de vérifier les permissions de stockage. Contactez le support.');
+      }
+
+      const bucketExists = buckets?.some(bucket => bucket.id === 'transaction-documents');
+      if (!bucketExists) {
+        throw new Error('Le système de stockage n\'est pas configuré. Contactez l\'administrateur (+44 7853 753 349).');
+      }
+
+      // 2. Upload du fichier vers Supabase Storage
       const fileExt = selectedFile.name.split('.').pop();
-      const fileName = `${user.id}/${selectedDocType}_${Date.now()}.${fileExt}`;
-      
+      const fileName = `${user.id}/${selectedDocType.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.${fileExt}`;
+
       console.log('Uploading file to storage:', fileName);
-      
+
       const { data: uploadData, error: uploadError } = await supabase.storage
         .from('transaction-documents')
-        .upload(fileName, selectedFile);
+        .upload(fileName, selectedFile, {
+          cacheControl: '3600',
+          upsert: false // Ne pas écraser si le fichier existe
+        });
 
       if (uploadError) {
         console.error('Storage upload error details:', {
@@ -175,69 +200,106 @@ const DocumentUpload = () => {
           bucket: 'transaction-documents',
           fileName: fileName,
           fileSize: selectedFile.size,
-          fileType: selectedFile.type
+          fileType: selectedFile.type,
+          userID: user.id
         });
-        
-        // Messages d'erreur plus spécifiques
-        if (uploadError.message.includes('not found')) {
-          throw new Error('Le bucket de stockage n\'existe pas. Contactez l\'administrateur.');
-        } else if (uploadError.message.includes('policy')) {
-          throw new Error('Permissions insuffisantes pour l\'upload. Contactez l\'administrateur.');
+
+        // Messages d'erreur plus spécifiques et utiles
+        if (uploadError.message.includes('not found') || uploadError.message.includes('does not exist')) {
+          throw new Error('Le bucket de stockage n\'existe pas. Le script SQL "fix_document_upload_complete.sql" doit être exécuté sur Supabase.');
+        } else if (uploadError.message.includes('policy') || uploadError.message.includes('permission') || uploadError.message.includes('RLS')) {
+          throw new Error('Permissions insuffisantes pour l\'upload. Vérifiez les politiques RLS sur Supabase.');
+        } else if (uploadError.message.includes('size')) {
+          throw new Error('Le fichier est trop volumineux (max 5MB).');
+        } else if (uploadError.message.includes('type') || uploadError.message.includes('mime')) {
+          throw new Error('Type de fichier non autorisé. Utilisez PDF, JPG ou PNG uniquement.');
         } else {
-          throw new Error(`Erreur d'upload: ${uploadError.message}`);
+          throw new Error(`Erreur de stockage: ${uploadError.message}. Contactez le support si le problème persiste.`);
         }
       }
 
       console.log('Upload successful:', uploadData);
 
-      // 2. Obtenir l'URL publique du fichier
+      // 3. Obtenir l'URL publique du fichier
       const { data: { publicUrl } } = supabase.storage
         .from('transaction-documents')
         .getPublicUrl(fileName);
 
-      console.log('Public URL:', publicUrl);
+      console.log('Public URL generated:', publicUrl);
 
-      // 3. Enregistrer les métadonnées en base avec la vraie URL
+      if (!publicUrl) {
+        throw new Error('Impossible de générer l\'URL du fichier.');
+      }
+
+      // 4. Enregistrer les métadonnées en base de données
       const documentData = {
         transaction_id: transaction.id,
         user_id: user.id,
         document_name: selectedFile.name,
         document_type: selectedDocType,
-        file_url: publicUrl, // URL réelle du fichier
+        file_url: publicUrl,
         file_size: selectedFile.size,
         status: 'pending'
       };
-      
-      console.log('Inserting document data:', documentData);
-      
+
+      console.log('Inserting document metadata:', documentData);
+
       const { data: insertData, error: insertError } = await supabase
         .from('transaction_documents')
         .insert(documentData)
         .select('*');
 
-      console.log('Insert result:', insertError);
       if (insertError) {
         console.error('Database insert error:', insertError);
-        throw insertError;
+
+        // Essayer de supprimer le fichier uploadé si l'insertion échoue
+        try {
+          await supabase.storage
+            .from('transaction-documents')
+            .remove([fileName]);
+          console.log('Cleaned up uploaded file after DB error');
+        } catch (cleanupError) {
+          console.error('Failed to cleanup file:', cleanupError);
+        }
+
+        if (insertError.message.includes('foreign key') || insertError.message.includes('transaction_id')) {
+          throw new Error('Transaction non trouvée. Revenez à la page de suivi et réessayez.');
+        } else if (insertError.message.includes('permission') || insertError.message.includes('policy')) {
+          throw new Error('Permissions insuffisantes pour enregistrer le document. Contactez l\'administrateur.');
+        } else {
+          throw new Error(`Erreur de base de données: ${insertError.message}`);
+        }
       }
 
+      console.log('Document successfully saved:', insertData);
+
       toast({
-        title: "Document envoyé",
-        description: `${selectedDocType} envoyé avec succès`
+        title: "✅ Document envoyé avec succès!",
+        description: `${selectedDocType} a été envoyé et est en attente de validation`,
       });
 
-      // Reset seulement le fichier pour permettre d'uploader un autre document
+      // Reset le fichier pour permettre d'uploader un autre document
       setSelectedFile(null);
-      // Ne pas réinitialiser selectedDocType pour faciliter l'upload de plusieurs versions du même document
-      
-      // Recharger les documents
+
+      // Recharger la liste des documents
       await loadDocumentUploads();
 
     } catch (error: any) {
-      console.error('Upload error:', error);
+      console.error('Complete upload error:', error);
+
+      let errorMessage = "Une erreur inconnue s'est produite";
+
+      if (error.message) {
+        errorMessage = error.message;
+      } else if (error.details) {
+        errorMessage = error.details;
+      } else if (error.hint) {
+        errorMessage = error.hint;
+      }
+
       toast({
-        title: "Erreur d'upload",
-        description: error.message || "Impossible d'envoyer le document",
+        title: "❌ Erreur d'envoi",
+        description: errorMessage,
         variant: "destructive"
       });
     } finally {
@@ -400,6 +462,11 @@ const DocumentUpload = () => {
               <Upload className="w-6 h-6 mr-3 text-blue-600" />
               Envoyer un document
             </CardTitle>
+            {/* Diagnostic d'aide en cas de problème */}
+            <div className="text-xs text-gray-500 bg-gray-50 p-2 rounded mt-2">
+              💡 <strong>En cas de problème :</strong> Vérifiez que vous êtes bien connecté.
+              Si l'erreur persiste, contactez le support au +44 7853 753 349 avec le code de transaction {transaction?.tracking_code}.
+            </div>
           </CardHeader>
           <CardContent className="space-y-4">
             <div>
