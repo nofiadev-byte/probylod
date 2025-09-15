@@ -178,20 +178,9 @@ const DocumentUpload = () => {
         throw new Error("Impossible d'identifier l'utilisateur pour l'upload.");
       }
 
-      // 1. Vérifier que le bucket existe avant l'upload
-      console.log('Checking bucket existence...');
-      const { data: buckets, error: bucketError } = await supabase.storage.listBuckets();
-      console.log('Available buckets:', buckets?.map(b => b.id));
-
-      if (bucketError) {
-        console.error('Bucket check error:', bucketError);
-        throw new Error('Impossible de vérifier les permissions de stockage. Contactez le support.');
-      }
-
-      const bucketExists = buckets?.some(bucket => bucket.id === 'transaction-documents');
-      if (!bucketExists) {
-        throw new Error('Le système de stockage n\'est pas configuré. Contactez l\'administrateur (+44 7853 753 349).');
-      }
+      // 1. On passe la vérification du bucket car listBuckets() nécessite des permissions spéciales
+      // On va directement essayer l'upload et gérer les erreurs
+      console.log('Skipping bucket check - will try upload directly');
 
       // 2. Upload du fichier vers Supabase Storage
       const fileExt = selectedFile.name.split('.').pop();
