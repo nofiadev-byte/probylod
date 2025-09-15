@@ -12,7 +12,7 @@ import { Slider } from "@/components/ui/slider";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { User, Session } from "@supabase/supabase-js";
-import { 
+import {
   Shield,
   Users,
   CreditCard,
@@ -31,7 +31,9 @@ import {
   Download,
   Filter,
   ArrowLeftRight,
-  Building2
+  Building2,
+  Copy,
+  CheckCircle
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -158,6 +160,9 @@ const AdminDashboard = () => {
   const [receiverBankName, setReceiverBankName] = useState("");
   const [receiverIban, setReceiverIban] = useState("");
   const [isCreatingTransfer, setIsCreatingTransfer] = useState(false);
+
+  // Copy tracking code state
+  const [copiedTrackingCode, setCopiedTrackingCode] = useState<string | null>(null);
   
   const navigate = useNavigate();
 
@@ -607,6 +612,22 @@ const AdminDashboard = () => {
       await loadNotifications();
     } catch (error) {
       console.error('Error marking notification as read:', error);
+    }
+  };
+
+  const copyTrackingCode = async (trackingCode: string) => {
+    try {
+      await navigator.clipboard.writeText(trackingCode);
+      setCopiedTrackingCode(trackingCode);
+      toast.success("Code de suivi copié dans le presse-papier!");
+
+      // Reset the copied state after 2 seconds
+      setTimeout(() => {
+        setCopiedTrackingCode(null);
+      }, 2000);
+    } catch (error) {
+      console.error('Error copying tracking code:', error);
+      toast.error("Erreur lors de la copie du code de suivi");
     }
   };
 
@@ -1345,11 +1366,12 @@ const AdminDashboard = () => {
                   {transactions.map((transaction) => (
                     <div key={transaction.id} className="p-4 border rounded-lg">
                       <div className="flex items-start justify-between mb-4">
-                        <div>
+                        <div className="flex-1">
                           <div className="flex items-center mb-2">
                             <h4 className="font-semibold">
-                              {transaction.type === 'withdrawal' ? 'Retrait' : 
-                               transaction.type === 'deposit' ? 'Dépôt' : 'Virement'}
+                              {transaction.type === 'withdrawal' ? 'Retrait' :
+                               transaction.type === 'deposit' ? 'Dépôt' :
+                               transaction.type === 'manual_transfer' ? 'Transfert manuel' : 'Virement'}
                             </h4>
                             {getStatusBadge(transaction.status)}
                           </div>
@@ -1359,8 +1381,44 @@ const AdminDashboard = () => {
                           <p className="text-lg font-bold">
                             {transaction.amount.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}
                           </p>
+
+                          {/* Tracking Code Section */}
+                          {transaction.tracking_code && (
+                            <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                              <div className="flex items-center justify-between">
+                                <div>
+                                  <p className="text-sm font-medium text-blue-800 mb-1">Code de suivi</p>
+                                  <p className="text-lg font-mono font-bold text-blue-900">
+                                    {transaction.tracking_code}
+                                  </p>
+                                </div>
+                                <Button
+                                  size="sm"
+                                  variant="outline"
+                                  onClick={() => copyTrackingCode(transaction.tracking_code!)}
+                                  className={`ml-3 ${
+                                    copiedTrackingCode === transaction.tracking_code
+                                      ? 'bg-green-100 border-green-300 text-green-700'
+                                      : 'hover:bg-blue-100 border-blue-300 text-blue-700'
+                                  }`}
+                                >
+                                  {copiedTrackingCode === transaction.tracking_code ? (
+                                    <>
+                                      <CheckCircle className="w-4 h-4 mr-1" />
+                                      Copié!
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Copy className="w-4 h-4 mr-1" />
+                                      Copier
+                                    </>
+                                  )}
+                                </Button>
+                              </div>
+                            </div>
+                          )}
                         </div>
-                        <div className="text-right">
+                        <div className="text-right ml-4">
                           <p className="text-sm text-gray-500">
                             {new Date(transaction.created_at).toLocaleDateString('fr-FR')}
                           </p>
