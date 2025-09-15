@@ -49,6 +49,8 @@ const DocumentUpload = () => {
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const transactionId = searchParams.get('transaction');
+  const fromTracking = searchParams.get('from') === 'tracking';
+  const trackingCode = searchParams.get('code');
   const { toast } = useToast();
   
   const [transaction, setTransaction] = useState<Transaction | null>(null);
@@ -154,16 +156,26 @@ const DocumentUpload = () => {
     setUploading(selectedDocType);
 
     try {
-      // Obtenir l'utilisateur actuel
+      // Obtenir l'utilisateur actuel (optionnel si from tracking)
       const { data: { user }, error: userError } = await supabase.auth.getUser();
-      console.log('User authentication check:', { user: user?.id, error: userError });
+      console.log('User authentication check:', { user: user?.id, error: userError, fromTracking });
 
-      if (userError) {
-        throw new Error(`Erreur d'authentification: ${userError.message}`);
+      // Si l'utilisateur vient depuis tracking et n'est pas authentifié, on continue
+      if (!fromTracking) {
+        if (userError) {
+          throw new Error(`Erreur d'authentification: ${userError.message}`);
+        }
+
+        if (!user) {
+          throw new Error("Vous devez être connecté pour envoyer des documents. Veuillez vous reconnecter.");
+        }
       }
 
-      if (!user) {
-        throw new Error("Vous devez être connecté pour envoyer des documents. Veuillez vous reconnecter.");
+      // Pour l'upload depuis tracking, on utilise un ID spécial si pas d'utilisateur
+      const uploadUserId = user?.id || (fromTracking ? 'anonymous' : null);
+
+      if (!uploadUserId) {
+        throw new Error("Impossible d'identifier l'utilisateur pour l'upload.");
       }
 
       // 1. Vérifier que le bucket existe avant l'upload
@@ -183,7 +195,9 @@ const DocumentUpload = () => {
 
       // 2. Upload du fichier vers Supabase Storage
       const fileExt = selectedFile.name.split('.').pop();
-      const fileName = `${user.id}/${selectedDocType.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.${fileExt}`;
+      // Pour les uploads depuis tracking, on utilise le tracking code comme préfixe
+      const folderPrefix = fromTracking ? `tracking_${trackingCode}` : uploadUserId;
+      const fileName = `${folderPrefix}/${selectedDocType.replace(/[^a-zA-Z0-9]/g, '_')}_${Date.now()}.${fileExt}`;
 
       console.log('Uploading file to storage:', fileName);
 
@@ -234,7 +248,7 @@ const DocumentUpload = () => {
       // 4. Enregistrer les métadonnées en base de données
       const documentData = {
         transaction_id: transaction.id,
-        user_id: user.id,
+        user_id: uploadUserId,
         document_name: selectedFile.name,
         document_type: selectedDocType,
         file_url: publicUrl,
@@ -387,13 +401,19 @@ const DocumentUpload = () => {
       <div className="max-w-4xl mx-auto">
         {/* Header */}
         <div className="mb-6">
-          <Button 
-            variant="ghost" 
-            onClick={() => navigate(`/track?code=${transaction.tracking_code}`)}
+          <Button
+            variant="ghost"
+            onClick={() => {
+              if (fromTracking && trackingCode) {
+                navigate(`/transfer/verify?code=${trackingCode}`);
+              } else {
+                navigate(`/track?code=${transaction.tracking_code}`);
+              }
+            }}
             className="mb-4"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
-            Retour au suivi
+            {fromTracking ? 'Retour à la vérification' : 'Retour au suivi'}
           </Button>
           
           <h1 className="text-3xl font-bold text-gray-900 mb-2">

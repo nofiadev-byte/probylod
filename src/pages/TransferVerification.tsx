@@ -4,19 +4,21 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
+import { useSearchParams, useNavigate } from "react-router-dom";
 import { CheckCircle, Upload, FileText, Timer, Phone, MessageCircle } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 
 const TransferVerification = () => {
   const [searchParams, setSearchParams] = useSearchParams();
+  const navigate = useNavigate();
   const initialCode = useMemo(() => searchParams.get("code") || "", [searchParams]);
 
   const [code, setCode] = useState(initialCode);
   const [isVerifying, setIsVerifying] = useState(false);
   const [progress, setProgress] = useState(0);
   const [details, setDetails] = useState<null | {
+    id: string;
     status: string;
     expediteur: string;
     recepteur: string;
@@ -105,9 +107,10 @@ const TransferVerification = () => {
             setIsVerifying(false);
             
             setDetails({
+              id: transaction.id,
               status: statusMap[transaction.status] || transaction.status,
               expediteur: transaction.sender_account_holder_name || transaction.sender_bank_name || "Expéditeur",
-              recepteur: transaction.receiver_account_holder_name || transaction.receiver_bank_name || "Destinataire", 
+              recepteur: transaction.receiver_account_holder_name || transaction.receiver_bank_name || "Destinataire",
               montant: `€${parseFloat(transaction.amount).toFixed(2)}`,
               date: new Date(transaction.created_at).toLocaleString("fr-FR", {
                 day: "2-digit",
@@ -145,6 +148,16 @@ const TransferVerification = () => {
       toast.error("Erreur lors de la vérification du transfert");
       setIsVerifying(false);
     }
+  };
+
+  const handleDocumentUpload = () => {
+    if (!details) {
+      toast.error("Aucune transaction trouvée");
+      return;
+    }
+
+    // Rediriger vers la page d'upload avec l'ID de la transaction
+    navigate(`/upload-documents?transaction=${details.id}&from=tracking&code=${details.reference}`);
   };
 
   return (
@@ -402,7 +415,11 @@ const TransferVerification = () => {
                   <div className="grid gap-3">
                     <Label htmlFor="doc-file">Ajouter des documents</Label>
                     <Input id="doc-file" type="file" multiple />
-                    <Button variant="default" className="justify-start bg-orange-600 hover:bg-orange-700">
+                    <Button
+                      onClick={handleDocumentUpload}
+                      variant="default"
+                      className="justify-start bg-orange-600 hover:bg-orange-700"
+                    >
                       <Upload className="mr-2 h-4 w-4" /> Envoyer les documents
                     </Button>
                   </div>
