@@ -4,7 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, ArrowLeft, ArrowRight, Shield, Zap, Globe, Smartphone, User, Mail, Phone, MapPin, CreditCard, Lock } from "lucide-react";
+import { Eye, EyeOff, ArrowLeft, ArrowRight, Shield, User, Mail, Phone, CreditCard, Lock } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
@@ -99,6 +99,21 @@ const Register = () => {
     try {
       const redirectUrl = `${window.location.origin}/auth/confirmation`;
       
+      // Debug: Log the data being sent
+      console.log('Registration data:', {
+        email: formData.email,
+        data: {
+          first_name: formData.firstName,
+          second_name: formData.secondName,
+          last_name: formData.lastName,
+          username: formData.username,
+          phone: formData.phone,
+          country: formData.country,
+          account_type: formData.accountType,
+          transaction_code: formData.transactionCode,
+        }
+      });
+      
       const { error } = await supabase.auth.signUp({
         email: formData.email,
         password: formData.password,
@@ -106,10 +121,13 @@ const Register = () => {
           emailRedirectTo: redirectUrl,
           data: {
             first_name: formData.firstName,
+            second_name: formData.secondName,
             last_name: formData.lastName,
+            username: formData.username,
             phone: formData.phone,
             country: formData.country,
             account_type: formData.accountType,
+            transaction_code: formData.transactionCode,
           }
         }
       });

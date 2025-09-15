@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { supabase } from "@/integrations/supabase/client";
@@ -16,7 +17,14 @@ import {
   Eye,
   CreditCard,
   Banknote,
-  TrendingUp
+  TrendingUp,
+  Search,
+  Clock,
+  CheckCircle2,
+  Copy,
+  Shield,
+  Phone,
+  MessageCircle
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
@@ -48,6 +56,8 @@ const Dashboard = () => {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [transactions, setTransactions] = useState<Transaction[]>([]);
   const [loading, setLoading] = useState(true);
+  const [trackingId, setTrackingId] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,8 +90,26 @@ const Dashboard = () => {
     if (user) {
       fetchProfile();
       fetchTransactions();
+      checkAdminRole();
     }
   }, [user]);
+
+  const checkAdminRole = async () => {
+    if (!user) return;
+    
+    try {
+      const { data } = await supabase
+        .from('user_roles')
+        .select('role')
+        .eq('user_id', user.id)
+        .eq('role', 'admin')
+        .single();
+      
+      setIsAdmin(!!data);
+    } catch (error) {
+      setIsAdmin(false);
+    }
+  };
 
   const fetchProfile = async () => {
     try {
@@ -124,6 +152,21 @@ const Dashboard = () => {
     } else {
       navigate("/");
     }
+  };
+
+  const handleTrackTransaction = () => {
+    if (!trackingId.trim()) {
+      toast.error("Veuillez entrer un code de suivi");
+      return;
+    }
+
+    // Rediriger vers la page de suivi dédiée
+    navigate(`/track?code=${encodeURIComponent(trackingId.trim())}`);
+  };
+
+  const copyTransactionId = (code: string) => {
+    navigator.clipboard.writeText(code);
+    toast.success("Code de suivi copié !");
   };
 
   const getStatusBadge = (status: string) => {
@@ -228,6 +271,17 @@ const Dashboard = () => {
                 {profile.first_name} {profile.last_name}
               </span>
               {getStatusBadge(profile.status)}
+              {isAdmin && (
+                <Button 
+                  onClick={() => navigate("/admin")} 
+                  variant="outline" 
+                  size="sm"
+                  className="border-red-200 text-red-700 hover:bg-red-50"
+                >
+                  <Shield className="w-4 h-4 mr-2" />
+                  Administration
+                </Button>
+              )}
               <Button onClick={handleLogout} variant="ghost" size="sm">
                 <LogOut className="w-4 h-4 mr-2" />
                 Déconnexion
@@ -255,13 +309,56 @@ const Dashboard = () => {
           </Card>
         )}
 
+        {/* Transaction Tracking Section - Very Visible */}
+        <Card className="mb-8 border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
+          <CardHeader>
+            <CardTitle className="flex items-center text-blue-800">
+              <Search className="w-6 h-6 mr-3 text-blue-600" />
+              Suivre une transaction
+            </CardTitle>
+            <CardDescription className="text-blue-600">
+              Entrez votre code de suivi pour vérifier l'état de votre transaction
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="flex gap-4 items-end">
+              <div className="flex-1">
+                <Input
+                  placeholder="Entrez votre code de suivi (ex: PB-ABC123)..."
+                  value={trackingId}
+                  onChange={(e) => setTrackingId(e.target.value)}
+                  className="text-lg h-12 border-blue-300 focus:border-blue-500"
+                  onKeyPress={(e) => e.key === 'Enter' && handleTrackTransaction()}
+                />
+              </div>
+              <Button 
+                onClick={handleTrackTransaction}
+                className="h-12 px-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+              >
+                <Search className="w-4 h-4 mr-2" />
+                Suivre
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+
         {/* Balance Card */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
           <Card className="md:col-span-2">
             <CardHeader>
-              <CardTitle className="flex items-center">
-                <DollarSign className="w-5 h-5 mr-2" />
-                Solde du compte
+              <CardTitle className="flex items-center justify-between">
+                <div className="flex items-center">
+                  <DollarSign className="w-5 h-5 mr-2" />
+                  Solde du compte
+                </div>
+                <Button 
+                  onClick={() => navigate("/withdraw")}
+                  size="sm" 
+                  className="bg-red-600 hover:bg-red-700 text-white"
+                >
+                  <ArrowUpRight className="w-4 h-4 mr-2" />
+                  Retrait
+                </Button>
               </CardTitle>
             </CardHeader>
             <CardContent>
@@ -312,7 +409,7 @@ const Dashboard = () => {
                 {transactions.length > 0 ? (
                   <div className="space-y-4">
                     {transactions.map((transaction) => (
-                      <div key={transaction.id} className="flex items-center justify-between p-4 border rounded-lg">
+                      <div key={transaction.id} className="flex items-center justify-between p-4 border rounded-lg hover:bg-gray-50 transition-colors">
                         <div className="flex items-center space-x-4">
                           {getTransactionIcon(transaction.type)}
                           <div>
@@ -323,6 +420,25 @@ const Dashboard = () => {
                             </div>
                             <div className="text-sm text-gray-600">
                               {new Date(transaction.created_at).toLocaleDateString('fr-FR')}
+                            </div>
+                            <div className="flex items-center text-xs text-blue-600 mt-1 gap-2">
+                              <span className="font-mono bg-blue-50 px-2 py-1 rounded">
+                                {transaction.tracking_code || `PB-${transaction.id.slice(0, 6).toUpperCase()}`}
+                              </span>
+                              <button
+                                onClick={() => navigate(`/track?code=${encodeURIComponent(transaction.tracking_code || transaction.id)}`)}
+                                className="hover:bg-blue-100 p-1 rounded transition-colors"
+                                title="Voir les détails de suivi"
+                              >
+                                <Search className="w-3 h-3" />
+                              </button>
+                              <button
+                                onClick={() => copyTransactionId(transaction.tracking_code || transaction.id)}
+                                className="hover:bg-blue-100 p-1 rounded transition-colors"
+                                title="Copier le code de suivi"
+                              >
+                                <Copy className="w-3 h-3" />
+                              </button>
                             </div>
                             {transaction.description && (
                               <div className="text-sm text-gray-500">{transaction.description}</div>
@@ -407,6 +523,48 @@ const Dashboard = () => {
                     <p className="text-gray-600">
                       {new Date(profile.created_at).toLocaleDateString('fr-FR')}
                     </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+            
+            {/* Support Client Card */}
+            <Card className="mt-6 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-100">
+              <CardHeader>
+                <CardTitle className="flex items-center text-blue-800">
+                  <Phone className="w-5 h-5 mr-3" />
+                  Besoin d'aide ?
+                </CardTitle>
+                <CardDescription>
+                  Notre équipe support est là pour vous aider
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="bg-white rounded-lg p-3 sm:p-4 border border-blue-200">
+                    <div className="flex items-center mb-2">
+                      <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 mr-2" />
+                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Service Client</h4>
+                    </div>
+                    <p className="text-xs sm:text-sm text-blue-700 mb-2">
+                      Pour toute question ou réclamation
+                    </p>
+                    <a 
+                      href="tel:+447853753349" 
+                      className="text-lg sm:text-xl font-bold text-blue-600 hover:text-blue-800 transition-colors"
+                    >
+                      +44 7853 753 349
+                    </a>
+                  </div>
+                  <div className="bg-white rounded-lg p-3 sm:p-4 border border-blue-200">
+                    <div className="flex items-center mb-2">
+                      <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 mr-2" />
+                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Support en ligne</h4>
+                    </div>
+                    <p className="text-xs sm:text-sm text-blue-700 mb-2">
+                      Assistance 24h/24, 7j/7
+                    </p>
+                    <p className="text-sm font-medium text-blue-600">Chat disponible</p>
                   </div>
                 </div>
               </CardContent>

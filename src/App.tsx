@@ -12,6 +12,10 @@ import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
 import PrivateBanking from "./pages/PrivateBanking";
 import TransferVerification from "./pages/TransferVerification";
+import Withdraw from "./pages/Withdraw";
+import AdminDashboard from "./pages/AdminDashboard";
+import TrackTransaction from "./pages/TrackTransaction";
+import DocumentUpload from "./pages/DocumentUpload";
 
 const queryClient = new QueryClient();
 
@@ -20,7 +24,12 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BrowserRouter>
+      <BrowserRouter
+        future={{
+          v7_startTransition: true,
+          v7_relativeSplatPath: true,
+        }}
+      >
         <Routes>
           <Route path="/" element={<Index />} />
           <Route path="/login" element={<Login />} />
@@ -29,6 +38,10 @@ const App = () => (
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/private-banking" element={<PrivateBanking />} />
           <Route path="/transfer/verify" element={<TransferVerification />} />
+          <Route path="/withdraw" element={<Withdraw />} />
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/track" element={<TrackTransaction />} />
+          <Route path="/upload-documents" element={<DocumentUpload />} />
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>

@@ -7,12 +7,29 @@ SET search_path = public
 AS $$
 BEGIN
   -- Insert into profiles table
-  INSERT INTO public.profiles (id, email, first_name, last_name)
+  INSERT INTO public.profiles (
+    id, 
+    email, 
+    first_name, 
+    second_name, 
+    last_name, 
+    username, 
+    phone, 
+    country, 
+    account_type, 
+    transaction_code
+  )
   VALUES (
     NEW.id, 
     NEW.email,
     COALESCE(NEW.raw_user_meta_data ->> 'first_name', ''),
-    COALESCE(NEW.raw_user_meta_data ->> 'last_name', '')
+    COALESCE(NEW.raw_user_meta_data ->> 'second_name', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'last_name', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'username', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'phone', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'country', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'account_type', ''),
+    COALESCE(NEW.raw_user_meta_data ->> 'transaction_code', '')
   );
   
   -- Assign user role
