@@ -42,21 +42,21 @@ const Login = () => {
 
       if (error) {
         toast({
-          title: "Erreur de connexion",
+          title: "Login error",
           description: error.message,
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Connexion réussie",
-          description: "Vous êtes maintenant connecté.",
+          title: "Login successful",
+          description: "You are now logged in.",
         });
         navigate("/dashboard");
       }
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Une erreur inattendue s'est produite.",
+        title: "Error",
+        description: "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {
@@ -202,13 +202,13 @@ const Login = () => {
               </Label>
             </div>
 
-            <Button 
-              type="submit" 
+            <Button
+              type="submit"
               disabled={loading}
               className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-semibold transition-all duration-200 hover:shadow-lg"
             >
               <span className="mr-2">→</span>
-              {loading ? "Connexion..." : "Se connecter"}
+              {loading ? "Signing in..." : "Sign in"}
             </Button>
           </form>
 

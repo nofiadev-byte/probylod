@@ -632,11 +632,28 @@ const AdminDashboard = () => {
   };
 
   const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error("Erreur lors de la déconnexion");
-    } else {
-      navigate("/");
+    try {
+      // Clear all local storage and session storage first
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Try to sign out, but continue even if it fails
+      try {
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch (signOutError) {
+        console.warn("SignOut API failed, but continuing with local logout:", signOutError);
+      }
+
+      toast.success("Successfully logged out");
+
+      // Force reload to clear any cached state and redirect to home
+      window.location.href = "/";
+    } catch (err) {
+      console.error("Logout exception:", err);
+      // Even if there's an error, try to redirect
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.href = "/";
     }
   };
 
@@ -731,7 +748,7 @@ const AdminDashboard = () => {
               </div>
               <Button onClick={handleLogout} variant="ghost" size="sm">
                 <LogOut className="w-4 h-4 mr-2" />
-                Déconnexion
+                Logout
               </Button>
             </div>
           </div>

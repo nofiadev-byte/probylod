@@ -54,13 +54,13 @@ const Register = () => {
   const handleNext = () => {
     if (!validateCurrentStep()) {
       toast({
-        title: "Champs obligatoires manquants",
+        title: "Required fields missing",
         description: getStepErrorMessage(),
         variant: "destructive",
       });
       return;
     }
-    
+
     if (currentStep < totalSteps) {
       setCurrentStep(currentStep + 1);
     }
@@ -78,8 +78,8 @@ const Register = () => {
     // Validation
     if (formData.password !== formData.confirmPassword) {
       toast({
-        title: "Erreur",
-        description: "Les mots de passe ne correspondent pas.",
+        title: "Error",
+        description: "Passwords do not match.",
         variant: "destructive",
       });
       return;
@@ -87,8 +87,8 @@ const Register = () => {
 
     if (formData.password.length < 8) {
       toast({
-        title: "Erreur",
-        description: "Le mot de passe doit contenir au moins 8 caractères.",
+        title: "Error",
+        description: "Password must be at least 8 characters long.",
         variant: "destructive",
       });
       return;
@@ -134,21 +134,21 @@ const Register = () => {
 
       if (error) {
         toast({
-          title: "Erreur d'inscription",
+          title: "Registration error",
           description: error.message,
           variant: "destructive",
         });
       } else {
         toast({
-          title: "Inscription réussie",
-          description: "Vérifiez votre email pour confirmer votre compte.",
+          title: "Registration successful",
+          description: "Check your email to confirm your account.",
         });
         navigate("/auth/confirmation");
       }
     } catch (error) {
       toast({
-        title: "Erreur",
-        description: "Une erreur inattendue s'est produite.",
+        title: "Error",
+        description: "An unexpected error occurred.",
         variant: "destructive",
       });
     } finally {
@@ -163,10 +163,9 @@ const Register = () => {
   const validateCurrentStep = () => {
     switch (currentStep) {
       case 1:
-        return formData.firstName.trim() !== "" && 
-               formData.lastName.trim() !== "" && 
-               formData.secondName.trim() !== "" &&
-               formData.username.trim() !== "";
+        return formData.firstName.trim() !== "" &&
+               formData.lastName.trim() !== "" &&
+               formData.secondName.trim() !== "";
       case 2:
         return formData.email.trim() !== "" && 
                formData.phone.trim() !== "" && 
@@ -186,24 +185,23 @@ const Register = () => {
   const getStepErrorMessage = () => {
     switch (currentStep) {
       case 1:
-        if (!formData.firstName.trim()) return "Le prénom est obligatoire";
-        if (!formData.lastName.trim()) return "Le nom de famille est obligatoire";
-        if (!formData.secondName.trim()) return "Le deuxième nom est obligatoire";
-        if (!formData.username.trim()) return "Le nom d'utilisateur est obligatoire";
+        if (!formData.firstName.trim()) return "First name is required";
+        if (!formData.lastName.trim()) return "Last name is required";
+        if (!formData.secondName.trim()) return "Date of birth is required";
         break;
       case 2:
-        if (!formData.email.trim()) return "L'email est obligatoire";
-        if (!formData.phone.trim()) return "Le téléphone est obligatoire";
-        if (!formData.country) return "Le pays est obligatoire";
+        if (!formData.email.trim()) return "Email is required";
+        if (!formData.phone.trim()) return "Phone number is required";
+        if (!formData.country) return "Country is required";
         break;
       case 3:
-        if (!formData.accountType) return "Le type de compte est obligatoire";
-        if (!formData.transactionCode.trim()) return "Le code de transaction est obligatoire";
+        if (!formData.accountType) return "Account type is required";
+        if (!formData.transactionCode.trim()) return "Transaction code is required";
         break;
       case 4:
-        if (formData.password.length < 8) return "Le mot de passe doit contenir au moins 8 caractères";
-        if (!formData.confirmPassword) return "La confirmation du mot de passe est obligatoire";
-        if (formData.password !== formData.confirmPassword) return "Les mots de passe ne correspondent pas";
+        if (formData.password.length < 8) return "Password must be at least 8 characters long";
+        if (!formData.confirmPassword) return "Password confirmation is required";
+        if (formData.password !== formData.confirmPassword) return "Passwords do not match";
         break;
     }
     return "";
@@ -222,50 +220,37 @@ const Register = () => {
               <p className="text-muted-foreground">Please provide your legal name as it appears on official documents</p>
             </div>
             
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="firstName">Legal First Name *</Label>
-                <Input
-                  id="firstName"
-                  value={formData.firstName}
-                  onChange={(e) => updateFormData("firstName", e.target.value)}
-                  placeholder="John"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="secondName">Deuxième nom *</Label>
-                <Input
-                  id="secondName"
-                  value={formData.secondName}
-                  onChange={(e) => updateFormData("secondName", e.target.value)}
-                  placeholder="Votre deuxième nom"
-                  required
-                />
-              </div>
+            <div className="space-y-2">
+              <Label htmlFor="firstName">Legal First Name *</Label>
+              <Input
+                id="firstName"
+                value={formData.firstName}
+                onChange={(e) => updateFormData("firstName", e.target.value)}
+                placeholder="John"
+                required
+              />
             </div>
-            
-            <div className="grid grid-cols-2 gap-4">
-              <div className="space-y-2">
-                <Label htmlFor="lastName">Legal Last Name *</Label>
-                <Input
-                  id="lastName"
-                  value={formData.lastName}
-                  onChange={(e) => updateFormData("lastName", e.target.value)}
-                  placeholder="Smith"
-                  required
-                />
-              </div>
-              <div className="space-y-2">
-                <Label htmlFor="username">Username *</Label>
-                <Input
-                  id="username"
-                  value={formData.username}
-                  onChange={(e) => updateFormData("username", e.target.value)}
-                  placeholder="johnsmith123"
-                  required
-                />
-              </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="lastName">Legal Last Name *</Label>
+              <Input
+                id="lastName"
+                value={formData.lastName}
+                onChange={(e) => updateFormData("lastName", e.target.value)}
+                placeholder="Smith"
+                required
+              />
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="secondName">Date of Birth *</Label>
+              <Input
+                id="secondName"
+                type="date"
+                value={formData.secondName}
+                onChange={(e) => updateFormData("secondName", e.target.value)}
+                required
+              />
             </div>
           </div>
         );
@@ -318,15 +303,201 @@ const Register = () => {
                 <Label htmlFor="country">Country *</Label>
                 <Select value={formData.country} onValueChange={(value) => updateFormData("country", value)}>
                   <SelectTrigger>
-                    <SelectValue placeholder="United Kingdom" />
+                    <SelectValue placeholder="Select your country" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="uk">🇬🇧 United Kingdom</SelectItem>
-                    <SelectItem value="us">🇺🇸 United States of America</SelectItem>
-                    <SelectItem value="ca">🇨🇦 Canada</SelectItem>
+                    <SelectItem value="af">🇦🇫 Afghanistan</SelectItem>
+                    <SelectItem value="al">🇦🇱 Albania</SelectItem>
+                    <SelectItem value="dz">🇩🇿 Algeria</SelectItem>
+                    <SelectItem value="ad">🇦🇩 Andorra</SelectItem>
+                    <SelectItem value="ao">🇦🇴 Angola</SelectItem>
+                    <SelectItem value="ag">🇦🇬 Antigua and Barbuda</SelectItem>
+                    <SelectItem value="ar">🇦🇷 Argentina</SelectItem>
+                    <SelectItem value="am">🇦🇲 Armenia</SelectItem>
                     <SelectItem value="au">🇦🇺 Australia</SelectItem>
+                    <SelectItem value="at">🇦🇹 Austria</SelectItem>
+                    <SelectItem value="az">🇦🇿 Azerbaijan</SelectItem>
+                    <SelectItem value="bs">🇧🇸 Bahamas</SelectItem>
+                    <SelectItem value="bh">🇧🇭 Bahrain</SelectItem>
+                    <SelectItem value="bd">🇧🇩 Bangladesh</SelectItem>
+                    <SelectItem value="bb">🇧🇧 Barbados</SelectItem>
+                    <SelectItem value="by">🇧🇾 Belarus</SelectItem>
+                    <SelectItem value="be">🇧🇪 Belgium</SelectItem>
+                    <SelectItem value="bz">🇧🇿 Belize</SelectItem>
+                    <SelectItem value="bj">🇧🇯 Benin</SelectItem>
+                    <SelectItem value="bt">🇧🇹 Bhutan</SelectItem>
+                    <SelectItem value="bo">🇧🇴 Bolivia</SelectItem>
+                    <SelectItem value="ba">🇧🇦 Bosnia and Herzegovina</SelectItem>
+                    <SelectItem value="bw">🇧🇼 Botswana</SelectItem>
+                    <SelectItem value="br">🇧🇷 Brazil</SelectItem>
+                    <SelectItem value="bn">🇧🇳 Brunei</SelectItem>
+                    <SelectItem value="bg">🇧🇬 Bulgaria</SelectItem>
+                    <SelectItem value="bf">🇧🇫 Burkina Faso</SelectItem>
+                    <SelectItem value="bi">🇧🇮 Burundi</SelectItem>
+                    <SelectItem value="kh">🇰🇭 Cambodia</SelectItem>
+                    <SelectItem value="cm">🇨🇲 Cameroon</SelectItem>
+                    <SelectItem value="ca">🇨🇦 Canada</SelectItem>
+                    <SelectItem value="cv">🇨🇻 Cape Verde</SelectItem>
+                    <SelectItem value="cf">🇨🇫 Central African Republic</SelectItem>
+                    <SelectItem value="td">🇹🇩 Chad</SelectItem>
+                    <SelectItem value="cl">🇨🇱 Chile</SelectItem>
+                    <SelectItem value="cn">🇨🇳 China</SelectItem>
+                    <SelectItem value="co">🇨🇴 Colombia</SelectItem>
+                    <SelectItem value="km">🇰🇲 Comoros</SelectItem>
+                    <SelectItem value="cg">🇨🇬 Congo</SelectItem>
+                    <SelectItem value="cr">🇨🇷 Costa Rica</SelectItem>
+                    <SelectItem value="hr">🇭🇷 Croatia</SelectItem>
+                    <SelectItem value="cu">🇨🇺 Cuba</SelectItem>
+                    <SelectItem value="cy">🇨🇾 Cyprus</SelectItem>
+                    <SelectItem value="cz">🇨🇿 Czech Republic</SelectItem>
+                    <SelectItem value="dk">🇩🇰 Denmark</SelectItem>
+                    <SelectItem value="dj">🇩🇯 Djibouti</SelectItem>
+                    <SelectItem value="dm">🇩🇲 Dominica</SelectItem>
+                    <SelectItem value="do">🇩🇴 Dominican Republic</SelectItem>
+                    <SelectItem value="ec">🇪🇨 Ecuador</SelectItem>
+                    <SelectItem value="eg">🇪🇬 Egypt</SelectItem>
+                    <SelectItem value="sv">🇸🇻 El Salvador</SelectItem>
+                    <SelectItem value="gq">🇬🇶 Equatorial Guinea</SelectItem>
+                    <SelectItem value="er">🇪🇷 Eritrea</SelectItem>
+                    <SelectItem value="ee">🇪🇪 Estonia</SelectItem>
+                    <SelectItem value="et">🇪🇹 Ethiopia</SelectItem>
+                    <SelectItem value="fj">🇫🇯 Fiji</SelectItem>
+                    <SelectItem value="fi">🇫🇮 Finland</SelectItem>
                     <SelectItem value="fr">🇫🇷 France</SelectItem>
+                    <SelectItem value="ga">🇬🇦 Gabon</SelectItem>
+                    <SelectItem value="gm">🇬🇲 Gambia</SelectItem>
+                    <SelectItem value="ge">🇬🇪 Georgia</SelectItem>
                     <SelectItem value="de">🇩🇪 Germany</SelectItem>
+                    <SelectItem value="gh">🇬🇭 Ghana</SelectItem>
+                    <SelectItem value="gr">🇬🇷 Greece</SelectItem>
+                    <SelectItem value="gd">🇬🇩 Grenada</SelectItem>
+                    <SelectItem value="gt">🇬🇹 Guatemala</SelectItem>
+                    <SelectItem value="gn">🇬🇳 Guinea</SelectItem>
+                    <SelectItem value="gw">🇬🇼 Guinea-Bissau</SelectItem>
+                    <SelectItem value="gy">🇬🇾 Guyana</SelectItem>
+                    <SelectItem value="ht">🇭🇹 Haiti</SelectItem>
+                    <SelectItem value="hn">🇭🇳 Honduras</SelectItem>
+                    <SelectItem value="hu">🇭🇺 Hungary</SelectItem>
+                    <SelectItem value="is">🇮🇸 Iceland</SelectItem>
+                    <SelectItem value="in">🇮🇳 India</SelectItem>
+                    <SelectItem value="id">🇮🇩 Indonesia</SelectItem>
+                    <SelectItem value="ir">🇮🇷 Iran</SelectItem>
+                    <SelectItem value="iq">🇮🇶 Iraq</SelectItem>
+                    <SelectItem value="ie">🇮🇪 Ireland</SelectItem>
+                    <SelectItem value="il">🇮🇱 Israel</SelectItem>
+                    <SelectItem value="it">🇮🇹 Italy</SelectItem>
+                    <SelectItem value="jm">🇯🇲 Jamaica</SelectItem>
+                    <SelectItem value="jp">🇯🇵 Japan</SelectItem>
+                    <SelectItem value="jo">🇯🇴 Jordan</SelectItem>
+                    <SelectItem value="kz">🇰🇿 Kazakhstan</SelectItem>
+                    <SelectItem value="ke">🇰🇪 Kenya</SelectItem>
+                    <SelectItem value="ki">🇰🇮 Kiribati</SelectItem>
+                    <SelectItem value="kw">🇰🇼 Kuwait</SelectItem>
+                    <SelectItem value="kg">🇰🇬 Kyrgyzstan</SelectItem>
+                    <SelectItem value="la">🇱🇦 Laos</SelectItem>
+                    <SelectItem value="lv">🇱🇻 Latvia</SelectItem>
+                    <SelectItem value="lb">🇱🇧 Lebanon</SelectItem>
+                    <SelectItem value="ls">🇱🇸 Lesotho</SelectItem>
+                    <SelectItem value="lr">🇱🇷 Liberia</SelectItem>
+                    <SelectItem value="ly">🇱🇾 Libya</SelectItem>
+                    <SelectItem value="li">🇱🇮 Liechtenstein</SelectItem>
+                    <SelectItem value="lt">🇱🇹 Lithuania</SelectItem>
+                    <SelectItem value="lu">🇱🇺 Luxembourg</SelectItem>
+                    <SelectItem value="mg">🇲🇬 Madagascar</SelectItem>
+                    <SelectItem value="mw">🇲🇼 Malawi</SelectItem>
+                    <SelectItem value="my">🇲🇾 Malaysia</SelectItem>
+                    <SelectItem value="mv">🇲🇻 Maldives</SelectItem>
+                    <SelectItem value="ml">🇲🇱 Mali</SelectItem>
+                    <SelectItem value="mt">🇲🇹 Malta</SelectItem>
+                    <SelectItem value="mh">🇲🇭 Marshall Islands</SelectItem>
+                    <SelectItem value="mr">🇲🇷 Mauritania</SelectItem>
+                    <SelectItem value="mu">🇲🇺 Mauritius</SelectItem>
+                    <SelectItem value="mx">🇲🇽 Mexico</SelectItem>
+                    <SelectItem value="fm">🇫🇲 Micronesia</SelectItem>
+                    <SelectItem value="md">🇲🇩 Moldova</SelectItem>
+                    <SelectItem value="mc">🇲🇨 Monaco</SelectItem>
+                    <SelectItem value="mn">🇲🇳 Mongolia</SelectItem>
+                    <SelectItem value="me">🇲🇪 Montenegro</SelectItem>
+                    <SelectItem value="ma">🇲🇦 Morocco</SelectItem>
+                    <SelectItem value="mz">🇲🇿 Mozambique</SelectItem>
+                    <SelectItem value="mm">🇲🇲 Myanmar</SelectItem>
+                    <SelectItem value="na">🇳🇦 Namibia</SelectItem>
+                    <SelectItem value="nr">🇳🇷 Nauru</SelectItem>
+                    <SelectItem value="np">🇳🇵 Nepal</SelectItem>
+                    <SelectItem value="nl">🇳🇱 Netherlands</SelectItem>
+                    <SelectItem value="nz">🇳🇿 New Zealand</SelectItem>
+                    <SelectItem value="ni">🇳🇮 Nicaragua</SelectItem>
+                    <SelectItem value="ne">🇳🇪 Niger</SelectItem>
+                    <SelectItem value="ng">🇳🇬 Nigeria</SelectItem>
+                    <SelectItem value="kp">🇰🇵 North Korea</SelectItem>
+                    <SelectItem value="mk">🇲🇰 North Macedonia</SelectItem>
+                    <SelectItem value="no">🇳🇴 Norway</SelectItem>
+                    <SelectItem value="om">🇴🇲 Oman</SelectItem>
+                    <SelectItem value="pk">🇵🇰 Pakistan</SelectItem>
+                    <SelectItem value="pw">🇵🇼 Palau</SelectItem>
+                    <SelectItem value="pa">🇵🇦 Panama</SelectItem>
+                    <SelectItem value="pg">🇵🇬 Papua New Guinea</SelectItem>
+                    <SelectItem value="py">🇵🇾 Paraguay</SelectItem>
+                    <SelectItem value="pe">🇵🇪 Peru</SelectItem>
+                    <SelectItem value="ph">🇵🇭 Philippines</SelectItem>
+                    <SelectItem value="pl">🇵🇱 Poland</SelectItem>
+                    <SelectItem value="pt">🇵🇹 Portugal</SelectItem>
+                    <SelectItem value="qa">🇶🇦 Qatar</SelectItem>
+                    <SelectItem value="ro">🇷🇴 Romania</SelectItem>
+                    <SelectItem value="ru">🇷🇺 Russia</SelectItem>
+                    <SelectItem value="rw">🇷🇼 Rwanda</SelectItem>
+                    <SelectItem value="kn">🇰🇳 Saint Kitts and Nevis</SelectItem>
+                    <SelectItem value="lc">🇱🇨 Saint Lucia</SelectItem>
+                    <SelectItem value="vc">🇻🇨 Saint Vincent and the Grenadines</SelectItem>
+                    <SelectItem value="ws">🇼🇸 Samoa</SelectItem>
+                    <SelectItem value="sm">🇸🇲 San Marino</SelectItem>
+                    <SelectItem value="st">🇸🇹 Sao Tome and Principe</SelectItem>
+                    <SelectItem value="sa">🇸🇦 Saudi Arabia</SelectItem>
+                    <SelectItem value="sn">🇸🇳 Senegal</SelectItem>
+                    <SelectItem value="rs">🇷🇸 Serbia</SelectItem>
+                    <SelectItem value="sc">🇸🇨 Seychelles</SelectItem>
+                    <SelectItem value="sl">🇸🇱 Sierra Leone</SelectItem>
+                    <SelectItem value="sg">🇸🇬 Singapore</SelectItem>
+                    <SelectItem value="sk">🇸🇰 Slovakia</SelectItem>
+                    <SelectItem value="si">🇸🇮 Slovenia</SelectItem>
+                    <SelectItem value="sb">🇸🇧 Solomon Islands</SelectItem>
+                    <SelectItem value="so">🇸🇴 Somalia</SelectItem>
+                    <SelectItem value="za">🇿🇦 South Africa</SelectItem>
+                    <SelectItem value="kr">🇰🇷 South Korea</SelectItem>
+                    <SelectItem value="ss">🇸🇸 South Sudan</SelectItem>
+                    <SelectItem value="es">🇪🇸 Spain</SelectItem>
+                    <SelectItem value="lk">🇱🇰 Sri Lanka</SelectItem>
+                    <SelectItem value="sd">🇸🇩 Sudan</SelectItem>
+                    <SelectItem value="sr">🇸🇷 Suriname</SelectItem>
+                    <SelectItem value="se">🇸🇪 Sweden</SelectItem>
+                    <SelectItem value="ch">🇨🇭 Switzerland</SelectItem>
+                    <SelectItem value="sy">🇸🇾 Syria</SelectItem>
+                    <SelectItem value="tw">🇹🇼 Taiwan</SelectItem>
+                    <SelectItem value="tj">🇹🇯 Tajikistan</SelectItem>
+                    <SelectItem value="tz">🇹🇿 Tanzania</SelectItem>
+                    <SelectItem value="th">🇹🇭 Thailand</SelectItem>
+                    <SelectItem value="tl">🇹🇱 Timor-Leste</SelectItem>
+                    <SelectItem value="tg">🇹🇬 Togo</SelectItem>
+                    <SelectItem value="to">🇹🇴 Tonga</SelectItem>
+                    <SelectItem value="tt">🇹🇹 Trinidad and Tobago</SelectItem>
+                    <SelectItem value="tn">🇹🇳 Tunisia</SelectItem>
+                    <SelectItem value="tr">🇹🇷 Turkey</SelectItem>
+                    <SelectItem value="tm">🇹🇲 Turkmenistan</SelectItem>
+                    <SelectItem value="tv">🇹🇻 Tuvalu</SelectItem>
+                    <SelectItem value="ug">🇺🇬 Uganda</SelectItem>
+                    <SelectItem value="ua">🇺🇦 Ukraine</SelectItem>
+                    <SelectItem value="ae">🇦🇪 United Arab Emirates</SelectItem>
+                    <SelectItem value="uk">🇬🇧 United Kingdom</SelectItem>
+                    <SelectItem value="us">🇺🇸 United States</SelectItem>
+                    <SelectItem value="uy">🇺🇾 Uruguay</SelectItem>
+                    <SelectItem value="uz">🇺🇿 Uzbekistan</SelectItem>
+                    <SelectItem value="vu">🇻🇺 Vanuatu</SelectItem>
+                    <SelectItem value="va">🇻🇦 Vatican City</SelectItem>
+                    <SelectItem value="ve">🇻🇪 Venezuela</SelectItem>
+                    <SelectItem value="vn">🇻🇳 Vietnam</SelectItem>
+                    <SelectItem value="ye">🇾🇪 Yemen</SelectItem>
+                    <SelectItem value="zm">🇿🇲 Zambia</SelectItem>
+                    <SelectItem value="zw">🇿🇼 Zimbabwe</SelectItem>
                   </SelectContent>
                 </Select>
               </div>
@@ -390,16 +561,16 @@ const Register = () => {
               </div>
               
               <div className="space-y-2">
-                <Label htmlFor="transactionCode">Code de transaction *</Label>
+                <Label htmlFor="transactionCode">Transaction Code *</Label>
                 <Input
                   id="transactionCode"
                   type="text"
                   value={formData.transactionCode}
                   onChange={(e) => updateFormData("transactionCode", e.target.value)}
-                  placeholder="Entrez votre code de transaction"
+                  placeholder="Enter your transaction code"
                   required
                 />
-                <p className="text-xs text-muted-foreground">Ce code sera utilisé pour identifier vos transactions</p>
+                <p className="text-xs text-muted-foreground">This code will be used to identify your transactions</p>
               </div>
             </div>
           </div>
@@ -597,7 +768,7 @@ const Register = () => {
                 className="flex items-center disabled:opacity-50"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Précédent
+                Previous
               </Button>
 
               {currentStep === totalSteps ? (
@@ -606,7 +777,7 @@ const Register = () => {
                   disabled={loading}
                   className="flex items-center bg-primary hover:bg-primary/90"
                 >
-                  {loading ? "Création du compte..." : "Créer le compte"}
+                  {loading ? "Creating account..." : "Create account"}
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               ) : (
@@ -616,7 +787,7 @@ const Register = () => {
                   disabled={!validateCurrentStep()}
                   className="flex items-center bg-primary hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Suivant
+                  Next
                   <ArrowRight className="w-4 h-4 ml-2" />
                 </Button>
               )}
@@ -625,9 +796,9 @@ const Register = () => {
 
           <div className="text-center pt-4">
             <p className="text-muted-foreground text-sm">
-              Vous avez déjà un compte ?{" "}
+              Already have an account?{" "}
               <Link to="/login" className="text-primary hover:underline font-medium">
-                Se connecter
+                Sign in
               </Link>
             </p>
           </div>

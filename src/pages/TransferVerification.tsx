@@ -73,7 +73,17 @@ const TransferVerification = () => {
         .single();
 
       if (error) {
-        toast.error("Code de transaction non trouvé");
+        console.error("Transaction lookup error:", error);
+
+        // Check if it's an auth error
+        if (error.code === 'PGRST301' || error.message?.includes('JWT')) {
+          toast.error("Transaction tracking is currently available only for logged-in users. Please sign in to track your transaction.");
+        } else if (error.code === '42501') {
+          toast.error("You need to be logged in to track transactions. Please sign in.");
+        } else {
+          toast.error("Transaction code not found. Please verify your tracking code.");
+        }
+
         setIsVerifying(false);
         return;
       }
@@ -181,8 +191,8 @@ const TransferVerification = () => {
 
       <main className="container mx-auto px-4 py-4 sm:py-8 space-y-4 sm:space-y-6">
         <div className="mb-3 sm:mb-4">
-          <h1 className="text-2xl sm:text-3xl font-bold">Vérifier un transfert</h1>
-          <p className="text-sm sm:text-base text-muted-foreground">Entrez votre code de transaction pour suivre l'état et fournir des documents si nécessaire.</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Track a transfer</h1>
+          <p className="text-sm sm:text-base text-muted-foreground">Enter your transaction code to track status and provide documents if needed.</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 sm:gap-6">
@@ -190,8 +200,8 @@ const TransferVerification = () => {
           <div className="lg:col-span-2 space-y-4 sm:space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Code de transaction</CardTitle>
-                <CardDescription>Votre code vous a été envoyé par email lors de la confirmation.</CardDescription>
+                <CardTitle>Transaction Code</CardTitle>
+                <CardDescription>Your code was sent to you by email upon confirmation.</CardDescription>
               </CardHeader>
               <CardContent className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
@@ -200,9 +210,14 @@ const TransferVerification = () => {
                     <Input
                       id="tx-code"
                       className="font-mono"
-                      placeholder="Ex: TRF-2025-001234"
+                      placeholder="Ex: TM-12345678"
                       value={code}
                       onChange={(e) => setCode(e.target.value)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' && code.trim() && !isVerifying) {
+                          startVerification();
+                        }
+                      }}
                     />
                   </div>
                   <Button
@@ -210,8 +225,29 @@ const TransferVerification = () => {
                     onClick={() => startVerification()}
                     disabled={!code.trim() || isVerifying}
                   >
-                    {isVerifying ? "Vérification..." : "Vérifier"}
+                    {isVerifying ? "Verifying..." : "Verify"}
                   </Button>
+                </div>
+
+                {/* Info banner for non-authenticated users */}
+                <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="flex-shrink-0">
+                      <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                        <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
+                      </svg>
+                    </div>
+                    <div className="flex-1">
+                      <h4 className="text-sm font-semibold text-blue-900 mb-1">Transaction tracking</h4>
+                      <p className="text-sm text-blue-800">
+                        If you're unable to track your transaction, please{" "}
+                        <a href="/login" className="font-semibold underline hover:text-blue-900">
+                          sign in to your account
+                        </a>
+                        {" "}for full access to transaction tracking and details.
+                      </p>
+                    </div>
+                  </div>
                 </div>
 
                 {/* Result details */}

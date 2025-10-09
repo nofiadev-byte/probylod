@@ -96,17 +96,19 @@ const Dashboard = () => {
 
   const checkAdminRole = async () => {
     if (!user) return;
-    
+
     try {
-      const { data } = await supabase
+      const { data, error } = await supabase
         .from('user_roles')
         .select('role')
         .eq('user_id', user.id)
         .eq('role', 'admin')
-        .single();
-      
-      setIsAdmin(!!data);
+        .maybeSingle();
+
+      // If there's no error and data exists, user is admin
+      setIsAdmin(!error && !!data);
     } catch (error) {
+      console.log('Admin check failed (non-admin user):', error);
       setIsAdmin(false);
     }
   };
@@ -123,7 +125,7 @@ const Dashboard = () => {
       setProfile(data);
     } catch (error) {
       console.error('Error fetching profile:', error);
-      toast.error("Erreur lors du chargement du profil");
+      toast.error("Error loading profile");
     } finally {
       setLoading(false);
     }
@@ -141,22 +143,39 @@ const Dashboard = () => {
       setTransactions(data || []);
     } catch (error) {
       console.error('Error fetching transactions:', error);
-      toast.error("Erreur lors du chargement des transactions");
+      toast.error("Error loading transactions");
     }
   };
 
   const handleLogout = async () => {
-    const { error } = await supabase.auth.signOut();
-    if (error) {
-      toast.error("Erreur lors de la déconnexion");
-    } else {
-      navigate("/");
+    try {
+      // Clear all local storage and session storage first
+      localStorage.clear();
+      sessionStorage.clear();
+
+      // Try to sign out, but continue even if it fails
+      try {
+        await supabase.auth.signOut({ scope: 'local' });
+      } catch (signOutError) {
+        console.warn("SignOut API failed, but continuing with local logout:", signOutError);
+      }
+
+      toast.success("Successfully logged out");
+
+      // Force reload to clear any cached state and redirect to home
+      window.location.href = "/";
+    } catch (err) {
+      console.error("Logout exception:", err);
+      // Even if there's an error, try to redirect
+      localStorage.clear();
+      sessionStorage.clear();
+      window.location.href = "/";
     }
   };
 
   const handleTrackTransaction = () => {
     if (!trackingId.trim()) {
-      toast.error("Veuillez entrer un code de suivi");
+      toast.error("Please enter a tracking code");
       return;
     }
 
@@ -166,7 +185,7 @@ const Dashboard = () => {
 
   const copyTransactionId = (code: string) => {
     navigator.clipboard.writeText(code);
-    toast.success("Code de suivi copié !");
+    toast.success("Tracking code copied!");
   };
 
   const getStatusBadge = (status: string) => {
@@ -233,7 +252,7 @@ const Dashboard = () => {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-gray-600">Chargement...</p>
+          <p className="mt-4 text-gray-600">Loading...</p>
         </div>
       </div>
     );
@@ -244,12 +263,12 @@ const Dashboard = () => {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Erreur</CardTitle>
-            <CardDescription>Impossible de charger votre profil</CardDescription>
+            <CardTitle>Error</CardTitle>
+            <CardDescription>Unable to load your profile</CardDescription>
           </CardHeader>
           <CardContent>
             <Button onClick={() => navigate("/auth")} className="w-full">
-              Retour à la connexion
+              Back to login
             </Button>
           </CardContent>
         </Card>
@@ -264,7 +283,7 @@ const Dashboard = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-primary">Banque Moderne</h1>
+              <h1 className="text-2xl font-bold text-primary">Lloyds Bank</h1>
             </div>
             <div className="flex items-center space-x-4">
               <span className="text-sm text-gray-600">
@@ -272,19 +291,19 @@ const Dashboard = () => {
               </span>
               {getStatusBadge(profile.status)}
               {isAdmin && (
-                <Button 
-                  onClick={() => navigate("/admin")} 
-                  variant="outline" 
+                <Button
+                  onClick={() => navigate("/admin")}
+                  variant="outline"
                   size="sm"
                   className="border-red-200 text-red-700 hover:bg-red-50"
                 >
                   <Shield className="w-4 h-4 mr-2" />
-                  Administration
+                  Admin
                 </Button>
               )}
               <Button onClick={handleLogout} variant="ghost" size="sm">
                 <LogOut className="w-4 h-4 mr-2" />
-                Déconnexion
+                Logout
               </Button>
             </div>
           </div>
@@ -299,9 +318,9 @@ const Dashboard = () => {
               <div className="flex items-center">
                 <Eye className="w-5 h-5 text-yellow-600 mr-3" />
                 <div>
-                  <h3 className="font-semibold text-yellow-800">Compte en cours de validation</h3>
+                  <h3 className="font-semibold text-yellow-800">Account pending validation</h3>
                   <p className="text-sm text-yellow-700">
-                    Votre compte est en cours de vérification. Certaines fonctionnalités peuvent être limitées.
+                    Your account is being verified. Some features may be limited.
                   </p>
                 </div>
               </div>
@@ -314,29 +333,29 @@ const Dashboard = () => {
           <CardHeader>
             <CardTitle className="flex items-center text-blue-800">
               <Search className="w-6 h-6 mr-3 text-blue-600" />
-              Suivre une transaction
+              Track a Transaction
             </CardTitle>
             <CardDescription className="text-blue-600">
-              Entrez votre code de suivi pour vérifier l'état de votre transaction
+              Enter your tracking code to check your transaction status
             </CardDescription>
           </CardHeader>
           <CardContent>
             <div className="flex gap-4 items-end">
               <div className="flex-1">
                 <Input
-                  placeholder="Entrez votre code de suivi (ex: PB-ABC123)..."
+                  placeholder="Enter your tracking code (e.g.: TM-ABC123)..."
                   value={trackingId}
                   onChange={(e) => setTrackingId(e.target.value)}
                   className="text-lg h-12 border-blue-300 focus:border-blue-500"
                   onKeyPress={(e) => e.key === 'Enter' && handleTrackTransaction()}
                 />
               </div>
-              <Button 
+              <Button
                 onClick={handleTrackTransaction}
                 className="h-12 px-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold"
               >
                 <Search className="w-4 h-4 mr-2" />
-                Suivre
+                Track
               </Button>
             </div>
           </CardContent>
@@ -349,26 +368,26 @@ const Dashboard = () => {
               <CardTitle className="flex items-center justify-between">
                 <div className="flex items-center">
                   <DollarSign className="w-5 h-5 mr-2" />
-                  Solde du compte
+                  Account Balance
                 </div>
-                <Button 
+                <Button
                   onClick={() => navigate("/withdraw")}
-                  size="sm" 
+                  size="sm"
                   className="bg-red-600 hover:bg-red-700 text-white"
                 >
                   <ArrowUpRight className="w-4 h-4 mr-2" />
-                  Retrait
+                  Withdraw
                 </Button>
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="text-4xl font-bold text-primary mb-2">
-                {profile.balance.toLocaleString('fr-FR', {
+                {profile.balance.toLocaleString('en-US', {
                   style: 'currency',
                   currency: 'EUR'
                 })}
               </div>
-              <p className="text-sm text-gray-600">Disponible immédiatement</p>
+              <p className="text-sm text-gray-600">Available immediately</p>
             </CardContent>
           </Card>
 
@@ -381,7 +400,7 @@ const Dashboard = () => {
             </CardHeader>
             <CardContent>
               <div className="text-2xl font-bold mb-2">{transactions.length}</div>
-              <p className="text-sm text-gray-600">Total des transactions</p>
+              <p className="text-sm text-gray-600">Total transactions</p>
             </CardContent>
           </Card>
         </div>
@@ -390,8 +409,8 @@ const Dashboard = () => {
         <Tabs defaultValue="transactions" className="space-y-6">
           <TabsList className="grid w-full grid-cols-3">
             <TabsTrigger value="transactions">Transactions</TabsTrigger>
-            <TabsTrigger value="transfer">Nouveau virement</TabsTrigger>
-            <TabsTrigger value="settings">Paramètres</TabsTrigger>
+            <TabsTrigger value="transfer">Withdrawal</TabsTrigger>
+            <TabsTrigger value="settings">Settings</TabsTrigger>
           </TabsList>
 
           <TabsContent value="transactions">
@@ -447,14 +466,14 @@ const Dashboard = () => {
                         </div>
                         <div className="text-right">
                           <div className="font-medium">
-                            {transaction.amount.toLocaleString('fr-FR', {
+                            {transaction.amount.toLocaleString('en-US', {
                               style: 'currency',
                               currency: 'EUR'
                             })}
                           </div>
                           {getTransactionStatusBadge(transaction.status)}
                           <div className="text-sm text-gray-600 mt-1">
-                            Progression: {transaction.progress_percentage}%
+                            Progress: {transaction.progress_percentage}%
                           </div>
                         </div>
                       </div>
@@ -462,7 +481,7 @@ const Dashboard = () => {
                   </div>
                 ) : (
                   <div className="text-center py-8 text-gray-500">
-                    Aucune transaction trouvée
+                    No transactions found
                   </div>
                 )}
               </CardContent>
@@ -474,19 +493,20 @@ const Dashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Banknote className="w-5 h-5 mr-2" />
-                  Nouveau virement
+                  New Withdrawal
                 </CardTitle>
                 <CardDescription>
-                  Effectuer un virement vers votre compte bancaire externe
+                  Withdraw funds to your external bank account
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="text-center py-8">
-                  <p className="text-gray-600 mb-4">
-                    Cette fonctionnalité sera bientôt disponible
+                  <p className="text-gray-600 mb-6">
+                    Click the button below to request a withdrawal from your account
                   </p>
-                  <Button disabled>
-                    Créer un virement
+                  <Button onClick={() => navigate("/withdraw")} className="bg-primary hover:bg-primary/90">
+                    <Banknote className="w-4 h-4 mr-2" />
+                    Make a Withdrawal
                   </Button>
                 </div>
               </CardContent>
@@ -498,10 +518,10 @@ const Dashboard = () => {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <Settings className="w-5 h-5 mr-2" />
-                  Paramètres du compte
+                  Account Settings
                 </CardTitle>
                 <CardDescription>
-                  Gérez vos informations personnelles
+                  Manage your personal information
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -511,32 +531,32 @@ const Dashboard = () => {
                     <p className="text-gray-600">{profile.email}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Nom complet</label>
+                    <label className="text-sm font-medium">Full Name</label>
                     <p className="text-gray-600">{profile.first_name} {profile.last_name}</p>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Statut du compte</label>
+                    <label className="text-sm font-medium">Account Status</label>
                     <div className="mt-1">{getStatusBadge(profile.status)}</div>
                   </div>
                   <div>
-                    <label className="text-sm font-medium">Date d'inscription</label>
+                    <label className="text-sm font-medium">Registration Date</label>
                     <p className="text-gray-600">
-                      {new Date(profile.created_at).toLocaleDateString('fr-FR')}
+                      {new Date(profile.created_at).toLocaleDateString('en-GB')}
                     </p>
                   </div>
                 </div>
               </CardContent>
             </Card>
             
-            {/* Support Client Card */}
+            {/* Customer Support Card */}
             <Card className="mt-6 border-blue-200 bg-gradient-to-r from-blue-50 to-blue-100">
               <CardHeader>
                 <CardTitle className="flex items-center text-blue-800">
                   <Phone className="w-5 h-5 mr-3" />
-                  Besoin d'aide ?
+                  Need Help?
                 </CardTitle>
                 <CardDescription>
-                  Notre équipe support est là pour vous aider
+                  Our support team is here to help you
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -544,13 +564,13 @@ const Dashboard = () => {
                   <div className="bg-white rounded-lg p-3 sm:p-4 border border-blue-200">
                     <div className="flex items-center mb-2">
                       <Phone className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 mr-2" />
-                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Service Client</h4>
+                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Customer Service</h4>
                     </div>
                     <p className="text-xs sm:text-sm text-blue-700 mb-2">
-                      Pour toute question ou réclamation
+                      For any questions or complaints
                     </p>
-                    <a 
-                      href="tel:+447853753349" 
+                    <a
+                      href="tel:+447853753349"
                       className="text-lg sm:text-xl font-bold text-blue-600 hover:text-blue-800 transition-colors"
                     >
                       +44 7853 753 349
@@ -559,12 +579,12 @@ const Dashboard = () => {
                   <div className="bg-white rounded-lg p-3 sm:p-4 border border-blue-200">
                     <div className="flex items-center mb-2">
                       <MessageCircle className="w-4 h-4 sm:w-5 sm:h-5 text-blue-600 mr-2" />
-                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Support en ligne</h4>
+                      <h4 className="font-semibold text-blue-800 text-sm sm:text-base">Online Support</h4>
                     </div>
                     <p className="text-xs sm:text-sm text-blue-700 mb-2">
-                      Assistance 24h/24, 7j/7
+                      Assistance 24/7
                     </p>
-                    <p className="text-sm font-medium text-blue-600">Chat disponible</p>
+                    <p className="text-sm font-medium text-blue-600">Chat available</p>
                   </div>
                 </div>
               </CardContent>

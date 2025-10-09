@@ -85,8 +85,8 @@ const DocumentUpload = () => {
     } catch (error) {
       console.error('Error loading transaction:', error);
       toast({
-        title: "Erreur",
-        description: "Impossible de charger la transaction",
+        title: "Error",
+        description: "Unable to load transaction",
         variant: "destructive"
       });
     } finally {
@@ -121,8 +121,8 @@ const DocumentUpload = () => {
       // Validation de la taille (5MB max)
       if (file.size > 5 * 1024 * 1024) {
         toast({
-          title: "Fichier trop volumineux",
-          description: "La taille maximale est de 5 MB",
+          title: "File too large",
+          description: "Maximum size is 5 MB",
           variant: "destructive"
         });
         return;
@@ -132,8 +132,8 @@ const DocumentUpload = () => {
       const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'application/pdf'];
       if (!allowedTypes.includes(file.type)) {
         toast({
-          title: "Type de fichier non supporté",
-          description: "Seuls les fichiers PDF, JPG et PNG sont acceptés",
+          title: "File type not supported",
+          description: "Only PDF, JPG and PNG files are accepted",
           variant: "destructive"
         });
         return;
@@ -146,8 +146,8 @@ const DocumentUpload = () => {
   const uploadDocument = async () => {
     if (!selectedFile || !selectedDocType || !transaction) {
       toast({
-        title: "Informations manquantes",
-        description: "Veuillez sélectionner un fichier et un type de document",
+        title: "Missing information",
+        description: "Please select a file and document type",
         variant: "destructive"
       });
       return;
@@ -163,11 +163,11 @@ const DocumentUpload = () => {
       // Si l'utilisateur vient depuis tracking et n'est pas authentifié, on continue
       if (!fromTracking) {
         if (userError) {
-          throw new Error(`Erreur d'authentification: ${userError.message}`);
+          throw new Error(`Authentication error: ${userError.message}`);
         }
 
         if (!user) {
-          throw new Error("Vous devez être connecté pour envoyer des documents. Veuillez vous reconnecter.");
+          throw new Error("You must be logged in to send documents. Please log in again.");
         }
       }
 
@@ -175,7 +175,7 @@ const DocumentUpload = () => {
       const uploadUserId = user?.id || (fromTracking ? 'anonymous' : null);
 
       if (!uploadUserId) {
-        throw new Error("Impossible d'identifier l'utilisateur pour l'upload.");
+        throw new Error("Unable to identify user for upload.");
       }
 
       // 1. On passe la vérification du bucket car listBuckets() nécessite des permissions spéciales
@@ -213,9 +213,9 @@ const DocumentUpload = () => {
         } else if (uploadError.message.includes('policy') || uploadError.message.includes('permission') || uploadError.message.includes('RLS')) {
           throw new Error('Permissions insuffisantes pour l\'upload. Vérifiez les politiques RLS sur Supabase.');
         } else if (uploadError.message.includes('size')) {
-          throw new Error('Le fichier est trop volumineux (max 5MB).');
+          throw new Error('File is too large (max 5MB).');
         } else if (uploadError.message.includes('type') || uploadError.message.includes('mime')) {
-          throw new Error('Type de fichier non autorisé. Utilisez PDF, JPG ou PNG uniquement.');
+          throw new Error('File type not allowed. Use PDF, JPG or PNG only.');
         } else {
           throw new Error(`Erreur de stockage: ${uploadError.message}. Contactez le support si le problème persiste.`);
         }
@@ -231,7 +231,7 @@ const DocumentUpload = () => {
       console.log('Public URL generated:', publicUrl);
 
       if (!publicUrl) {
-        throw new Error('Impossible de générer l\'URL du fichier.');
+        throw new Error('Unable to generate file URL.');
       }
 
       // 4. Enregistrer les métadonnées en base de données
@@ -266,9 +266,9 @@ const DocumentUpload = () => {
         }
 
         if (insertError.message.includes('foreign key') || insertError.message.includes('transaction_id')) {
-          throw new Error('Transaction non trouvée. Revenez à la page de suivi et réessayez.');
+          throw new Error('Transaction not found. Go back to the tracking page and try again.');
         } else if (insertError.message.includes('permission') || insertError.message.includes('policy')) {
-          throw new Error('Permissions insuffisantes pour enregistrer le document. Contactez l\'administrateur.');
+          throw new Error('Insufficient permissions to save document. Contact administrator.');
         } else {
           throw new Error(`Erreur de base de données: ${insertError.message}`);
         }
@@ -320,16 +320,16 @@ const DocumentUpload = () => {
       if (error) throw error;
 
       toast({
-        title: "Document supprimé",
-        description: "Le document a été supprimé avec succès"
+        title: "Document deleted",
+        description: "Document was successfully deleted"
       });
 
       await loadDocumentUploads();
     } catch (error) {
       console.error('Delete error:', error);
       toast({
-        title: "Erreur",
-        description: "Impossible de supprimer le document",
+        title: "Error",
+        description: "Unable to delete document",
         variant: "destructive"
       });
     }
@@ -338,11 +338,11 @@ const DocumentUpload = () => {
   const getStatusBadge = (status: string) => {
     switch (status) {
       case 'pending':
-        return <Badge variant="outline" className="text-yellow-700 border-yellow-300"><Clock className="w-3 h-3 mr-1" />En attente</Badge>;
+        return <Badge variant="outline" className="text-yellow-700 border-yellow-300"><Clock className="w-3 h-3 mr-1" />Pending</Badge>;
       case 'approved':
-        return <Badge variant="default" className="bg-green-100 text-green-800 border-green-300"><CheckCircle className="w-3 h-3 mr-1" />Approuvé</Badge>;
+        return <Badge variant="default" className="bg-green-100 text-green-800 border-green-300"><CheckCircle className="w-3 h-3 mr-1" />Approved</Badge>;
       case 'rejected':
-        return <Badge variant="destructive"><XCircle className="w-3 h-3 mr-1" />Rejeté</Badge>;
+        return <Badge variant="destructive"><XCircle className="w-3 h-3 mr-1" />Rejected</Badge>;
       default:
         return <Badge variant="outline">{status}</Badge>;
     }
@@ -353,7 +353,7 @@ const DocumentUpload = () => {
       <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 p-4 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-gray-600">Chargement...</p>
+          <p className="text-gray-600">Loading...</p>
         </div>
       </div>
     );
@@ -366,16 +366,16 @@ const DocumentUpload = () => {
           <CardHeader>
             <CardTitle className="flex items-center text-red-800">
               <AlertTriangle className="w-6 h-6 mr-3" />
-              Transaction non trouvée
+              Transaction Not Found
             </CardTitle>
           </CardHeader>
           <CardContent>
             <p className="text-gray-600 mb-4">
-              Impossible de charger les informations de la transaction.
+              Unable to load transaction information.
             </p>
             <Button onClick={() => navigate('/dashboard')} className="w-full">
               <ArrowLeft className="w-4 h-4 mr-2" />
-              Retour au tableau de bord
+              Back to Dashboard
             </Button>
           </CardContent>
         </Card>

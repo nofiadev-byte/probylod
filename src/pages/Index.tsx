@@ -88,8 +88,8 @@ const Index = () => {
               <Button asChild variant="ghost" className="h-12 sm:h-16 text-white hover:bg-white/20 rounded-none border-r border-white/20 group transition-all duration-300">
                 <Link to="/transfer/verify" className="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-2 px-1 sm:px-2">
                   <Search className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
-                  <span className="group-hover:text-white/90 text-xs sm:text-sm hidden md:inline">Suivre transaction</span>
-                  <span className="group-hover:text-white/90 text-xs sm:hidden md:hidden">Suivre</span>
+                  <span className="group-hover:text-white/90 text-xs sm:text-sm hidden md:inline">Track transaction</span>
+                  <span className="group-hover:text-white/90 text-xs sm:hidden md:hidden">Track</span>
                 </Link>
               </Button>
               
@@ -111,7 +111,7 @@ const Index = () => {
               <Button asChild variant="ghost" className="h-12 sm:h-16 text-white hover:bg-white/20 rounded-none group transition-all duration-300">
                 <Link to="/login" className="flex flex-col sm:flex-row items-center space-y-1 sm:space-y-0 sm:space-x-2 px-1 sm:px-2">
                   <Users className="w-4 h-4 sm:w-5 sm:h-5 group-hover:scale-110 transition-transform" />
-                  <span className="group-hover:text-white/90 text-xs sm:text-sm">Se connecter</span>
+                  <span className="group-hover:text-white/90 text-xs sm:text-sm">Sign in</span>
                 </Link>
               </Button>
             </div>
@@ -124,10 +124,10 @@ const Index = () => {
         <div className="container mx-auto px-4">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4 sm:mb-6">
-              Suivez votre transfert en temps réel
+              Track your transfer in real time
             </h2>
             <p className="text-white/90 mb-6 sm:mb-8 text-base sm:text-lg">
-              Entrez votre code de transaction pour suivre l'état de votre transfert et accéder à tous les détails
+              Enter your transaction code to track the status of your transfer and access all details
             </p>
             
             <div className="bg-white/10 backdrop-blur-lg rounded-2xl p-6 sm:p-8 max-w-2xl mx-auto">
@@ -135,7 +135,7 @@ const Index = () => {
                 <div className="flex-1 w-full">
                   <input
                     type="text"
-                    placeholder="Entrez votre code de suivi (ex: TM-12345678)"
+                    placeholder="Enter your tracking code (e.g.: TM-12345678)"
                     className="w-full px-4 py-3 rounded-xl border-0 text-gray-900 placeholder-gray-500 focus:ring-2 focus:ring-white focus:outline-none text-center sm:text-left"
                     id="tracking-code-input"
                     onKeyDown={(e) => {
@@ -151,8 +151,8 @@ const Index = () => {
                     }}
                   />
                 </div>
-                <Button 
-                  size="lg" 
+                <Button
+                  size="lg"
                   className="bg-white text-primary hover:bg-gray-100 font-semibold px-8 py-3 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-300 w-full sm:w-auto"
                   onClick={() => {
                     const input = document.getElementById('tracking-code-input') as HTMLInputElement;
@@ -165,13 +165,13 @@ const Index = () => {
                   }}
                 >
                   <Search className="w-5 h-5 mr-2" />
-                  Suivre maintenant
+                  Track now
                 </Button>
               </div>
               
               <div className="mt-4 flex items-center justify-center gap-2 text-white/70 text-sm">
                 <Search className="w-4 h-4" />
-                <span>Code de suivi requis • Suivi en temps réel • Sécurisé</span>
+                <span>Tracking code required • Real-time tracking • Secure</span>
               </div>
             </div>
           </div>

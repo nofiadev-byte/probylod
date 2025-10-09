@@ -69,7 +69,7 @@ const Withdraw = () => {
         .single();
 
       if (error) {
-        toast.error("Erreur lors du chargement du profil");
+        toast.error("Error loading profile");
         navigate("/dashboard");
         return;
       }
@@ -95,7 +95,7 @@ const Withdraw = () => {
   const copyTrackingCode = () => {
     if (trackingCode) {
       navigator.clipboard.writeText(trackingCode);
-      toast.success("Code de suivi copié !");
+      toast.success("Tracking code copied!");
     }
   };
 
@@ -103,37 +103,37 @@ const Withdraw = () => {
     const amount = parseFloat(formData.amount);
     
     if (!formData.amount || amount <= 0) {
-      toast.error("Veuillez entrer un montant valide");
+      toast.error("Please enter a valid amount");
       return false;
     }
     
     if (!profile || amount > profile.balance) {
-      toast.error("Montant insuffisant dans votre compte");
+      toast.error("Insufficient balance in your account");
       return false;
     }
     
     if (!formData.beneficiaryName.trim()) {
-      toast.error("Le nom du bénéficiaire est obligatoire");
+      toast.error("Beneficiary name is required");
       return false;
     }
     
     if (!formData.bankName.trim()) {
-      toast.error("Le nom de la banque est obligatoire");
+      toast.error("Bank name is required");
       return false;
     }
     
     if (formData.bankName.trim().length < 3) {
-      toast.error("Le nom de la banque doit contenir au moins 3 caractères");
+      toast.error("Bank name must contain at least 3 characters");
       return false;
     }
     
     if (!formData.iban.trim()) {
-      toast.error("L'IBAN est obligatoire");
+      toast.error("IBAN is required");
       return false;
     }
     
     if (!formData.country) {
-      toast.error("Le pays est obligatoire");
+      toast.error("Country is required");
       return false;
     }
     
@@ -168,8 +168,8 @@ const Withdraw = () => {
         type: 'withdrawal',
         amount: amount,
         status: 'pending',
-        progress_percentage: 15, // Commence automatiquement à 15%
-        description: formData.description || `Retrait vers ${formData.bankName}`,
+        progress_percentage: 15, // Automatically starts at 15%
+        description: formData.description || `Withdrawal to ${formData.bankName}`,
         bank_name: formData.bankName,
         iban: formData.iban,
         account_holder_name: formData.beneficiaryName,
@@ -192,27 +192,27 @@ const Withdraw = () => {
 
         if (transactionError) {
           console.error('Transaction error details:', transactionError);
-          toast.error(`Erreur DB: ${transactionError.message}`);
-          
-          // En mode demo pour tester l'interface
+          toast.error(`DB Error: ${transactionError.message}`);
+
+          // In demo mode to test the interface
           console.log('Continuing in demo mode...');
         } else {
           console.log('Transaction created successfully:', insertedData);
-          toast.success("Transaction enregistrée en base de données");
+          toast.success("Transaction saved to database");
         }
       } catch (dbError) {
         console.error('Catch block - Database error:', dbError);
-        toast.error(`Erreur réseau: ${dbError.message}`);
+        toast.error(`Network error: ${dbError.message}`);
       }
 
       // Generate and set tracking code
       const generatedCode = generateTrackingCode();
       setTrackingCode(generatedCode);
-      toast.success("Demande de retrait créée avec succès");
+      toast.success("Withdrawal request created successfully");
       
     } catch (error) {
       console.error('Error creating withdrawal:', error);
-      toast.error("Une erreur inattendue s'est produite");
+      toast.error("An unexpected error occurred");
     } finally {
       setSubmitting(false);
     }
@@ -223,7 +223,7 @@ const Withdraw = () => {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto"></div>
-          <p className="mt-4 text-gray-600">Chargement...</p>
+          <p className="mt-4 text-gray-600">Loading...</p>
         </div>
       </div>
     );
@@ -234,12 +234,12 @@ const Withdraw = () => {
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <Card className="w-full max-w-md">
           <CardHeader>
-            <CardTitle>Erreur</CardTitle>
-            <CardDescription>Impossible de charger votre profil</CardDescription>
+            <CardTitle>Error</CardTitle>
+            <CardDescription>Unable to load your profile</CardDescription>
           </CardHeader>
           <CardContent>
             <Button onClick={() => navigate("/dashboard")} className="w-full">
-              Retour au tableau de bord
+              Back to Dashboard
             </Button>
           </CardContent>
         </Card>
@@ -261,12 +261,12 @@ const Withdraw = () => {
                 className="mr-4"
               >
                 <ArrowLeft className="w-4 h-4 mr-2" />
-                Retour
+                Back
               </Button>
-              <h1 className="text-2xl font-bold text-primary">Retrait de fonds</h1>
+              <h1 className="text-2xl font-bold text-primary">Withdraw Funds</h1>
             </div>
             <div className="text-sm text-gray-600">
-              Solde disponible: {profile.balance.toLocaleString('fr-FR', {
+              Available Balance: {profile.balance.toLocaleString('en-US', {
                 style: 'currency',
                 currency: 'EUR'
               })}
@@ -282,35 +282,35 @@ const Withdraw = () => {
             <CardHeader>
               <CardTitle className="flex items-center text-green-800">
                 <CheckCircle className="w-6 h-6 mr-3 text-green-600" />
-                Transaction créée avec succès !
+                Transaction created successfully!
               </CardTitle>
               <CardDescription className="text-green-600">
-                Votre demande de retrait a été soumise pour validation. Progression initiale : 15%
+                Your withdrawal request has been submitted for validation. Initial progress: 15%
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="bg-white p-4 rounded-lg border border-green-200">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-semibold text-gray-900">
-                    Votre code de suivi
+                    Your Tracking Code
                   </h3>
                   <div className="flex gap-2">
-                    <Button 
+                    <Button
                       onClick={copyTrackingCode}
-                      variant="outline" 
+                      variant="outline"
                       size="sm"
                       className="border-green-300 text-green-700 hover:bg-green-50"
                     >
                       <Copy className="w-4 h-4 mr-2" />
-                      Copier
+                      Copy
                     </Button>
-                    <Button 
+                    <Button
                       onClick={() => navigate("/dashboard")}
                       size="sm"
                       className="bg-green-600 hover:bg-green-700"
                     >
                       <ExternalLink className="w-4 h-4 mr-2" />
-                      Suivre la transaction
+                      Track Transaction
                     </Button>
                   </div>
                 </div>
@@ -321,39 +321,39 @@ const Withdraw = () => {
                   </p>
                 </div>
                 
-                {/* Barre de progression initiale */}
+                {/* Initial progress bar */}
                 <div className="mt-4 p-3 bg-blue-50 rounded-lg border border-blue-200">
                   <div className="flex items-center justify-between mb-2">
-                    <span className="text-sm font-semibold text-blue-800">Progression initiale</span>
+                    <span className="text-sm font-semibold text-blue-800">Initial Progress</span>
                     <span className="text-lg font-bold text-blue-600">15%</span>
                   </div>
                   <div className="w-full h-3 bg-blue-200 rounded-full overflow-hidden">
                     <div className="h-full bg-gradient-to-r from-blue-500 to-blue-600 rounded-full animate-pulse transition-all duration-1000" style={{ width: '15%' }}></div>
                   </div>
-                  <p className="text-xs text-blue-600 mt-2">✅ Transaction initialisée et en cours de traitement</p>
+                  <p className="text-xs text-blue-600 mt-2">✅ Transaction initialized and being processed</p>
                 </div>
                 
                 <div className="mt-4 space-y-2">
                   <div className="bg-gray-100 p-3 rounded-lg">
-                    <p className="text-sm font-semibold text-gray-700">Détails du retrait :</p>
+                    <p className="text-sm font-semibold text-gray-700">Withdrawal Details:</p>
                     <p className="text-sm text-gray-600">
-                      <strong>Montant :</strong> {formData.amount ? parseFloat(formData.amount).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }) : '0,00 €'}
+                      <strong>Amount:</strong> {formData.amount ? parseFloat(formData.amount).toLocaleString('en-US', { style: 'currency', currency: 'EUR' }) : '€0.00'}
                     </p>
                     {formData.bankName && (
                       <p className="text-sm text-gray-600">
-                        <strong>Banque destinataire :</strong> {formData.bankName}
+                        <strong>Recipient Bank:</strong> {formData.bankName}
                       </p>
                     )}
                     {formData.beneficiaryName && (
                       <p className="text-sm text-gray-600">
-                        <strong>Bénéficiaire :</strong> {formData.beneficiaryName}
+                        <strong>Beneficiary:</strong> {formData.beneficiaryName}
                       </p>
                     )}
                   </div>
-                  
+
                   <div className="text-sm text-gray-600">
-                    <p><strong>💡 Conseil :</strong> Conservez ce code précieusement.</p>
-                    <p>Vous pouvez l'utiliser dans la section "Suivre une transaction" de votre tableau de bord pour vérifier l'état de votre retrait.</p>
+                    <p><strong>💡 Tip:</strong> Keep this code safe.</p>
+                    <p>You can use it in the "Track a Transaction" section of your dashboard to check your withdrawal status.</p>
                   </div>
                 </div>
               </div>
@@ -369,17 +369,17 @@ const Withdraw = () => {
               <CardHeader>
                 <CardTitle className="flex items-center">
                   <ArrowUpRight className="w-5 h-5 mr-2" />
-                  Nouveau retrait
+                  New Withdrawal
                 </CardTitle>
                 <CardDescription>
-                  Transférez des fonds vers votre compte bancaire externe
+                  Transfer funds to your external bank account
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Amount */}
                   <div className="space-y-2">
-                    <Label htmlFor="amount">Montant à retirer *</Label>
+                    <Label htmlFor="amount">Amount to Withdraw *</Label>
                     <div className="relative">
                       <Input
                         id="amount"
@@ -396,21 +396,21 @@ const Withdraw = () => {
                       <DollarSign className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-muted-foreground" />
                     </div>
                     <p className="text-xs text-muted-foreground">
-                      Maximum: {profile.balance.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}
+                      Maximum: {profile.balance.toLocaleString('en-US', { style: 'currency', currency: 'EUR' })}
                     </p>
                   </div>
 
                   {/* Transfer Type */}
                   <div className="space-y-2">
-                    <Label>Type de transfert *</Label>
+                    <Label>Transfer Type *</Label>
                     <Select value={formData.transferType} onValueChange={(value) => updateFormData("transferType", value)}>
                       <SelectTrigger>
-                        <SelectValue placeholder="Choisir le type" />
+                        <SelectValue placeholder="Choose type" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="standard">Standard (1-3 jours) - Gratuit</SelectItem>
-                        <SelectItem value="express">Express (Même jour) - 5€</SelectItem>
-                        <SelectItem value="instant">Instantané - 10€</SelectItem>
+                        <SelectItem value="standard">Standard (1-3 days) - Free</SelectItem>
+                        <SelectItem value="express">Express (Same day) - €5</SelectItem>
+                        <SelectItem value="instant">Instant - €10</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
@@ -419,42 +419,42 @@ const Withdraw = () => {
                   <div className="space-y-4">
                     <h3 className="text-lg font-semibold flex items-center">
                       <Building2 className="w-5 h-5 mr-2" />
-                      Informations du bénéficiaire
+                      Beneficiary Information
                     </h3>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label htmlFor="beneficiaryName">Nom du bénéficiaire *</Label>
+                        <Label htmlFor="beneficiaryName">Beneficiary Name *</Label>
                         <Input
                           id="beneficiaryName"
                           value={formData.beneficiaryName}
                           onChange={(e) => updateFormData("beneficiaryName", e.target.value)}
-                          placeholder="Nom complet"
+                          placeholder="Full name"
                           required
                         />
                       </div>
-                      
+
                       <div className="space-y-2 p-4 border-2 border-blue-200 rounded-lg bg-blue-50/30">
                         <Label htmlFor="bankName" className="text-sm font-semibold flex items-center">
                           <Building2 className="w-4 h-4 mr-2 text-blue-600" />
-                          Nom de la banque destinataire *
+                          Recipient Bank Name *
                         </Label>
                         <div className="relative">
                           <Input
                             id="bankName"
                             value={formData.bankName}
                             onChange={(e) => updateFormData("bankName", e.target.value)}
-                            placeholder="Ex: BNP Paribas, Crédit Agricole, Société Générale, HSBC..."
+                            placeholder="e.g., BNP Paribas, Credit Agricole, Societe Generale, HSBC..."
                             className="pl-10 border-blue-300 focus:border-blue-500 bg-white text-lg font-medium"
                             required
                           />
                           <Building2 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-blue-500" />
                         </div>
                         <p className="text-xs text-blue-700 font-medium">
-                          💡 Entrez le nom exact et complet de votre banque destinataire
+                          💡 Enter the exact and complete name of your recipient bank
                         </p>
                         <p className="text-xs text-gray-600">
-                          Ce nom apparaîtra dans le résumé et les documents de transaction
+                          This name will appear in the summary and transaction documents
                         </p>
                       </div>
                     </div>
@@ -476,7 +476,7 @@ const Withdraw = () => {
                       </div>
                       
                       <div className="space-y-2">
-                        <Label htmlFor="swift">Code SWIFT (optionnel)</Label>
+                        <Label htmlFor="swift">SWIFT Code (optional)</Label>
                         <Input
                           id="swift"
                           value={formData.swift}
@@ -487,10 +487,10 @@ const Withdraw = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="country">Pays *</Label>
+                      <Label htmlFor="country">Country *</Label>
                       <Select value={formData.country} onValueChange={(value) => updateFormData("country", value)}>
                         <SelectTrigger>
-                          <SelectValue placeholder="Sélectionner le pays" />
+                          <SelectValue placeholder="Select country" />
                         </SelectTrigger>
                         <SelectContent>
                           {/* Europe */}
@@ -603,12 +603,12 @@ const Withdraw = () => {
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="description">Description (optionnel)</Label>
+                      <Label htmlFor="description">Description (optional)</Label>
                       <Textarea
                         id="description"
                         value={formData.description}
                         onChange={(e) => updateFormData("description", e.target.value)}
-                        placeholder="Motif du transfert..."
+                        placeholder="Transfer reason..."
                         rows={3}
                       />
                     </div>
@@ -619,7 +619,7 @@ const Withdraw = () => {
                     disabled={submitting}
                     className="w-full bg-red-600 hover:bg-red-700"
                   >
-                    {submitting ? "Traitement..." : "Confirmer le retrait"}
+                    {submitting ? "Processing..." : "Confirm Withdrawal"}
                   </Button>
                 </form>
               </CardContent>
@@ -663,11 +663,11 @@ const Withdraw = () => {
                   <div className="flex justify-between text-lg font-bold">
                     <span>Total:</span>
                     <span>
-                      {formData.amount ? 
-                        (parseFloat(formData.amount) + 
+                      {formData.amount ?
+                        (parseFloat(formData.amount) +
                          (formData.transferType === 'express' ? 5 : formData.transferType === 'instant' ? 10 : 0)
-                        ).toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' }) 
-                        : "0,00 €"}
+                        ).toLocaleString('en-US', { style: 'currency', currency: 'EUR' })
+                        : "€0.00"}
                     </span>
                   </div>
                 </CardContent>
@@ -681,10 +681,10 @@ const Withdraw = () => {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2 text-sm text-gray-600">
-                  <p>• Les retraits sont traités durant les heures ouvrables</p>
-                  <p>• Vérifiez attentivement les informations bancaires</p>
-                  <p>• Les frais peuvent varier selon la banque destinataire</p>
-                  <p>• Ce transfert sera vérifié par notre équipe</p>
+                  <p>• Withdrawals are processed during business hours</p>
+                  <p>• Carefully verify banking information</p>
+                  <p>• Fees may vary depending on the recipient bank</p>
+                  <p>• This transfer will be verified by our team</p>
                 </CardContent>
               </Card>
             </div>
