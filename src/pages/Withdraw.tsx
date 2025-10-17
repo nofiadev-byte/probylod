@@ -149,8 +149,8 @@ const Withdraw = () => {
     
     try {
       const amount = parseFloat(formData.amount);
-      
-      // Generate a temporary tracking code (until migration is applied)
+
+      // Generate tracking code on client side
       const generateTrackingCode = () => {
         const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
         const numbers = Math.floor(Math.random() * 1000000).toString().padStart(6, '0');
@@ -158,11 +158,9 @@ const Withdraw = () => {
         return `TRK${numbers}${letters}`;
       };
 
-      // Debug: Log user info
-      console.log('User ID:', user.id);
-      console.log('User object:', user);
+      const generatedTrackingCode = generateTrackingCode();
 
-      // Prepare transaction data
+      // Prepare transaction data with the tracking code
       const transactionData = {
         user_id: user.id,
         type: 'withdrawal',
@@ -173,7 +171,11 @@ const Withdraw = () => {
         bank_name: formData.bankName,
         iban: formData.iban,
         account_holder_name: formData.beneficiaryName,
-        swift_code: formData.swift
+        swift_code: formData.swift || null,
+        beneficiary_name: formData.beneficiaryName,
+        country: formData.country,
+        transfer_type: formData.transferType,
+        tracking_code: generatedTrackingCode
       };
 
       console.log('Transaction data to insert:', transactionData);
@@ -181,7 +183,7 @@ const Withdraw = () => {
       // Create transaction record
       try {
         console.log('Attempting to insert transaction...');
-        
+
         const { data: insertedData, error: transactionError } = await supabase
           .from('transactions')
           .insert(transactionData)
@@ -191,24 +193,35 @@ const Withdraw = () => {
         console.log('Supabase response:', { data: insertedData, error: transactionError });
 
         if (transactionError) {
-          console.error('Transaction error details:', transactionError);
-          toast.error(`DB Error: ${transactionError.message}`);
+          console.error('❌ TRANSACTION ERROR DETAILS:');
+          console.error('Message:', transactionError.message);
+          console.error('Code:', transactionError.code);
+          console.error('Hint:', transactionError.hint);
+          console.error('Details:', transactionError.details);
+          console.error('Full error object:', JSON.stringify(transactionError, null, 2));
 
-          // In demo mode to test the interface
-          console.log('Continuing in demo mode...');
-        } else {
-          console.log('Transaction created successfully:', insertedData);
-          toast.success("Transaction saved to database");
+          toast.error(`Database Error: ${transactionError.message}`, {
+            duration: 10000,
+            description: transactionError.hint || transactionError.details
+          });
+
+          setSubmitting(false);
+          return; // Stop here - don't show success message
         }
+
+        console.log('✅ Transaction created successfully:', insertedData);
+
+        // Set the tracking code (same one we sent to DB)
+        setTrackingCode(generatedTrackingCode);
+        toast.success("Transaction saved to database");
+        toast.success("Withdrawal request created successfully");
+
       } catch (dbError) {
         console.error('Catch block - Database error:', dbError);
-        toast.error(`Network error: ${dbError.message}`);
+        toast.error(`Network error: ${dbError instanceof Error ? dbError.message : String(dbError)}`);
+        setSubmitting(false);
+        return;
       }
-
-      // Generate and set tracking code
-      const generatedCode = generateTrackingCode();
-      setTrackingCode(generatedCode);
-      toast.success("Withdrawal request created successfully");
       
     } catch (error) {
       console.error('Error creating withdrawal:', error);
@@ -495,109 +508,200 @@ const Withdraw = () => {
                         <SelectContent>
                           {/* Europe */}
                           <SelectItem value="FR">🇫🇷 France</SelectItem>
-                          <SelectItem value="DE">🇩🇪 Allemagne</SelectItem>
-                          <SelectItem value="GB">🇬🇧 Royaume-Uni</SelectItem>
-                          <SelectItem value="ES">🇪🇸 Espagne</SelectItem>
-                          <SelectItem value="IT">🇮🇹 Italie</SelectItem>
-                          <SelectItem value="BE">🇧🇪 Belgique</SelectItem>
-                          <SelectItem value="NL">🇳🇱 Pays-Bas</SelectItem>
-                          <SelectItem value="CH">🇨🇭 Suisse</SelectItem>
-                          <SelectItem value="AT">🇦🇹 Autriche</SelectItem>
+                          <SelectItem value="DE">🇩🇪 Germany</SelectItem>
+                          <SelectItem value="GB">🇬🇧 United Kingdom</SelectItem>
+                          <SelectItem value="ES">🇪🇸 Spain</SelectItem>
+                          <SelectItem value="IT">🇮🇹 Italy</SelectItem>
+                          <SelectItem value="BE">🇧🇪 Belgium</SelectItem>
+                          <SelectItem value="NL">🇳🇱 Netherlands</SelectItem>
+                          <SelectItem value="CH">🇨🇭 Switzerland</SelectItem>
+                          <SelectItem value="AT">🇦🇹 Austria</SelectItem>
                           <SelectItem value="PT">🇵🇹 Portugal</SelectItem>
-                          <SelectItem value="IE">🇮🇪 Irlande</SelectItem>
-                          <SelectItem value="SE">🇸🇪 Suède</SelectItem>
-                          <SelectItem value="NO">🇳🇴 Norvège</SelectItem>
-                          <SelectItem value="DK">🇩🇰 Danemark</SelectItem>
-                          <SelectItem value="FI">🇫🇮 Finlande</SelectItem>
-                          <SelectItem value="PL">🇵🇱 Pologne</SelectItem>
-                          <SelectItem value="CZ">🇨🇿 République tchèque</SelectItem>
-                          <SelectItem value="HU">🇭🇺 Hongrie</SelectItem>
-                          <SelectItem value="GR">🇬🇷 Grèce</SelectItem>
-                          <SelectItem value="RO">🇷🇴 Roumanie</SelectItem>
-                          
-                          {/* Amérique du Nord */}
-                          <SelectItem value="US">🇺🇸 États-Unis</SelectItem>
+                          <SelectItem value="IE">🇮🇪 Ireland</SelectItem>
+                          <SelectItem value="SE">🇸🇪 Sweden</SelectItem>
+                          <SelectItem value="NO">🇳🇴 Norway</SelectItem>
+                          <SelectItem value="DK">🇩🇰 Denmark</SelectItem>
+                          <SelectItem value="FI">🇫🇮 Finland</SelectItem>
+                          <SelectItem value="PL">🇵🇱 Poland</SelectItem>
+                          <SelectItem value="CZ">🇨🇿 Czech Republic</SelectItem>
+                          <SelectItem value="HU">🇭🇺 Hungary</SelectItem>
+                          <SelectItem value="GR">🇬🇷 Greece</SelectItem>
+                          <SelectItem value="RO">🇷🇴 Romania</SelectItem>
+                          <SelectItem value="BG">🇧🇬 Bulgaria</SelectItem>
+                          <SelectItem value="HR">🇭🇷 Croatia</SelectItem>
+                          <SelectItem value="SK">🇸🇰 Slovakia</SelectItem>
+                          <SelectItem value="SI">🇸🇮 Slovenia</SelectItem>
+                          <SelectItem value="LT">🇱🇹 Lithuania</SelectItem>
+                          <SelectItem value="LV">🇱🇻 Latvia</SelectItem>
+                          <SelectItem value="EE">🇪🇪 Estonia</SelectItem>
+                          <SelectItem value="LU">🇱🇺 Luxembourg</SelectItem>
+                          <SelectItem value="MT">🇲🇹 Malta</SelectItem>
+                          <SelectItem value="CY">🇨🇾 Cyprus</SelectItem>
+                          <SelectItem value="IS">🇮🇸 Iceland</SelectItem>
+                          <SelectItem value="AL">🇦🇱 Albania</SelectItem>
+                          <SelectItem value="RS">🇷🇸 Serbia</SelectItem>
+                          <SelectItem value="BA">🇧🇦 Bosnia and Herzegovina</SelectItem>
+                          <SelectItem value="MK">🇲🇰 North Macedonia</SelectItem>
+                          <SelectItem value="ME">🇲🇪 Montenegro</SelectItem>
+                          <SelectItem value="MD">🇲🇩 Moldova</SelectItem>
+                          <SelectItem value="UA">🇺🇦 Ukraine</SelectItem>
+                          <SelectItem value="BY">🇧🇾 Belarus</SelectItem>
+                          <SelectItem value="RU">🇷🇺 Russia</SelectItem>
+                          <SelectItem value="GE">🇬🇪 Georgia</SelectItem>
+                          <SelectItem value="AM">🇦🇲 Armenia</SelectItem>
+                          <SelectItem value="AZ">🇦🇿 Azerbaijan</SelectItem>
+
+                          {/* Americas */}
+                          <SelectItem value="US">🇺🇸 United States</SelectItem>
                           <SelectItem value="CA">🇨🇦 Canada</SelectItem>
-                          <SelectItem value="MX">🇲🇽 Mexique</SelectItem>
-                          
-                          {/* Amérique du Sud */}
-                          <SelectItem value="BR">🇧🇷 Brésil</SelectItem>
-                          <SelectItem value="AR">🇦🇷 Argentine</SelectItem>
-                          <SelectItem value="CL">🇨🇱 Chili</SelectItem>
-                          <SelectItem value="CO">🇨🇴 Colombie</SelectItem>
-                          <SelectItem value="PE">🇵🇪 Pérou</SelectItem>
+                          <SelectItem value="MX">🇲🇽 Mexico</SelectItem>
+                          <SelectItem value="BR">🇧🇷 Brazil</SelectItem>
+                          <SelectItem value="AR">🇦🇷 Argentina</SelectItem>
+                          <SelectItem value="CL">🇨🇱 Chile</SelectItem>
+                          <SelectItem value="CO">🇨🇴 Colombia</SelectItem>
+                          <SelectItem value="PE">🇵🇪 Peru</SelectItem>
                           <SelectItem value="UY">🇺🇾 Uruguay</SelectItem>
-                          <SelectItem value="EC">🇪🇨 Équateur</SelectItem>
+                          <SelectItem value="EC">🇪🇨 Ecuador</SelectItem>
                           <SelectItem value="VE">🇻🇪 Venezuela</SelectItem>
-                          
-                          {/* Asie */}
-                          <SelectItem value="JP">🇯🇵 Japon</SelectItem>
-                          <SelectItem value="CN">🇨🇳 Chine</SelectItem>
-                          <SelectItem value="KR">🇰🇷 Corée du Sud</SelectItem>
-                          <SelectItem value="IN">🇮🇳 Inde</SelectItem>
-                          <SelectItem value="SG">🇸🇬 Singapour</SelectItem>
+                          <SelectItem value="BO">🇧🇴 Bolivia</SelectItem>
+                          <SelectItem value="PY">🇵🇾 Paraguay</SelectItem>
+                          <SelectItem value="CR">🇨🇷 Costa Rica</SelectItem>
+                          <SelectItem value="PA">🇵🇦 Panama</SelectItem>
+                          <SelectItem value="GT">🇬🇹 Guatemala</SelectItem>
+                          <SelectItem value="HN">🇭🇳 Honduras</SelectItem>
+                          <SelectItem value="NI">🇳🇮 Nicaragua</SelectItem>
+                          <SelectItem value="SV">🇸🇻 El Salvador</SelectItem>
+                          <SelectItem value="CU">🇨🇺 Cuba</SelectItem>
+                          <SelectItem value="DO">🇩🇴 Dominican Republic</SelectItem>
+                          <SelectItem value="HT">🇭🇹 Haiti</SelectItem>
+                          <SelectItem value="JM">🇯🇲 Jamaica</SelectItem>
+                          <SelectItem value="TT">🇹🇹 Trinidad and Tobago</SelectItem>
+                          <SelectItem value="BS">🇧🇸 Bahamas</SelectItem>
+                          <SelectItem value="BB">🇧🇧 Barbados</SelectItem>
+                          <SelectItem value="BZ">🇧🇿 Belize</SelectItem>
+                          <SelectItem value="GY">🇬🇾 Guyana</SelectItem>
+                          <SelectItem value="SR">🇸🇷 Suriname</SelectItem>
+
+                          {/* Asia */}
+                          <SelectItem value="JP">🇯🇵 Japan</SelectItem>
+                          <SelectItem value="CN">🇨🇳 China</SelectItem>
+                          <SelectItem value="KR">🇰🇷 South Korea</SelectItem>
+                          <SelectItem value="IN">🇮🇳 India</SelectItem>
+                          <SelectItem value="SG">🇸🇬 Singapore</SelectItem>
                           <SelectItem value="HK">🇭🇰 Hong Kong</SelectItem>
-                          <SelectItem value="TH">🇹🇭 Thaïlande</SelectItem>
-                          <SelectItem value="MY">🇲🇾 Malaisie</SelectItem>
-                          <SelectItem value="ID">🇮🇩 Indonésie</SelectItem>
+                          <SelectItem value="TH">🇹🇭 Thailand</SelectItem>
+                          <SelectItem value="MY">🇲🇾 Malaysia</SelectItem>
+                          <SelectItem value="ID">🇮🇩 Indonesia</SelectItem>
                           <SelectItem value="PH">🇵🇭 Philippines</SelectItem>
                           <SelectItem value="VN">🇻🇳 Vietnam</SelectItem>
-                          <SelectItem value="TW">🇹🇼 Taïwan</SelectItem>
-                          
-                          {/* Océanie */}
-                          <SelectItem value="AU">🇦🇺 Australie</SelectItem>
-                          <SelectItem value="NZ">🇳🇿 Nouvelle-Zélande</SelectItem>
-                          
-                          {/* Afrique */}
-                          <SelectItem value="ZA">🇿🇦 Afrique du Sud</SelectItem>
+                          <SelectItem value="TW">🇹🇼 Taiwan</SelectItem>
+                          <SelectItem value="KH">🇰🇭 Cambodia</SelectItem>
+                          <SelectItem value="LA">🇱🇦 Laos</SelectItem>
+                          <SelectItem value="MM">🇲🇲 Myanmar</SelectItem>
+                          <SelectItem value="BN">🇧🇳 Brunei</SelectItem>
+                          <SelectItem value="BD">🇧🇩 Bangladesh</SelectItem>
+                          <SelectItem value="PK">🇵🇰 Pakistan</SelectItem>
+                          <SelectItem value="AF">🇦🇫 Afghanistan</SelectItem>
+                          <SelectItem value="LK">🇱🇰 Sri Lanka</SelectItem>
+                          <SelectItem value="NP">🇳🇵 Nepal</SelectItem>
+                          <SelectItem value="BT">🇧🇹 Bhutan</SelectItem>
+                          <SelectItem value="MV">🇲🇻 Maldives</SelectItem>
+                          <SelectItem value="MN">🇲🇳 Mongolia</SelectItem>
+                          <SelectItem value="KZ">🇰🇿 Kazakhstan</SelectItem>
+                          <SelectItem value="UZ">🇺🇿 Uzbekistan</SelectItem>
+                          <SelectItem value="TM">🇹🇲 Turkmenistan</SelectItem>
+                          <SelectItem value="KG">🇰🇬 Kyrgyzstan</SelectItem>
+                          <SelectItem value="TJ">🇹🇯 Tajikistan</SelectItem>
+
+                          {/* Middle East */}
+                          <SelectItem value="AE">🇦🇪 United Arab Emirates</SelectItem>
+                          <SelectItem value="SA">🇸🇦 Saudi Arabia</SelectItem>
+                          <SelectItem value="QA">🇶🇦 Qatar</SelectItem>
+                          <SelectItem value="KW">🇰🇼 Kuwait</SelectItem>
+                          <SelectItem value="BH">🇧🇭 Bahrain</SelectItem>
+                          <SelectItem value="OM">🇴🇲 Oman</SelectItem>
+                          <SelectItem value="JO">🇯🇴 Jordan</SelectItem>
+                          <SelectItem value="LB">🇱🇧 Lebanon</SelectItem>
+                          <SelectItem value="IL">🇮🇱 Israel</SelectItem>
+                          <SelectItem value="TR">🇹🇷 Turkey</SelectItem>
+                          <SelectItem value="IR">🇮🇷 Iran</SelectItem>
+                          <SelectItem value="IQ">🇮🇶 Iraq</SelectItem>
+                          <SelectItem value="SY">🇸🇾 Syria</SelectItem>
+                          <SelectItem value="YE">🇾🇪 Yemen</SelectItem>
+                          <SelectItem value="PS">🇵🇸 Palestine</SelectItem>
+
+                          {/* Africa */}
+                          <SelectItem value="ZA">🇿🇦 South Africa</SelectItem>
                           <SelectItem value="NG">🇳🇬 Nigeria</SelectItem>
-                          <SelectItem value="EG">🇪🇬 Égypte</SelectItem>
+                          <SelectItem value="EG">🇪🇬 Egypt</SelectItem>
                           <SelectItem value="KE">🇰🇪 Kenya</SelectItem>
                           <SelectItem value="GH">🇬🇭 Ghana</SelectItem>
-                          <SelectItem value="TN">🇹🇳 Tunisie</SelectItem>
-                          <SelectItem value="MA">🇲🇦 Maroc</SelectItem>
-                          <SelectItem value="DZ">🇩🇿 Algérie</SelectItem>
-                          <SelectItem value="SN">🇸🇳 Sénégal</SelectItem>
-                          <SelectItem value="CI">🇨🇮 Côte d'Ivoire</SelectItem>
-                          <SelectItem value="CM">🇨🇲 Cameroun</SelectItem>
-                          <SelectItem value="UG">🇺🇬 Ouganda</SelectItem>
-                          <SelectItem value="TZ">🇹🇿 Tanzanie</SelectItem>
-                          <SelectItem value="ET">🇪🇹 Éthiopie</SelectItem>
+                          <SelectItem value="TN">🇹🇳 Tunisia</SelectItem>
+                          <SelectItem value="MA">🇲🇦 Morocco</SelectItem>
+                          <SelectItem value="DZ">🇩🇿 Algeria</SelectItem>
+                          <SelectItem value="SN">🇸🇳 Senegal</SelectItem>
+                          <SelectItem value="CI">🇨🇮 Ivory Coast</SelectItem>
+                          <SelectItem value="CM">🇨🇲 Cameroon</SelectItem>
+                          <SelectItem value="UG">🇺🇬 Uganda</SelectItem>
+                          <SelectItem value="TZ">🇹🇿 Tanzania</SelectItem>
+                          <SelectItem value="ET">🇪🇹 Ethiopia</SelectItem>
                           <SelectItem value="BF">🇧🇫 Burkina Faso</SelectItem>
                           <SelectItem value="ML">🇲🇱 Mali</SelectItem>
                           <SelectItem value="NE">🇳🇪 Niger</SelectItem>
-                          <SelectItem value="TD">🇹🇩 Tchad</SelectItem>
+                          <SelectItem value="TD">🇹🇩 Chad</SelectItem>
                           <SelectItem value="RW">🇷🇼 Rwanda</SelectItem>
-                          <SelectItem value="BJ">🇧🇯 Bénin</SelectItem>
+                          <SelectItem value="BJ">🇧🇯 Benin</SelectItem>
                           <SelectItem value="TG">🇹🇬 Togo</SelectItem>
                           <SelectItem value="MW">🇲🇼 Malawi</SelectItem>
-                          <SelectItem value="ZM">🇿🇲 Zambie</SelectItem>
+                          <SelectItem value="ZM">🇿🇲 Zambia</SelectItem>
                           <SelectItem value="ZW">🇿🇼 Zimbabwe</SelectItem>
                           <SelectItem value="BW">🇧🇼 Botswana</SelectItem>
-                          <SelectItem value="NA">🇳🇦 Namibie</SelectItem>
+                          <SelectItem value="NA">🇳🇦 Namibia</SelectItem>
                           <SelectItem value="MZ">🇲🇿 Mozambique</SelectItem>
                           <SelectItem value="AO">🇦🇴 Angola</SelectItem>
                           <SelectItem value="MG">🇲🇬 Madagascar</SelectItem>
-                          <SelectItem value="MU">🇲🇺 Maurice</SelectItem>
-                          <SelectItem value="LY">🇱🇾 Libye</SelectItem>
-                          <SelectItem value="SD">🇸🇩 Soudan</SelectItem>
+                          <SelectItem value="MU">🇲🇺 Mauritius</SelectItem>
+                          <SelectItem value="LY">🇱🇾 Libya</SelectItem>
+                          <SelectItem value="SD">🇸🇩 Sudan</SelectItem>
                           <SelectItem value="DJ">🇩🇯 Djibouti</SelectItem>
-                          <SelectItem value="SO">🇸🇴 Somalie</SelectItem>
-                          <SelectItem value="ER">🇪🇷 Érythrée</SelectItem>
-                          
-                          {/* Moyen-Orient */}
-                          <SelectItem value="AE">🇦🇪 Émirats arabes unis</SelectItem>
-                          <SelectItem value="SA">🇸🇦 Arabie saoudite</SelectItem>
-                          <SelectItem value="QA">🇶🇦 Qatar</SelectItem>
-                          <SelectItem value="KW">🇰🇼 Koweït</SelectItem>
-                          <SelectItem value="BH">🇧🇭 Bahreïn</SelectItem>
-                          <SelectItem value="OM">🇴🇲 Oman</SelectItem>
-                          <SelectItem value="JO">🇯🇴 Jordanie</SelectItem>
-                          <SelectItem value="LB">🇱🇧 Liban</SelectItem>
-                          <SelectItem value="IL">🇮🇱 Israël</SelectItem>
-                          <SelectItem value="TR">🇹🇷 Turquie</SelectItem>
-                          <SelectItem value="IR">🇮🇷 Iran</SelectItem>
-                          <SelectItem value="IQ">🇮🇶 Irak</SelectItem>
+                          <SelectItem value="SO">🇸🇴 Somalia</SelectItem>
+                          <SelectItem value="ER">🇪🇷 Eritrea</SelectItem>
+                          <SelectItem value="SS">🇸🇸 South Sudan</SelectItem>
+                          <SelectItem value="GA">🇬🇦 Gabon</SelectItem>
+                          <SelectItem value="CG">🇨🇬 Republic of the Congo</SelectItem>
+                          <SelectItem value="CD">🇨🇩 DR Congo</SelectItem>
+                          <SelectItem value="CF">🇨🇫 Central African Republic</SelectItem>
+                          <SelectItem value="GQ">🇬🇶 Equatorial Guinea</SelectItem>
+                          <SelectItem value="ST">🇸🇹 São Tomé and Príncipe</SelectItem>
+                          <SelectItem value="GM">🇬🇲 Gambia</SelectItem>
+                          <SelectItem value="GW">🇬🇼 Guinea-Bissau</SelectItem>
+                          <SelectItem value="GN">🇬🇳 Guinea</SelectItem>
+                          <SelectItem value="SL">🇸🇱 Sierra Leone</SelectItem>
+                          <SelectItem value="LR">🇱🇷 Liberia</SelectItem>
+                          <SelectItem value="MR">🇲🇷 Mauritania</SelectItem>
+                          <SelectItem value="LS">🇱🇸 Lesotho</SelectItem>
+                          <SelectItem value="SZ">🇸🇿 Eswatini</SelectItem>
+                          <SelectItem value="KM">🇰🇲 Comoros</SelectItem>
+                          <SelectItem value="SC">🇸🇨 Seychelles</SelectItem>
+                          <SelectItem value="CV">🇨🇻 Cape Verde</SelectItem>
+
+                          {/* Oceania */}
+                          <SelectItem value="AU">🇦🇺 Australia</SelectItem>
+                          <SelectItem value="NZ">🇳🇿 New Zealand</SelectItem>
+                          <SelectItem value="FJ">🇫🇯 Fiji</SelectItem>
+                          <SelectItem value="PG">🇵🇬 Papua New Guinea</SelectItem>
+                          <SelectItem value="SB">🇸🇧 Solomon Islands</SelectItem>
+                          <SelectItem value="VU">🇻🇺 Vanuatu</SelectItem>
+                          <SelectItem value="NC">🇳🇨 New Caledonia</SelectItem>
+                          <SelectItem value="PF">🇵🇫 French Polynesia</SelectItem>
+                          <SelectItem value="WS">🇼🇸 Samoa</SelectItem>
+                          <SelectItem value="TO">🇹🇴 Tonga</SelectItem>
+                          <SelectItem value="KI">🇰🇮 Kiribati</SelectItem>
+                          <SelectItem value="FM">🇫🇲 Micronesia</SelectItem>
+                          <SelectItem value="MH">🇲🇭 Marshall Islands</SelectItem>
+                          <SelectItem value="PW">🇵🇼 Palau</SelectItem>
+                          <SelectItem value="NR">🇳🇷 Nauru</SelectItem>
+                          <SelectItem value="TV">🇹🇻 Tuvalu</SelectItem>
                         </SelectContent>
                       </Select>
                     </div>

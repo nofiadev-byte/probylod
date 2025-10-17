@@ -149,27 +149,23 @@ const Dashboard = () => {
 
   const handleLogout = async () => {
     try {
-      // Clear all local storage and session storage first
+      // Sign out from Supabase first
+      await supabase.auth.signOut({ scope: 'local' });
+
+      // Clear all local storage and session storage
       localStorage.clear();
       sessionStorage.clear();
-
-      // Try to sign out, but continue even if it fails
-      try {
-        await supabase.auth.signOut({ scope: 'local' });
-      } catch (signOutError) {
-        console.warn("SignOut API failed, but continuing with local logout:", signOutError);
-      }
 
       toast.success("Successfully logged out");
 
-      // Force reload to clear any cached state and redirect to home
-      window.location.href = "/";
+      // Use React Router navigate instead of window.location to avoid 404
+      navigate("/", { replace: true });
     } catch (err) {
       console.error("Logout exception:", err);
-      // Even if there's an error, try to redirect
+      // Even if there's an error, clear local data and redirect
       localStorage.clear();
       sessionStorage.clear();
-      window.location.href = "/";
+      navigate("/", { replace: true });
     }
   };
 
@@ -281,29 +277,29 @@ const Dashboard = () => {
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <h1 className="text-2xl font-bold text-primary">Lloyds Bank</h1>
+          <div className="flex justify-between items-center h-16 gap-2">
+            <div className="flex items-center flex-shrink-0">
+              <h1 className="text-lg sm:text-2xl font-bold text-primary">Lloyds Bank</h1>
             </div>
-            <div className="flex items-center space-x-4">
-              <span className="text-sm text-gray-600">
+            <div className="flex items-center gap-1 sm:gap-2 md:gap-4 flex-wrap justify-end">
+              <span className="text-xs sm:text-sm text-gray-600 hidden md:inline">
                 {profile.first_name} {profile.last_name}
               </span>
-              {getStatusBadge(profile.status)}
+              <div className="hidden sm:block">{getStatusBadge(profile.status)}</div>
               {isAdmin && (
                 <Button
                   onClick={() => navigate("/admin")}
                   variant="outline"
                   size="sm"
-                  className="border-red-200 text-red-700 hover:bg-red-50"
+                  className="border-red-200 text-red-700 hover:bg-red-50 text-xs sm:text-sm px-2 sm:px-3"
                 >
-                  <Shield className="w-4 h-4 mr-2" />
-                  Admin
+                  <Shield className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
+                  <span className="hidden sm:inline">Admin</span>
                 </Button>
               )}
-              <Button onClick={handleLogout} variant="ghost" size="sm">
-                <LogOut className="w-4 h-4 mr-2" />
-                Logout
+              <Button onClick={handleLogout} variant="ghost" size="sm" className="text-xs sm:text-sm px-2 sm:px-3">
+                <LogOut className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Logout</span>
               </Button>
             </div>
           </div>
@@ -331,28 +327,28 @@ const Dashboard = () => {
         {/* Transaction Tracking Section - Very Visible */}
         <Card className="mb-8 border-2 border-blue-200 bg-gradient-to-r from-blue-50 to-indigo-50">
           <CardHeader>
-            <CardTitle className="flex items-center text-blue-800">
-              <Search className="w-6 h-6 mr-3 text-blue-600" />
+            <CardTitle className="flex items-center text-blue-800 text-base sm:text-lg">
+              <Search className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3 text-blue-600 flex-shrink-0" />
               Track a Transaction
             </CardTitle>
-            <CardDescription className="text-blue-600">
+            <CardDescription className="text-blue-600 text-sm">
               Enter your tracking code to check your transaction status
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <div className="flex gap-4 items-end">
+            <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-end">
               <div className="flex-1">
                 <Input
-                  placeholder="Enter your tracking code (e.g.: TM-ABC123)..."
+                  placeholder="Enter tracking code..."
                   value={trackingId}
                   onChange={(e) => setTrackingId(e.target.value)}
-                  className="text-lg h-12 border-blue-300 focus:border-blue-500"
+                  className="text-base sm:text-lg h-10 sm:h-12 border-blue-300 focus:border-blue-500"
                   onKeyPress={(e) => e.key === 'Enter' && handleTrackTransaction()}
                 />
               </div>
               <Button
                 onClick={handleTrackTransaction}
-                className="h-12 px-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold"
+                className="h-10 sm:h-12 px-4 sm:px-8 bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm sm:text-base w-full sm:w-auto"
               >
                 <Search className="w-4 h-4 mr-2" />
                 Track
@@ -362,55 +358,55 @@ const Dashboard = () => {
         </Card>
 
         {/* Balance Card */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
           <Card className="md:col-span-2">
-            <CardHeader>
-              <CardTitle className="flex items-center justify-between">
-                <div className="flex items-center">
-                  <DollarSign className="w-5 h-5 mr-2" />
+            <CardHeader className="pb-3 sm:pb-6">
+              <CardTitle className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div className="flex items-center text-base sm:text-lg">
+                  <DollarSign className="w-4 h-4 sm:w-5 sm:h-5 mr-2 flex-shrink-0" />
                   Account Balance
                 </div>
                 <Button
                   onClick={() => navigate("/withdraw")}
                   size="sm"
-                  className="bg-red-600 hover:bg-red-700 text-white"
+                  className="bg-red-600 hover:bg-red-700 text-white text-xs sm:text-sm w-full sm:w-auto"
                 >
-                  <ArrowUpRight className="w-4 h-4 mr-2" />
+                  <ArrowUpRight className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                   Withdraw
                 </Button>
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="text-4xl font-bold text-primary mb-2">
+            <CardContent className="pt-0">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold text-primary mb-2">
                 {profile.balance.toLocaleString('en-US', {
                   style: 'currency',
                   currency: 'EUR'
                 })}
               </div>
-              <p className="text-sm text-gray-600">Available immediately</p>
+              <p className="text-xs sm:text-sm text-gray-600">Available immediately</p>
             </CardContent>
           </Card>
 
           <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center">
-                <TrendingUp className="w-5 h-5 mr-2" />
+            <CardHeader className="pb-3 sm:pb-6">
+              <CardTitle className="flex items-center text-base sm:text-lg">
+                <TrendingUp className="w-4 h-4 sm:w-5 sm:h-5 mr-2 flex-shrink-0" />
                 Transactions
               </CardTitle>
             </CardHeader>
-            <CardContent>
-              <div className="text-2xl font-bold mb-2">{transactions.length}</div>
-              <p className="text-sm text-gray-600">Total transactions</p>
+            <CardContent className="pt-0">
+              <div className="text-xl sm:text-2xl font-bold mb-2">{transactions.length}</div>
+              <p className="text-xs sm:text-sm text-gray-600">Total transactions</p>
             </CardContent>
           </Card>
         </div>
 
         {/* Main Content */}
-        <Tabs defaultValue="transactions" className="space-y-6">
-          <TabsList className="grid w-full grid-cols-3">
-            <TabsTrigger value="transactions">Transactions</TabsTrigger>
-            <TabsTrigger value="transfer">Withdrawal</TabsTrigger>
-            <TabsTrigger value="settings">Settings</TabsTrigger>
+        <Tabs defaultValue="transactions" className="space-y-4 sm:space-y-6">
+          <TabsList className="grid w-full grid-cols-3 h-auto">
+            <TabsTrigger value="transactions" className="text-xs sm:text-sm px-2 sm:px-4 py-2">Transactions</TabsTrigger>
+            <TabsTrigger value="transfer" className="text-xs sm:text-sm px-2 sm:px-4 py-2">Withdrawal</TabsTrigger>
+            <TabsTrigger value="settings" className="text-xs sm:text-sm px-2 sm:px-4 py-2">Settings</TabsTrigger>
           </TabsList>
 
           <TabsContent value="transactions">

@@ -373,43 +373,57 @@ const AdminDashboard = () => {
       if (transactionError) throw transactionError;
       
       // Si des documents sont demandés, créer des enregistrements dans transaction_documents
-      if (requiredDocuments) {
+      if (requiredDocuments && requiredDocuments.trim()) {
         // Supprimer les anciennes demandes de documents pour cette transaction
         await supabase
           .from('transaction_documents')
           .delete()
           .eq('transaction_id', transactionId);
-        
+
         // Créer de nouveaux enregistrements pour chaque type de document demandé
-        const documentTypes = requiredDocuments.split(',').map(doc => doc.trim().toLowerCase());
+        // L'admin peut écrire n'importe quel type de document, séparé par des virgules
+        const documentTypes = requiredDocuments.split(',').map(doc => doc.trim());
         const documentInserts = [];
-        
+
+        // Get the transaction to find user_id
+        const currentTransaction = transactions.find(t => t.id === transactionId);
+        if (!currentTransaction) {
+          throw new Error('Transaction not found');
+        }
+
         for (const docType of documentTypes) {
-          let documentType = 'other'; // par défaut
-          
-          // Mapper les types de documents
-          if (docType.includes('identité') || docType.includes('carte d\'identité') || docType.includes('cni')) {
-            documentType = 'identity_card';
-          } else if (docType.includes('passeport')) {
-            documentType = 'passport';
-          } else if (docType.includes('domicile') || docType.includes('justificatif')) {
-            documentType = 'proof_of_address';
-          } else if (docType.includes('bancaire') || docType.includes('relevé')) {
-            documentType = 'bank_statement';
-          }
-          
+          if (!docType) continue; // Skip empty entries
+
           documentInserts.push({
             transaction_id: transactionId,
-            document_type: documentType,
-            requested_at_percentage: progress,
+            user_id: currentTransaction.user_id,
+            document_name: docType, // Nom du document demandé
+            document_type: docType, // Type du document (texte libre)
             status: 'pending'
           });
         }
-        
-        const { error: documentsError } = await supabase
-          .from('transaction_documents')
-          .insert(documentInserts);
-        if (documentsError) throw documentsError;
+
+        if (documentInserts.length > 0) {
+          console.log('Inserting documents:', documentInserts);
+
+          const { data: insertedDocs, error: documentsError } = await supabase
+            .from('transaction_documents')
+            .insert(documentInserts)
+            .select();
+
+          if (documentsError) {
+            console.error('❌ Document insertion error:', documentsError);
+            console.error('Error details:', {
+              message: documentsError.message,
+              code: documentsError.code,
+              details: documentsError.details,
+              hint: documentsError.hint
+            });
+            throw documentsError;
+          }
+
+          console.log('✅ Documents inserted successfully:', insertedDocs);
+        }
       }
       
       toast.success(`Transaction mise à jour: ${progress}%${requiredDocuments ? ' - Documents requis' : ''}`);
@@ -633,27 +647,23 @@ const AdminDashboard = () => {
 
   const handleLogout = async () => {
     try {
-      // Clear all local storage and session storage first
+      // Sign out from Supabase first
+      await supabase.auth.signOut({ scope: 'local' });
+
+      // Clear all local storage and session storage
       localStorage.clear();
       sessionStorage.clear();
-
-      // Try to sign out, but continue even if it fails
-      try {
-        await supabase.auth.signOut({ scope: 'local' });
-      } catch (signOutError) {
-        console.warn("SignOut API failed, but continuing with local logout:", signOutError);
-      }
 
       toast.success("Successfully logged out");
 
-      // Force reload to clear any cached state and redirect to home
-      window.location.href = "/";
+      // Use React Router navigate instead of window.location to avoid 404
+      navigate("/", { replace: true });
     } catch (err) {
       console.error("Logout exception:", err);
-      // Even if there's an error, try to redirect
+      // Even if there's an error, clear local data and redirect
       localStorage.clear();
       sessionStorage.clear();
-      window.location.href = "/";
+      navigate("/", { replace: true });
     }
   };
 
@@ -732,23 +742,23 @@ const AdminDashboard = () => {
       {/* Header */}
       <header className="bg-white shadow-sm border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center">
-              <Shield className="w-8 h-8 text-red-600 mr-3" />
-              <h1 className="text-2xl font-bold text-gray-900">Administration</h1>
+          <div className="flex justify-between items-center h-16 gap-2">
+            <div className="flex items-center flex-shrink-0">
+              <Shield className="w-6 h-6 sm:w-8 sm:h-8 text-red-600 mr-2 sm:mr-3" />
+              <h1 className="text-lg sm:text-2xl font-bold text-gray-900">Admin</h1>
             </div>
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center gap-2 sm:gap-4">
               <div className="relative">
-                <Bell className={`w-6 h-6 ${unreadNotifications > 0 ? 'text-red-500' : 'text-gray-400'}`} />
+                <Bell className={`w-5 h-5 sm:w-6 sm:h-6 ${unreadNotifications > 0 ? 'text-red-500' : 'text-gray-400'}`} />
                 {unreadNotifications > 0 && (
-                  <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                  <span className="absolute -top-1 -right-1 sm:-top-2 sm:-right-2 bg-red-500 text-white text-xs rounded-full w-4 h-4 sm:w-5 sm:h-5 flex items-center justify-center">
                     {unreadNotifications}
                   </span>
                 )}
               </div>
-              <Button onClick={handleLogout} variant="ghost" size="sm">
-                <LogOut className="w-4 h-4 mr-2" />
-                Logout
+              <Button onClick={handleLogout} variant="ghost" size="sm" className="text-xs sm:text-sm px-2 sm:px-3">
+                <LogOut className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2" />
+                <span className="hidden sm:inline">Logout</span>
               </Button>
             </div>
           </div>
@@ -757,38 +767,38 @@ const AdminDashboard = () => {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-8">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 sm:gap-4 md:gap-6 mb-6 sm:mb-8">
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-3 sm:p-4 md:p-6">
               <div className="flex items-center">
-                <Users className="w-8 h-8 text-blue-600" />
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Utilisateurs</p>
-                  <p className="text-2xl font-bold text-gray-900">{users.length}</p>
+                <Users className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-blue-600 flex-shrink-0" />
+                <div className="ml-2 sm:ml-3 md:ml-4">
+                  <p className="text-xs sm:text-sm font-medium text-gray-600">Users</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">{users.length}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
-          
+
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-3 sm:p-4 md:p-6">
               <div className="flex items-center">
-                <CreditCard className="w-8 h-8 text-green-600" />
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Transactions</p>
-                  <p className="text-2xl font-bold text-gray-900">{transactions.length}</p>
+                <CreditCard className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-green-600 flex-shrink-0" />
+                <div className="ml-2 sm:ml-3 md:ml-4">
+                  <p className="text-xs sm:text-sm font-medium text-gray-600">Transactions</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">{transactions.length}</p>
                 </div>
               </div>
             </CardContent>
           </Card>
-          
+
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-3 sm:p-4 md:p-6">
               <div className="flex items-center">
-                <FileText className="w-8 h-8 text-purple-600" />
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Documents</p>
-                  <p className="text-2xl font-bold text-gray-900">
+                <FileText className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-purple-600 flex-shrink-0" />
+                <div className="ml-2 sm:ml-3 md:ml-4">
+                  <p className="text-xs sm:text-sm font-medium text-gray-600">Docs</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">
                     {documents.filter(d => d.status === 'pending').length}
                   </p>
                 </div>
