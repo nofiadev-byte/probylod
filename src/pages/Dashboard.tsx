@@ -36,6 +36,10 @@ interface Profile {
   status: string;
   balance: number;
   created_at: string;
+  iban?: string;
+  swift_code?: string;
+  phone?: string;
+  country?: string;
 }
 
 interface Transaction {
@@ -182,6 +186,16 @@ const Dashboard = () => {
   const copyTransactionId = (code: string) => {
     navigator.clipboard.writeText(code);
     toast.success("Tracking code copied!");
+  };
+
+  const copyToClipboard = (text: string, label: string) => {
+    navigator.clipboard.writeText(text);
+    toast.success(`${label} copied to clipboard!`);
+  };
+
+  const formatIBAN = (iban: string) => {
+    // Format IBAN with spaces every 4 characters for readability
+    return iban.replace(/(.{4})/g, '$1 ').trim();
   };
 
   const getStatusBadge = (status: string) => {
@@ -510,35 +524,129 @@ const Dashboard = () => {
           </TabsContent>
 
           <TabsContent value="settings">
-            <Card>
+            {/* Banking Information Card */}
+            <Card className="mb-6 border-2 border-primary/20 bg-gradient-to-br from-primary/5 to-primary/10">
               <CardHeader>
-                <CardTitle className="flex items-center">
-                  <Settings className="w-5 h-5 mr-2" />
-                  Account Settings
+                <CardTitle className="flex items-center text-primary">
+                  <CreditCard className="w-5 h-5 mr-2" />
+                  Banking Information
                 </CardTitle>
                 <CardDescription>
-                  Manage your personal information
+                  Your unique banking identifiers
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div>
-                    <label className="text-sm font-medium">Email</label>
-                    <p className="text-gray-600">{profile.email}</p>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium">Full Name</label>
-                    <p className="text-gray-600">{profile.first_name} {profile.last_name}</p>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium">Account Status</label>
-                    <div className="mt-1">{getStatusBadge(profile.status)}</div>
-                  </div>
-                  <div>
-                    <label className="text-sm font-medium">Registration Date</label>
-                    <p className="text-gray-600">
-                      {new Date(profile.created_at).toLocaleDateString('en-GB')}
+                  {/* IBAN */}
+                  {profile.iban && (
+                    <div className="bg-white rounded-lg p-4 border border-primary/20">
+                      <label className="text-sm font-medium text-gray-700 block mb-2">
+                        IBAN (International Bank Account Number)
+                      </label>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-lg font-mono font-semibold text-primary flex-1">
+                          {formatIBAN(profile.iban)}
+                        </p>
+                        <Button
+                          onClick={() => copyToClipboard(profile.iban!, "IBAN")}
+                          variant="outline"
+                          size="sm"
+                          className="flex-shrink-0"
+                        >
+                          <Copy className="w-4 h-4 mr-2" />
+                          Copy
+                        </Button>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">
+                        Use this IBAN to receive international transfers
+                      </p>
+                    </div>
+                  )}
+
+                  {/* SWIFT */}
+                  {profile.swift_code && (
+                    <div className="bg-white rounded-lg p-4 border border-primary/20">
+                      <label className="text-sm font-medium text-gray-700 block mb-2">
+                        SWIFT/BIC Code
+                      </label>
+                      <div className="flex items-center justify-between gap-3">
+                        <p className="text-lg font-mono font-semibold text-primary flex-1">
+                          {profile.swift_code}
+                        </p>
+                        <Button
+                          onClick={() => copyToClipboard(profile.swift_code!, "SWIFT code")}
+                          variant="outline"
+                          size="sm"
+                          className="flex-shrink-0"
+                        >
+                          <Copy className="w-4 h-4 mr-2" />
+                          Copy
+                        </Button>
+                      </div>
+                      <p className="text-xs text-muted-foreground mt-2">
+                        SWIFT code for international wire transfers
+                      </p>
+                    </div>
+                  )}
+
+                  <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-4">
+                    <p className="text-xs text-blue-800">
+                      <Shield className="w-4 h-4 inline mr-1" />
+                      You can also use your IBAN to sign in to your account
                     </p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Personal Information Card */}
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center">
+                  <Settings className="w-5 h-5 mr-2" />
+                  Personal Information
+                </CardTitle>
+                <CardDescription>
+                  Your account details
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Full Name</label>
+                      <p className="text-gray-900 mt-1">{profile.first_name} {profile.last_name}</p>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Email</label>
+                      <p className="text-gray-900 mt-1">{profile.email}</p>
+                    </div>
+                    {profile.phone && (
+                      <div>
+                        <label className="text-sm font-medium text-gray-700">Phone</label>
+                        <p className="text-gray-900 mt-1">{profile.phone}</p>
+                      </div>
+                    )}
+                    {profile.country && (
+                      <div>
+                        <label className="text-sm font-medium text-gray-700">Country</label>
+                        <p className="text-gray-900 mt-1">{profile.country}</p>
+                      </div>
+                    )}
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Account Status</label>
+                      <div className="mt-1">{getStatusBadge(profile.status)}</div>
+                    </div>
+                    <div>
+                      <label className="text-sm font-medium text-gray-700">Member Since</label>
+                      <p className="text-gray-900 mt-1">
+                        {new Date(profile.created_at).toLocaleDateString('en-GB', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric'
+                        })}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </CardContent>

@@ -4,13 +4,13 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Link, useNavigate } from "react-router-dom";
-import { Eye, EyeOff, Shield, Zap, Globe, Smartphone, CheckCircle } from "lucide-react";
+import { Eye, EyeOff, Shield, Zap, Globe, Smartphone } from "lucide-react";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 
 const Login = () => {
   const [credentials, setCredentials] = useState({
-    email: "",
+    emailOrIban: "",
     password: "",
     rememberMe: false
   });
@@ -35,8 +35,33 @@ const Login = () => {
     setLoading(true);
 
     try {
+      let emailToUse = credentials.emailOrIban.trim();
+
+      // Check if input looks like an IBAN (starts with FR and has numbers)
+      const ibanPattern = /^FR\d{2}/i;
+      if (ibanPattern.test(emailToUse.replace(/\s/g, ''))) {
+        // It's an IBAN, we need to get the email first
+        const { data: emailData, error: emailError } = await supabase.rpc(
+          'get_user_email_by_iban' as any,
+          { user_iban: emailToUse }
+        ) as { data: string | null; error: any };
+
+        if (emailError || !emailData) {
+          toast({
+            title: "Login error",
+            description: "IBAN not found. Please check your credentials.",
+            variant: "destructive",
+          });
+          setLoading(false);
+          return;
+        }
+
+        emailToUse = emailData as string;
+      }
+
+      // Now authenticate with email
       const { error } = await supabase.auth.signInWithPassword({
-        email: credentials.email,
+        email: emailToUse,
         password: credentials.password,
       });
 
@@ -140,14 +165,14 @@ const Login = () => {
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email" className="text-foreground">Email Address</Label>
+              <Label htmlFor="emailOrIban" className="text-foreground">Email or IBAN</Label>
               <div className="relative">
                 <Input
-                  id="email"
-                  type="email"
-                  value={credentials.email}
-                  onChange={(e) => setCredentials(prev => ({ ...prev, email: e.target.value }))}
-                  placeholder="name@email.com"
+                  id="emailOrIban"
+                  type="text"
+                  value={credentials.emailOrIban}
+                  onChange={(e) => setCredentials(prev => ({ ...prev, emailOrIban: e.target.value }))}
+                  placeholder="name@email.com or FR76..."
                   className="pl-10 h-12 border-input focus:border-primary transition-colors"
                   required
                 />
@@ -157,6 +182,9 @@ const Login = () => {
                   </svg>
                 </div>
               </div>
+              <p className="text-xs text-muted-foreground">
+                You can sign in with your email address or your IBAN
+              </p>
             </div>
 
             <div className="space-y-2">
