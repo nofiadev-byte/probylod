@@ -807,26 +807,26 @@ const AdminDashboard = () => {
           </Card>
           
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-3 sm:p-4 md:p-6">
               <div className="flex items-center">
-                <Clock className="w-8 h-8 text-orange-600" />
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">En attente</p>
-                  <p className="text-2xl font-bold text-gray-900">
+                <Clock className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-orange-600 flex-shrink-0" />
+                <div className="ml-2 sm:ml-3 md:ml-4">
+                  <p className="text-xs sm:text-sm font-medium text-gray-600">Pending</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">
                     {transactions.filter(t => t.status === 'pending').length}
                   </p>
                 </div>
               </div>
             </CardContent>
           </Card>
-          
+
           <Card>
-            <CardContent className="p-6">
+            <CardContent className="p-3 sm:p-4 md:p-6">
               <div className="flex items-center">
-                <Bell className="w-8 h-8 text-red-600" />
-                <div className="ml-4">
-                  <p className="text-sm font-medium text-gray-600">Notifications</p>
-                  <p className="text-2xl font-bold text-gray-900">{unreadNotifications}</p>
+                <Bell className="w-6 h-6 sm:w-7 sm:h-7 md:w-8 md:h-8 text-red-600 flex-shrink-0" />
+                <div className="ml-2 sm:ml-3 md:ml-4">
+                  <p className="text-xs sm:text-sm font-medium text-gray-600">Notifs</p>
+                  <p className="text-lg sm:text-xl md:text-2xl font-bold text-gray-900">{unreadNotifications}</p>
                 </div>
               </div>
             </CardContent>
@@ -835,40 +835,40 @@ const AdminDashboard = () => {
 
         {/* Main Content */}
         <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
-          <TabsList className="grid w-full grid-cols-6">
-            <TabsTrigger value="notifications" className="relative">
-              <Bell className="w-4 h-4 mr-2" />
-              Notifications
+          <TabsList className="flex w-full overflow-x-auto md:grid md:grid-cols-6 gap-1">
+            <TabsTrigger value="notifications" className="relative flex-shrink-0">
+              <Bell className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Notifications</span>
               {unreadNotifications > 0 && (
                 <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                   {unreadNotifications}
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="documents" className="relative">
-              <FileText className="w-4 h-4 mr-2" />
-              Documents
+            <TabsTrigger value="documents" className="relative flex-shrink-0">
+              <FileText className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Documents</span>
               {documents.filter(d => d.status === 'pending').length > 0 && (
                 <span className="absolute -top-1 -right-1 bg-purple-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
                   {documents.filter(d => d.status === 'pending').length}
                 </span>
               )}
             </TabsTrigger>
-            <TabsTrigger value="transfers">
-              <ArrowLeftRight className="w-4 h-4 mr-2" />
-              Transferts
+            <TabsTrigger value="transfers" className="flex-shrink-0">
+              <ArrowLeftRight className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Transferts</span>
             </TabsTrigger>
-            <TabsTrigger value="users">
-              <Users className="w-4 h-4 mr-2" />
-              Utilisateurs
+            <TabsTrigger value="users" className="flex-shrink-0">
+              <Users className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Utilisateurs</span>
             </TabsTrigger>
-            <TabsTrigger value="transactions">
-              <CreditCard className="w-4 h-4 mr-2" />
-              Transactions
+            <TabsTrigger value="transactions" className="flex-shrink-0">
+              <CreditCard className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Transactions</span>
             </TabsTrigger>
-            <TabsTrigger value="balance">
-              <DollarSign className="w-4 h-4 mr-2" />
-              Recharge
+            <TabsTrigger value="balance" className="flex-shrink-0">
+              <DollarSign className="w-4 h-4 sm:mr-2" />
+              <span className="hidden sm:inline">Recharge</span>
             </TabsTrigger>
           </TabsList>
 
@@ -958,19 +958,19 @@ const AdminDashboard = () => {
                   {documents
                     .filter(doc => documentStatusFilter === "all" || doc.status === documentStatusFilter)
                     .map((document) => (
-                    <div key={document.id} className="p-4 border rounded-lg">
-                      <div className="flex items-start justify-between mb-4">
-                        <div className="flex-1">
-                          <div className="flex items-center mb-2">
-                            <h4 className="font-semibold">{document.document_name}</h4>
+                    <div key={document.id} className="p-3 sm:p-4 border rounded-lg">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 space-y-3 sm:space-y-0">
+                        <div className="flex-1 min-w-0">
+                          <div className="flex items-center flex-wrap gap-2 mb-2">
+                            <h4 className="font-semibold text-sm sm:text-base truncate">{document.document_name}</h4>
                             {getStatusBadge(document.status)}
                           </div>
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-4 text-xs sm:text-sm">
                             <div>
-                              <p className="text-gray-600 mb-1">
+                              <p className="text-gray-600 mb-1 truncate">
                                 <strong>Utilisateur:</strong> {document.user_profile?.first_name} {document.user_profile?.last_name}
                               </p>
-                              <p className="text-gray-600 mb-1">
+                              <p className="text-gray-600 mb-1 truncate">
                                 <strong>Email:</strong> {document.user_profile?.email}
                               </p>
                               <p className="text-gray-600 mb-1">
@@ -978,10 +978,10 @@ const AdminDashboard = () => {
                               </p>
                             </div>
                             <div>
-                              <p className="text-gray-600 mb-1">
+                              <p className="text-gray-600 mb-1 break-words">
                                 <strong>Transaction:</strong> {document.transaction?.type} - {document.transaction?.amount?.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}
                               </p>
-                              <p className="text-gray-600 mb-1">
+                              <p className="text-gray-600 mb-1 break-all">
                                 <strong>Code suivi:</strong> {document.transaction?.tracking_code || 'N/A'}
                               </p>
                               <p className="text-gray-600 mb-1">
@@ -993,20 +993,20 @@ const AdminDashboard = () => {
                             Soumis le {new Date(document.uploaded_at).toLocaleString('fr-FR')}
                           </p>
                           {document.admin_comments && (
-                            <div className="mt-2 p-2 bg-gray-50 rounded text-sm">
+                            <div className="mt-2 p-2 bg-gray-50 rounded text-xs sm:text-sm break-words">
                               <strong>Commentaires admin:</strong> {document.admin_comments}
                             </div>
                           )}
                         </div>
-                        <div className="ml-4 flex flex-col gap-2">
+                        <div className="flex sm:flex-col gap-2 sm:ml-4">
                           <Button
                             size="sm"
                             variant="outline"
                             onClick={() => window.open(document.file_url, '_blank')}
-                            className="whitespace-nowrap"
+                            className="flex-1 sm:flex-none whitespace-nowrap"
                           >
-                            <Eye className="w-4 h-4 mr-1" />
-                            Voir
+                            <Eye className="w-4 h-4 sm:mr-1" />
+                            <span className="hidden sm:inline">Voir</span>
                           </Button>
                           <Button
                             size="sm"
@@ -1017,10 +1017,10 @@ const AdminDashboard = () => {
                               link.download = document.document_name;
                               link.click();
                             }}
-                            className="whitespace-nowrap"
+                            className="flex-1 sm:flex-none whitespace-nowrap"
                           >
-                            <Download className="w-4 h-4 mr-1" />
-                            Télécharger
+                            <Download className="w-4 h-4 sm:mr-1" />
+                            <span className="hidden sm:inline">Télécharger</span>
                           </Button>
                         </div>
                       </div>
@@ -1284,18 +1284,18 @@ const AdminDashboard = () => {
                 <CardDescription>
                   Approuver, suspendre ou gérer les comptes utilisateurs
                 </CardDescription>
-                <div className="flex gap-4 items-center mt-4">
+                <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center mt-4">
                   <div className="relative flex-1 max-w-md">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-gray-400" />
                     <Input
-                      placeholder="Rechercher un utilisateur..."
+                      placeholder="Rechercher..."
                       value={searchTerm}
                       onChange={(e) => setSearchTerm(e.target.value)}
                       className="pl-10"
                     />
                   </div>
                   <Select value={statusFilter} onValueChange={setStatusFilter}>
-                    <SelectTrigger className="w-40">
+                    <SelectTrigger className="w-full sm:w-40">
                       <SelectValue placeholder="Statut" />
                     </SelectTrigger>
                     <SelectContent>
@@ -1311,38 +1311,39 @@ const AdminDashboard = () => {
               <CardContent>
                 <div className="space-y-4">
                   {filteredUsers.map((user) => (
-                    <div key={user.id} className="flex items-center justify-between p-4 border rounded-lg">
-                      <div className="flex-1">
-                        <div className="flex items-center mb-2">
-                          <h4 className="font-semibold">{user.first_name} {user.last_name}</h4>
+                    <div key={user.id} className="flex flex-col sm:flex-row sm:items-center sm:justify-between p-3 sm:p-4 border rounded-lg space-y-3 sm:space-y-0">
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center flex-wrap gap-2 mb-2">
+                          <h4 className="font-semibold text-sm sm:text-base truncate">{user.first_name} {user.last_name}</h4>
                           {getStatusBadge(user.status)}
                         </div>
-                        <p className="text-gray-600 text-sm">{user.email}</p>
-                        <p className="text-gray-500 text-sm">
+                        <p className="text-gray-600 text-xs sm:text-sm truncate">{user.email}</p>
+                        <p className="text-gray-500 text-xs sm:text-sm">
                           Solde: {user.balance.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}
                         </p>
                         <p className="text-xs text-gray-400">
                           Inscrit le {new Date(user.created_at).toLocaleDateString('fr-FR')}
                         </p>
                       </div>
-                      <div className="flex gap-2">
+                      <div className="flex gap-2 flex-wrap">
                         {user.status === 'pending' && (
                           <>
                             <Button
                               size="sm"
                               onClick={() => updateUserStatus(user.id, 'approved')}
-                              className="bg-green-600 hover:bg-green-700"
+                              className="bg-green-600 hover:bg-green-700 flex-1 sm:flex-none"
                             >
-                              <Check className="w-4 h-4 mr-1" />
-                              Approuver
+                              <Check className="w-4 h-4 sm:mr-1" />
+                              <span className="hidden sm:inline">Approuver</span>
                             </Button>
                             <Button
                               size="sm"
                               variant="outline"
                               onClick={() => updateUserStatus(user.id, 'rejected')}
+                              className="flex-1 sm:flex-none"
                             >
-                              <X className="w-4 h-4 mr-1" />
-                              Rejeter
+                              <X className="w-4 h-4 sm:mr-1" />
+                              <span className="hidden sm:inline">Rejeter</span>
                             </Button>
                           </>
                         )}
@@ -1351,19 +1352,20 @@ const AdminDashboard = () => {
                             size="sm"
                             variant="outline"
                             onClick={() => updateUserStatus(user.id, 'suspended')}
+                            className="w-full sm:w-auto"
                           >
-                            <X className="w-4 h-4 mr-1" />
-                            Suspendre
+                            <X className="w-4 h-4 sm:mr-1" />
+                            <span className="hidden sm:inline">Suspendre</span>
                           </Button>
                         )}
                         {user.status === 'suspended' && (
                           <Button
                             size="sm"
                             onClick={() => updateUserStatus(user.id, 'approved')}
-                            className="bg-green-600 hover:bg-green-700"
+                            className="bg-green-600 hover:bg-green-700 w-full sm:w-auto"
                           >
-                            <Check className="w-4 h-4 mr-1" />
-                            Réactiver
+                            <Check className="w-4 h-4 sm:mr-1" />
+                            <span className="hidden sm:inline">Réactiver</span>
                           </Button>
                         )}
                       </div>
@@ -1391,31 +1393,31 @@ const AdminDashboard = () => {
               <CardContent>
                 <div className="space-y-4">
                   {transactions.map((transaction) => (
-                    <div key={transaction.id} className="p-4 border rounded-lg">
-                      <div className="flex items-start justify-between mb-4">
+                    <div key={transaction.id} className="p-3 sm:p-4 border rounded-lg">
+                      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between mb-4 space-y-2 sm:space-y-0">
                         <div className="flex-1">
-                          <div className="flex items-center mb-2">
-                            <h4 className="font-semibold">
+                          <div className="flex items-center flex-wrap gap-2 mb-2">
+                            <h4 className="font-semibold text-sm sm:text-base">
                               {transaction.type === 'withdrawal' ? 'Retrait' :
                                transaction.type === 'deposit' ? 'Dépôt' :
                                transaction.type === 'manual_transfer' ? 'Transfert manuel' : 'Virement'}
                             </h4>
                             {getStatusBadge(transaction.status)}
                           </div>
-                          <p className="text-gray-600">
+                          <p className="text-sm sm:text-base text-gray-600 truncate">
                             {transaction.user_profile?.first_name} {transaction.user_profile?.last_name}
                           </p>
-                          <p className="text-lg font-bold">
+                          <p className="text-base sm:text-lg font-bold">
                             {transaction.amount.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' })}
                           </p>
 
                           {/* Tracking Code Section */}
                           {transaction.tracking_code && (
-                            <div className="mt-3 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-                              <div className="flex items-center justify-between">
-                                <div>
-                                  <p className="text-sm font-medium text-blue-800 mb-1">Code de suivi</p>
-                                  <p className="text-lg font-mono font-bold text-blue-900">
+                            <div className="mt-3 p-2 sm:p-3 bg-blue-50 border border-blue-200 rounded-lg">
+                              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                                <div className="min-w-0">
+                                  <p className="text-xs sm:text-sm font-medium text-blue-800 mb-1">Code de suivi</p>
+                                  <p className="text-sm sm:text-lg font-mono font-bold text-blue-900 break-all">
                                     {transaction.tracking_code}
                                   </p>
                                 </div>
@@ -1423,7 +1425,7 @@ const AdminDashboard = () => {
                                   size="sm"
                                   variant="outline"
                                   onClick={() => copyTrackingCode(transaction.tracking_code!)}
-                                  className={`ml-3 ${
+                                  className={`flex-shrink-0 ${
                                     copiedTrackingCode === transaction.tracking_code
                                       ? 'bg-green-100 border-green-300 text-green-700'
                                       : 'hover:bg-blue-100 border-blue-300 text-blue-700'
@@ -1432,12 +1434,12 @@ const AdminDashboard = () => {
                                   {copiedTrackingCode === transaction.tracking_code ? (
                                     <>
                                       <CheckCircle className="w-4 h-4 mr-1" />
-                                      Copié!
+                                      <span className="hidden sm:inline">Copié!</span>
                                     </>
                                   ) : (
                                     <>
                                       <Copy className="w-4 h-4 mr-1" />
-                                      Copier
+                                      <span className="hidden sm:inline">Copier</span>
                                     </>
                                   )}
                                 </Button>
@@ -1445,12 +1447,12 @@ const AdminDashboard = () => {
                             </div>
                           )}
                         </div>
-                        <div className="text-right ml-4">
-                          <p className="text-sm text-gray-500">
+                        <div className="text-left sm:text-right sm:ml-4 flex-shrink-0">
+                          <p className="text-xs sm:text-sm text-gray-500">
                             {new Date(transaction.created_at).toLocaleDateString('fr-FR')}
                           </p>
                           {transaction.bank_name && (
-                            <p className="text-sm text-gray-600">
+                            <p className="text-xs sm:text-sm text-gray-600 truncate max-w-[200px]">
                               Vers: {transaction.bank_name}
                             </p>
                           )}
